@@ -18,15 +18,15 @@ public class Achievement {
 
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
+    @Column(updatable = false, nullable = false)
     private UUID id;
 
     @Column(nullable = false)
     private String name;
 
-    @Column(nullable = false)
+    @Column(nullable = false, unique = true)
     private String criterion;
 
-    @JsonIgnore
     @OneToMany(mappedBy = "achievement")
     private List<UserAchievement> userAchievements = new ArrayList<>();
 }

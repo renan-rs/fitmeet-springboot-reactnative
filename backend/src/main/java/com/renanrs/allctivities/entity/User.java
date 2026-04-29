@@ -20,6 +20,7 @@ public class User {
 
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
+    @Column(updatable = false, nullable = false)
     private UUID id;
 
     @Column(nullable = false)
@@ -34,18 +35,33 @@ public class User {
     @Column(nullable = false)
     private String password;
 
+    @Column(nullable = true)
     private String avatar;
 
-    //@Column(columnDefinition = "int default 0")
+    @Column(nullable = false, columnDefinition = "integer default 0")
     private Integer xp = 0;
 
-    //@Column(columnDefinition = "int default 0")
+    @Column(nullable = false, columnDefinition = "integer default 0")
     private Integer level = 0;
 
-    @Column(name = "deleted_at")
+    @Column(name = "deleted_at", nullable = true)
     private LocalDate deletedAt;
 
-    @JsonIgnore
-    @OneToMany(mappedBy = "user")
+    // N:N -> Achievements (via UserAchievements)
+    @OneToMany(mappedBy = "user", cascade = CascadeType.ALL)
     private List<UserAchievement> userAchievements = new ArrayList<>();
+
+    // 1:N -> Preferences
+    @OneToMany(mappedBy = "user", cascade = CascadeType.ALL)
+    private List<Preference> preferences = new ArrayList<>();
+
+    // 1:N -> Activities (criador)
+    @OneToMany(mappedBy = "user", cascade = CascadeType.ALL)
+    private List<Activity> activities = new ArrayList<>();
+
+    // 1:N -> ActivityParticipants
+    @OneToMany(mappedBy = "user", cascade = CascadeType.ALL)
+    private List<ActivityParticipant> participants = new ArrayList<>();
+
+
 }
