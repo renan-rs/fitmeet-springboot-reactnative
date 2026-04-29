@@ -9,7 +9,7 @@ import lombok.Setter;
 import java.util.UUID;
 
 @Entity
-@Table(name = "activitiy_addresses")
+@Table(name = "activity_addresses")
 @Getter
 @Setter
 @NoArgsConstructor

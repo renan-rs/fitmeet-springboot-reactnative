@@ -8,23 +8,23 @@ spring:
     password: postgres
     driver-class-name: org.postgresql.Driver
 
-    jpa:
-      hibernate:
-        ddl-auto: none
+  jpa:
+    hibernate:
+      ddl-auto: none
 
-    liquibase:
-      enabled: true
-      change-log: 'classpath:db/changelog/db.changelog-master.yaml'
-      default-schema: public
+  liquibase:
+    enabled: true
+    change-log: 'classpath:db/changelog/db.changelog-master.yaml'
+    default-schema: public
 
-    logging:
-      level:
-        liquidbase: DEBUG
+logging:
+  level:
+    liquibase: DEBUG
 
-  aws:
-    s3:
-      region: us-east-1
-      bucket: allctivities-images
-      endpoint: http://localhost:4566
-      access-key: test
-      secret-key: test
+aws:
+  s3:
+    region: us-east-1
+    bucket: allctivities-images
+    endpoint: http://localhost:4566
+    access-key: test
+    secret-key: test
