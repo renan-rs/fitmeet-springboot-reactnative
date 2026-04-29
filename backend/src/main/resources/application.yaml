@@ -21,6 +21,10 @@ logging:
   level:
     liquibase: DEBUG
 
+jwt:
+  secret: allctivities-sysmap-bootcamp-2026-jwt-secret-key-must-be-at-least-256-bits-long
+  expiration: 86400000
+
 aws:
   s3:
     region: us-east-1
