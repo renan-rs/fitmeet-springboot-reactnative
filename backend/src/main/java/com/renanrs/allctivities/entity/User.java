@@ -4,6 +4,7 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.*;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
@@ -35,15 +36,16 @@ public class User {
 
     private String avatar;
 
-    @Column(columnDefinition = "int default 0")
+    //@Column(columnDefinition = "int default 0")
     private Integer xp = 0;
 
-    @Column(columnDefinition = "int default 0")
+    //@Column(columnDefinition = "int default 0")
     private Integer level = 0;
 
     @Column(name = "deleted_at")
-    private LocalDateTime deletedAt;
+    private LocalDate deletedAt;
 
+    @JsonIgnore
     @OneToMany(mappedBy = "user")
     private List<UserAchievement> userAchievements = new ArrayList<>();
 }

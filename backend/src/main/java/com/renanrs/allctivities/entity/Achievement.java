@@ -1,5 +1,6 @@
 package com.renanrs.allctivities.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -25,6 +26,7 @@ public class Achievement {
     @Column(nullable = false)
     private String criterion;
 
+    @JsonIgnore
     @OneToMany(mappedBy = "achievement")
-    private List<Achievement> achievements = new ArrayList<>();
+    private List<UserAchievement> userAchievements = new ArrayList<>();
 }
