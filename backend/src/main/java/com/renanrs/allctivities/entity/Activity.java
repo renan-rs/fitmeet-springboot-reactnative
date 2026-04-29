@@ -31,30 +31,30 @@ public class Activity {
     @Column(nullable = false)
     private String description;
 
-    @Column(name = "confirmation_code", nullable = false)
+    @Column(name = "confirmation_code", nullable = false, length = 6)
     private String confirmationCode;
 
     @Column(nullable = false)
     private String image;
 
     @Column(name = "scheduled_date", nullable = false)
-    private LocalDate scheduledDate;
+    private LocalDateTime scheduledDate;
 
     @Column(name = "created_at", nullable = false)
-    private LocalDate createdAt;
+    private LocalDateTime createdAt;
 
-    @Column(name = "deleted_at", nullable = true)
+    @Column(name = "deleted_at")
     private LocalDate deletedAt;
 
-    @Column(name = "completed_at", nullable = true)
-    private LocalDate completedAt;
+    @Column(name = "completed_at")
+    private LocalDateTime completedAt;
 
     @Column(name = "private", nullable = false, columnDefinition = "boolean default false")
     private Boolean isPrivate;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "creator_id", nullable = false)
-    private User user;
+    private User creator;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "type", nullable = false)

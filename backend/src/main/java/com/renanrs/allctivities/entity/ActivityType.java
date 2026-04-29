@@ -26,16 +26,15 @@ public class ActivityType {
     @Column(nullable = false, unique = true)
     private String name;
 
-    @Column
+    @Column(nullable = false)
     private String description;
 
-    @Column
+    @Column(nullable = false)
     private String image;
 
-//    @OneToMany(mappedBy = "activityType")
-//    private List<Preference> preferences = new ArrayList<>();
+    @OneToMany(mappedBy = "activityType")
+    private List<Preference> preferences = new ArrayList<>();
 
     @OneToMany(mappedBy = "activityType")
     private List<Activity> activities = new ArrayList<>();
-
 }

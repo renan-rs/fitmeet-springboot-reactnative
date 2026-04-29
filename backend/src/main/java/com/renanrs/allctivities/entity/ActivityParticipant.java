@@ -6,7 +6,6 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
-import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.UUID;
 
@@ -23,11 +22,12 @@ public class ActivityParticipant {
     @Column(updatable = false, nullable = false)
     private UUID id;
 
-    @Column(nullable = false)
+    // null = WAITING, true = APPROVED, false = REJECTED
+    @Column
     private Boolean approved;
 
-    @Column(name = "confirmed_at", nullable = true)
-    private LocalDate confirmedAt;
+    @Column(name = "confirmed_at")
+    private LocalDateTime confirmedAt;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "activity_id", nullable = false)

@@ -1,11 +1,9 @@
 package com.renanrs.allctivities.entity;
 
-import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.*;
 
 import java.time.LocalDate;
-import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
@@ -29,13 +27,13 @@ public class User {
     @Column(nullable = false, unique = true)
     private String email;
 
-    @Column(nullable = false, unique = true, length = 14)
+    @Column(nullable = false, unique = true, length = 11)
     private String cpf;
 
     @Column(nullable = false)
     private String password;
 
-    @Column(nullable = true)
+    @Column
     private String avatar;
 
     @Column(nullable = false, columnDefinition = "integer default 0")
@@ -44,24 +42,18 @@ public class User {
     @Column(nullable = false, columnDefinition = "integer default 0")
     private Integer level = 0;
 
-    @Column(name = "deleted_at", nullable = true)
+    @Column(name = "deleted_at")
     private LocalDate deletedAt;
 
-    // N:N -> Achievements (via UserAchievements)
     @OneToMany(mappedBy = "user", cascade = CascadeType.ALL)
     private List<UserAchievement> userAchievements = new ArrayList<>();
 
-    // 1:N -> Preferences
     @OneToMany(mappedBy = "user", cascade = CascadeType.ALL)
     private List<Preference> preferences = new ArrayList<>();
 
-    // 1:N -> Activities (criador)
-    @OneToMany(mappedBy = "user", cascade = CascadeType.ALL)
+    @OneToMany(mappedBy = "creator", cascade = CascadeType.ALL)
     private List<Activity> activities = new ArrayList<>();
 
-    // 1:N -> ActivityParticipants
     @OneToMany(mappedBy = "user", cascade = CascadeType.ALL)
-    private List<ActivityParticipant> participants = new ArrayList<>();
-
-
+    private List<ActivityParticipant> participations = new ArrayList<>();
 }
