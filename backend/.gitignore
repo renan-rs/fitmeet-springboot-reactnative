@@ -35,3 +35,4 @@ out/
 
 ### Others ###
 docker-compose.yaml
+gradle.properties
