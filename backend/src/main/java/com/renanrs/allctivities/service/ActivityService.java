@@ -12,6 +12,8 @@ import com.renanrs.allctivities.exception.*;
 import com.renanrs.allctivities.repository.*;
 import com.renanrs.allctivities.util.ConfirmationCodeGenerator;
 import com.renanrs.allctivities.util.ImageValidator;
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
@@ -41,6 +43,7 @@ public class ActivityService {
     private final XpService xpService;
     private final ImageValidator imageValidator;
     private final ConfirmationCodeGenerator codeGenerator;
+    private final ObjectMapper objectMapper;
 
     @Transactional(readOnly = true)
     public List<ActivityTypeDTO> getTypes() {
@@ -218,34 +221,28 @@ public class ActivityService {
             throw new ForbiddenException("Apenas o criador da atividade pode editá-la.");
         }
 
-        if (dto.title() != null) activity.setTitle(dto.title());
-        if (dto.description() != null) activity.setDescription(dto.description());
-        if (dto.isPrivate() != null) activity.setIsPrivate(dto.isPrivate());
-        if (dto.scheduledDate() != null) activity.setScheduledDate(parseDate(dto.scheduledDate()));
+        activity.setTitle(dto.title());
+        activity.setDescription(dto.description());
+        activity.setIsPrivate(dto.isPrivate());
+        activity.setScheduledDate(parseDate(dto.scheduledDate()));
 
-        if (dto.typeId() != null) {
-            ActivityType type = activityTypeRepository.findById(dto.typeId())
-                    .orElseThrow(() -> new EntityNotFoundException("Tipo de atividade não encontrado."));
-            activity.setActivityType(type);
-        }
+        ActivityType type = activityTypeRepository.findById(dto.typeId())
+                .orElseThrow(() -> new EntityNotFoundException("Tipo de atividade não encontrado."));
+        activity.setActivityType(type);
 
-        if (dto.image() != null && !dto.image().isEmpty()) {
-            imageValidator.validate(dto.image());
-            String fileName = "activity-" + activityId + resolveExtension(dto.image().getContentType());
-            activity.setImage(s3Service.uploadImage(fileName, dto.image()));
-        }
+        imageValidator.validate(dto.image());
+        String fileName = "activity-" + activityId + resolveExtension(dto.image().getContentType());
+        activity.setImage(s3Service.uploadImage(fileName, dto.image()));
 
-        if (dto.address() != null) {
-            double[] coords = parseCoords(dto.address());
-            ActivityAddress addr = activity.getAddress();
-            if (addr == null) {
-                addr = new ActivityAddress();
-                addr.setActivity(activity);
-            }
-            addr.setLatitude(coords[0]);
-            addr.setLongitude(coords[1]);
-            activityAddressRepository.save(addr);
+        double[] coords = parseCoords(dto.address());
+        ActivityAddress addr = activity.getAddress();
+        if (addr == null) {
+            addr = new ActivityAddress();
+            addr.setActivity(activity);
         }
+        addr.setLatitude(coords[0]);
+        addr.setLongitude(coords[1]);
+        activityAddressRepository.save(addr);
 
         activityRepository.save(activity);
         return toActivityResponseDTO(activity, requester);
@@ -421,10 +418,9 @@ public class ActivityService {
 
     private double[] parseCoords(String address) {
         try {
-            String[] parts = address.split(",");
-            if (parts.length != 2) throw new BusinessException("Informe os campos obrigatórios corretamente.");
-            return new double[]{Double.parseDouble(parts[0].trim()), Double.parseDouble(parts[1].trim())};
-        } catch (NumberFormatException e) {
+            JsonNode node = objectMapper.readTree(address);
+            return new double[]{node.get("latitude").asDouble(), node.get("longitude").asDouble()};
+        } catch (Exception e) {
             throw new BusinessException("Informe os campos obrigatórios corretamente.");
         }
     }
