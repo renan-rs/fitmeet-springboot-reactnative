@@ -1,10 +1,13 @@
 package com.renanrs.allctivities.dto.response;
 
+import com.fasterxml.jackson.annotation.JsonInclude;
 import com.renanrs.allctivities.dto.SubscriptionStatus;
+import io.swagger.v3.oas.annotations.media.Schema;
 
 import java.time.LocalDateTime;
 import java.util.UUID;
 
+@Schema(description = "ActivityResponseDTO")
 public record ActivityResponseDTO(
         UUID id,
         String title,
@@ -18,6 +21,6 @@ public record ActivityResponseDTO(
         LocalDateTime createdAt,
         LocalDateTime completedAt,
         ActivityCreatorDTO creator,
-        SubscriptionStatus userSubscriptionStatus,
+        @JsonInclude(JsonInclude.Include.NON_NULL) SubscriptionStatus userSubscriptionStatus,
         Boolean isPrivate
 ) {}
