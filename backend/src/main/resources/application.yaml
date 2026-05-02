@@ -24,12 +24,12 @@ logging:
 app:
   jwt:
     secret: allctivities-sysmap-bootcamp-2026-jwt-secret-key-must-be-at-least-256-bits-long
-    expiration-ms: 120000 # 86400000 = 24h | 120000 = 2min
+    expiration-ms: 86400000 # 86400000 = 24h | 120000 = 2min
 
 aws:
   s3:
     region: us-east-1
-    bucket: allctivities-images
+    bucket: images
     endpoint: http://localhost:4566
     access-key: test
     secret-key: test
