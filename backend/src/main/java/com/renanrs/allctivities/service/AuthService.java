@@ -1,0 +1,85 @@
+package com.renanrs.allctivities.service;
+
+import com.renanrs.allctivities.dto.request.CreateUserDTO;
+import com.renanrs.allctivities.dto.request.SignInDTO;
+import com.renanrs.allctivities.dto.response.AchievementDTO;
+import com.renanrs.allctivities.dto.response.AuthDataDTO;
+import com.renanrs.allctivities.dto.response.SuccessResponseDTO;
+import com.renanrs.allctivities.entity.User;
+import com.renanrs.allctivities.entity.UserAchievement;
+import com.renanrs.allctivities.exception.ConflictException;
+import com.renanrs.allctivities.exception.EntityNotFoundException;
+import com.renanrs.allctivities.exception.ForbiddenException;
+import com.renanrs.allctivities.exception.UnauthorizedException;
+import com.renanrs.allctivities.repository.UserAchievementRepository;
+import com.renanrs.allctivities.repository.UserRepository;
+import com.renanrs.allctivities.service.JwtTokenService;
+import lombok.RequiredArgsConstructor;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.util.List;
+
+@Service
+@RequiredArgsConstructor
+@Transactional
+public class AuthService {
+
+    private final UserRepository userRepository;
+    private final UserAchievementRepository userAchievementRepository;
+    private final PasswordEncoder passwordEncoder;
+    private final JwtTokenService jwtTokenService;
+
+    public SuccessResponseDTO register(CreateUserDTO dto) {
+        if (userRepository.existsByEmail(dto.email()) || userRepository.existsByCpf(dto.cpf())) {
+            throw new ConflictException("O e-mail ou CPF informado já pertence a outro usuário.");
+        }
+
+        User user = new User();
+        user.setName(dto.name());
+        user.setEmail(dto.email());
+        user.setCpf(dto.cpf());
+        user.setPassword(passwordEncoder.encode(dto.password()));
+        user.setXp(0);
+        user.setLevel(0);
+
+        userRepository.save(user);
+
+        return new SuccessResponseDTO("Usuário criado com sucesso.");
+    }
+
+    @Transactional(readOnly = true)
+    public AuthDataDTO signIn(SignInDTO dto) {
+        User user = userRepository.findByEmail(dto.email())
+                .orElseThrow(() -> new EntityNotFoundException("Usuário não encontrado."));
+
+        if (!passwordEncoder.matches(dto.password(), user.getPassword())) {
+            throw new UnauthorizedException("Senha incorreta.");
+        }
+
+        if (user.getDeletedAt() != null) {
+            throw new ForbiddenException("Esta conta foi desativada e não pode ser utilizada.");
+        }
+
+        List<AchievementDTO> achievements = mapAchievements(userAchievementRepository.findByUser(user));
+        return toAuthDataDTO(user, achievements, jwtTokenService.generateToken(user));
+    }
+
+    private AuthDataDTO toAuthDataDTO(User user, List<AchievementDTO> achievements, String token) {
+        return new AuthDataDTO(
+                user.getId(), user.getName(), user.getEmail(), user.getCpf(),
+                user.getAvatar(), user.getXp(), user.getLevel(), achievements, token
+        );
+    }
+
+    private List<AchievementDTO> mapAchievements(List<UserAchievement> userAchievements) {
+        return userAchievements.stream()
+                .map(ua -> new AchievementDTO(
+                        ua.getAchievement().getId(),
+                        ua.getAchievement().getName(),
+                        ua.getAchievement().getCriterion()
+                ))
+                .toList();
+    }
+}
