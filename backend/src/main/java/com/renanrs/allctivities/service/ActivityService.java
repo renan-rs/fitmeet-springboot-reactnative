@@ -431,7 +431,11 @@ public class ActivityService {
         try {
             return OffsetDateTime.parse(date).toLocalDateTime();
         } catch (DateTimeParseException e) {
-            throw new BusinessException(ErrorMessages.DATE_INVALID);
+            try {
+                return LocalDateTime.parse(date);
+            } catch (DateTimeParseException e2) {
+                throw new BusinessException(ErrorMessages.DATE_INVALID);
+            }
         }
     }
 
