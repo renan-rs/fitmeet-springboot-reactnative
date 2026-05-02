@@ -14,6 +14,7 @@ import com.renanrs.allctivities.exception.UnauthorizedException;
 import com.renanrs.allctivities.repository.UserAchievementRepository;
 import com.renanrs.allctivities.repository.UserRepository;
 import com.renanrs.allctivities.service.JwtTokenService;
+import com.renanrs.allctivities.service.S3Service;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -30,6 +31,7 @@ public class AuthService {
     private final UserAchievementRepository userAchievementRepository;
     private final PasswordEncoder passwordEncoder;
     private final JwtTokenService jwtTokenService;
+    private final S3Service s3Service;
 
     public SuccessResponseDTO register(CreateUserDTO dto) {
         if (userRepository.existsByEmail(dto.email()) || userRepository.existsByCpf(dto.cpf())) {
@@ -43,6 +45,7 @@ public class AuthService {
         user.setPassword(passwordEncoder.encode(dto.password()));
         user.setXp(0);
         user.setLevel(0);
+        user.setAvatar(s3Service.defaultAvatarUrl());
 
         userRepository.save(user);
 

@@ -36,6 +36,10 @@ public class S3Service {
         }
     }
 
+    public String defaultAvatarUrl() {
+        return endpoint + "/" + bucket + "/defaults/default-avatar.png";
+    }
+
     public String uploadImage(String fileName, MultipartFile file) {
         try {
             PutObjectRequest request = PutObjectRequest.builder()
@@ -48,6 +52,16 @@ public class S3Service {
         } catch (IOException e) {
             throw new RuntimeException("Falha ao fazer upload da imagem.", e);
         }
+    }
+
+    public String uploadImage(String fileName, byte[] bytes, String contentType) {
+        PutObjectRequest request = PutObjectRequest.builder()
+                .bucket(bucket)
+                .key(fileName)
+                .contentType(contentType)
+                .build();
+        s3Client.putObject(request, RequestBody.fromBytes(bytes));
+        return endpoint + "/" + bucket + "/" + fileName;
     }
 
     public byte[] downloadImage(String fileName) {

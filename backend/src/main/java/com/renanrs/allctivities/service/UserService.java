@@ -67,7 +67,7 @@ public class UserService {
 
     public AvatarUrlDTO updateAvatar(User user, MultipartFile file) {
         imageValidator.validate(file);
-        boolean isFirstAvatar = user.getAvatar() == null;
+        boolean isFirstAvatar = s3Service.defaultAvatarUrl().equals(user.getAvatar());
         String fileName = "avatar-" + user.getId() + resolveExtension(file);
         String avatarUrl = s3Service.uploadImage(fileName, file);
         user.setAvatar(avatarUrl);
