@@ -18,7 +18,7 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(BusinessException.class)
     public ResponseEntity<ErrorResponseDTO> handleBusiness(BusinessException ex) {
-        log.warn("[BusinessException] {}", ex.getMessage());
+        log.warn("[BusinessException] {}", ex.getMessage(), ex);
         return ResponseEntity.badRequest().body(new ErrorResponseDTO(ex.getMessage()));
     }
 

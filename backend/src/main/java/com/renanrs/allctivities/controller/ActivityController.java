@@ -352,7 +352,11 @@ public class ActivityController {
                                     @ExampleObject(name = "Campos obrigatórios não informados",
                                             value = "{\"error\":\"" + ErrorMessages.E1 + "\"}"),
                                     @ExampleObject(name = "Arquivo de imagem inválido",
-                                            value = "{\"error\":\"" + ErrorMessages.E2 + "\"}")
+                                            value = "{\"error\":\"" + ErrorMessages.E2 + "\"}"),
+                                    @ExampleObject(name = "Data inválida",
+                                            value = "{\"error\":\"" + ErrorMessages.DATE_INVALID + "\"}"),
+                                    @ExampleObject(name = "Endereço inválido",
+                                            value = "{\"error\":\"" + ErrorMessages.ADDRESS_INVALID + "\"}")
                             })),
             @ApiResponse(responseCode = "401", description = "Unauthorized",
                     content = @Content(mediaType = MediaType.APPLICATION_JSON_VALUE,
@@ -446,8 +450,16 @@ public class ActivityController {
             @ApiResponse(responseCode = "400", description = "Bad Request",
                     content = @Content(mediaType = MediaType.APPLICATION_JSON_VALUE,
                             schema = @Schema(implementation = ErrorResponseDTO.class),
-                            examples = @ExampleObject(name = "Arquivo de imagem inválido",
-                                    value = "{\"error\":\"" + ErrorMessages.E2 + "\"}"))),
+                            examples = {
+                                    @ExampleObject(name = "Campos obrigatórios não informados",
+                                            value = "{\"error\":\"" + ErrorMessages.E1 + "\"}"),
+                                    @ExampleObject(name = "Arquivo de imagem inválido",
+                                            value = "{\"error\":\"" + ErrorMessages.E2 + "\"}"),
+                                    @ExampleObject(name = "Data inválida",
+                                            value = "{\"error\":\"" + ErrorMessages.DATE_INVALID + "\"}"),
+                                    @ExampleObject(name = "Endereço inválido",
+                                            value = "{\"error\":\"" + ErrorMessages.ADDRESS_INVALID + "\"}")
+                            })),
             @ApiResponse(responseCode = "401", description = "Unauthorized",
                     content = @Content(mediaType = MediaType.APPLICATION_JSON_VALUE,
                             schema = @Schema(implementation = ErrorResponseDTO.class),

@@ -25,6 +25,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.time.OffsetDateTime;
 import java.time.format.DateTimeParseException;
 import java.util.List;
 import java.util.UUID;
@@ -422,15 +423,15 @@ public class ActivityService {
             JsonNode node = objectMapper.readTree(address);
             return new double[]{node.get("latitude").asDouble(), node.get("longitude").asDouble()};
         } catch (Exception e) {
-            throw new BusinessException(ErrorMessages.E1);
+            throw new BusinessException(ErrorMessages.ADDRESS_INVALID);
         }
     }
 
     private LocalDateTime parseDate(String date) {
         try {
-            return LocalDateTime.parse(date);
+            return OffsetDateTime.parse(date).toLocalDateTime();
         } catch (DateTimeParseException e) {
-            throw new BusinessException(ErrorMessages.E1);
+            throw new BusinessException(ErrorMessages.DATE_INVALID);
         }
     }
 

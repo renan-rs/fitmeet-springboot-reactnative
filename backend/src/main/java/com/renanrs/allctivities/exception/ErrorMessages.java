@@ -38,4 +38,6 @@ public final class ErrorMessages {
     public static final String CHECKIN_ANTES_DO_EVENTO   = "O check-in só é permitido a partir da data e hora do evento.";
     public static final String NAO_INSCRITO              = "Você não se inscreveu nesta atividade.";
     public static final String UPLOAD_FALHOU             = "Falha ao fazer upload da imagem.";
+    public static final String DATE_INVALID              = "Data inválida.";
+    public static final String ADDRESS_INVALID           = "Endereço inválido.";
 }
