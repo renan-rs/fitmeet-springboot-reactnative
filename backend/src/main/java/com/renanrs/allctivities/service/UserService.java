@@ -12,6 +12,7 @@ import com.renanrs.allctivities.entity.User;
 import com.renanrs.allctivities.entity.UserAchievement;
 import com.renanrs.allctivities.exception.ConflictException;
 import com.renanrs.allctivities.exception.EntityNotFoundException;
+import com.renanrs.allctivities.exception.ErrorMessages;
 import com.renanrs.allctivities.repository.ActivityTypeRepository;
 import com.renanrs.allctivities.repository.PreferenceRepository;
 import com.renanrs.allctivities.repository.UserAchievementRepository;
@@ -53,7 +54,7 @@ public class UserService {
     public UserDataDTO updateData(User user, UpdateUserDTO dto) {
         if (dto.email() != null && !dto.email().equals(user.getEmail())) {
             if (userRepository.existsByEmailAndIdNot(dto.email(), user.getId())) {
-                throw new ConflictException("O e-mail ou CPF informado já pertence a outro usuário.");
+                throw new ConflictException(ErrorMessages.E3);
             }
             user.setEmail(dto.email());
         }
@@ -94,7 +95,7 @@ public class UserService {
         List<Preference> preferences = typeIds.stream()
                 .map(typeId -> {
                     ActivityType type = activityTypeRepository.findById(typeId)
-                            .orElseThrow(() -> new EntityNotFoundException("Tipo de atividade não encontrado."));
+                            .orElseThrow(() -> new EntityNotFoundException(ErrorMessages.TIPO_NAO_ENCONTRADO));
                     Preference pref = new Preference();
                     pref.setUser(user);
                     pref.setActivityType(type);

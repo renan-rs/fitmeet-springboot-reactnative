@@ -9,6 +9,7 @@ import com.renanrs.allctivities.dto.request.UpdateActivityDTO;
 import com.renanrs.allctivities.dto.response.*;
 import com.renanrs.allctivities.entity.*;
 import com.renanrs.allctivities.exception.*;
+import com.renanrs.allctivities.exception.ErrorMessages;
 import com.renanrs.allctivities.repository.*;
 import com.renanrs.allctivities.util.ConfirmationCodeGenerator;
 import com.renanrs.allctivities.util.ImageValidator;
@@ -150,7 +151,7 @@ public class ActivityService {
 
     public ActivityResponseDTO createActivity(CreateActivityDTO dto, User creator) {
         ActivityType type = activityTypeRepository.findById(dto.typeId())
-                .orElseThrow(() -> new EntityNotFoundException("Tipo de atividade não encontrado."));
+                .orElseThrow(() -> new EntityNotFoundException(ErrorMessages.TIPO_NAO_ENCONTRADO));
 
         imageValidator.validate(dto.image());
         double[] coords = parseCoords(dto.address());
@@ -158,7 +159,7 @@ public class ActivityService {
 
         if (!scheduledDate.isAfter(LocalDateTime.now().plusHours(4))) {
             throw new BusinessException(
-                    "A atividade deve ser agendada para pelo menos 4 horas a partir de agora.");
+                    ErrorMessages.ATIVIDADE_MIN_HORAS);
         }
 
         String fileName = "activity-" + UUID.randomUUID() + resolveExtension(dto.image().getContentType());
@@ -193,16 +194,16 @@ public class ActivityService {
         Activity activity = findActive(activityId);
 
         if (activity.getCreator().getId().equals(user.getId())) {
-            throw new ForbiddenException("O criador da atividade não pode se inscrever como um participante.");
+            throw new ForbiddenException(ErrorMessages.E8);
         }
         if (activity.getCompletedAt() != null) {
-            throw new ForbiddenException("Não é possível se inscrever em uma atividade concluída.");
+            throw new ForbiddenException(ErrorMessages.E12);
         }
         if (!LocalDateTime.now().isBefore(activity.getScheduledDate())) {
-            throw new BusinessException("Não é possível se inscrever em uma atividade que já ocorreu ou está ocorrendo.");
+            throw new BusinessException(ErrorMessages.ATIVIDADE_JA_OCORREU);
         }
         if (participantRepository.existsByActivityAndUser(activity, user)) {
-            throw new ConflictException("Você já se registrou nesta atividade.");
+            throw new ConflictException(ErrorMessages.E7);
         }
 
         ActivityParticipant participant = new ActivityParticipant();
@@ -218,7 +219,7 @@ public class ActivityService {
         Activity activity = findActive(activityId);
 
         if (!activity.getCreator().getId().equals(requester.getId())) {
-            throw new ForbiddenException("Apenas o criador da atividade pode editá-la.");
+            throw new ForbiddenException(ErrorMessages.E14);
         }
 
         activity.setTitle(dto.title());
@@ -227,7 +228,7 @@ public class ActivityService {
         activity.setScheduledDate(parseDate(dto.scheduledDate()));
 
         ActivityType type = activityTypeRepository.findById(dto.typeId())
-                .orElseThrow(() -> new EntityNotFoundException("Tipo de atividade não encontrado."));
+                .orElseThrow(() -> new EntityNotFoundException(ErrorMessages.TIPO_NAO_ENCONTRADO));
         activity.setActivityType(type);
 
         imageValidator.validate(dto.image());
@@ -252,10 +253,10 @@ public class ActivityService {
         Activity activity = findActive(activityId);
 
         if (!activity.getCreator().getId().equals(requester.getId())) {
-            throw new ForbiddenException("Apenas o criador da atividade pode concluí-la.");
+            throw new ForbiddenException(ErrorMessages.E17);
         }
         if (LocalDateTime.now().isBefore(activity.getScheduledDate())) {
-            throw new BusinessException("Não é possível concluir uma atividade antes da data agendada.");
+            throw new BusinessException(ErrorMessages.ATIVIDADE_CONCLUIR_ANTES_DATA);
         }
 
         activity.setCompletedAt(LocalDateTime.now());
@@ -269,11 +270,11 @@ public class ActivityService {
         Activity activity = findActive(activityId);
 
         if (!activity.getCreator().getId().equals(requester.getId())) {
-            throw new ForbiddenException("Apenas o criador da atividade pode aprovar ou negar participantes.");
+            throw new ForbiddenException(ErrorMessages.E16);
         }
 
         ActivityParticipant participant = participantRepository.findById(dto.participantId())
-                .orElseThrow(() -> new EntityNotFoundException("Participante não encontrado."));
+                .orElseThrow(() -> new EntityNotFoundException(ErrorMessages.PARTICIPANTE_NAO_ENCONTRADO));
 
         participant.setApproved(dto.approved());
         participantRepository.save(participant);
@@ -285,24 +286,24 @@ public class ActivityService {
         Activity activity = findActive(activityId);
 
         if (activity.getCompletedAt() != null) {
-            throw new ForbiddenException("Não é possível confirmar presença em uma atividade concluída.");
+            throw new ForbiddenException(ErrorMessages.E13);
         }
         if (LocalDateTime.now().isBefore(activity.getScheduledDate())) {
-            throw new BusinessException("O check-in só é permitido a partir da data e hora do evento.");
+            throw new BusinessException(ErrorMessages.CHECKIN_ANTES_DO_EVENTO);
         }
 
         ActivityParticipant participant = participantRepository.findByActivityAndUser(activity, user)
                 .orElseThrow(() -> new ForbiddenException(
-                        "Apenas participantes aprovados na atividade podem fazer check-in."));
+                        ErrorMessages.E9));
 
         if (!Boolean.TRUE.equals(participant.getApproved())) {
-            throw new ForbiddenException("Apenas participantes aprovados na atividade podem fazer check-in.");
+            throw new ForbiddenException(ErrorMessages.E9);
         }
         if (participant.getConfirmedAt() != null) {
-            throw new ConflictException("Você já confirmou sua participação nesta atividade.");
+            throw new ConflictException(ErrorMessages.E11);
         }
         if (!activity.getConfirmationCode().equals(dto.confirmationCode())) {
-            throw new BusinessException("Código de confirmação incorreto.");
+            throw new BusinessException(ErrorMessages.E10);
         }
 
         participant.setConfirmedAt(LocalDateTime.now());
@@ -319,11 +320,11 @@ public class ActivityService {
         Activity activity = findActive(activityId);
 
         ActivityParticipant participant = participantRepository.findByActivityAndUser(activity, user)
-                .orElseThrow(() -> new BusinessException("Você não se inscreveu nesta atividade."));
+                .orElseThrow(() -> new BusinessException(ErrorMessages.NAO_INSCRITO));
 
         if (participant.getConfirmedAt() != null) {
             throw new ForbiddenException(
-                    "Não é possível cancelar a inscrição, pois sua presença já foi confirmada.");
+                    ErrorMessages.E18);
         }
 
         participantRepository.delete(participant);
@@ -334,7 +335,7 @@ public class ActivityService {
         Activity activity = findActive(activityId);
 
         if (!activity.getCreator().getId().equals(requester.getId())) {
-            throw new ForbiddenException("Apenas o criador da atividade pode exclui-la.");
+            throw new ForbiddenException(ErrorMessages.E15);
         }
 
         activity.setDeletedAt(LocalDate.now());
@@ -346,7 +347,7 @@ public class ActivityService {
 
     private Activity findActive(UUID id) {
         return activityRepository.findByIdAndDeletedAtIsNull(id)
-                .orElseThrow(() -> new EntityNotFoundException("Atividade não encontrada."));
+                .orElseThrow(() -> new EntityNotFoundException(ErrorMessages.ATIVIDADE_NAO_ENCONTRADA));
     }
 
     private ActivityResponseDTO toActivityResponseDTO(Activity activity, User viewer) {
@@ -421,7 +422,7 @@ public class ActivityService {
             JsonNode node = objectMapper.readTree(address);
             return new double[]{node.get("latitude").asDouble(), node.get("longitude").asDouble()};
         } catch (Exception e) {
-            throw new BusinessException("Informe os campos obrigatórios corretamente.");
+            throw new BusinessException(ErrorMessages.E1);
         }
     }
 
@@ -429,7 +430,7 @@ public class ActivityService {
         try {
             return LocalDateTime.parse(date);
         } catch (DateTimeParseException e) {
-            throw new BusinessException("Informe os campos obrigatórios corretamente.");
+            throw new BusinessException(ErrorMessages.E1);
         }
     }
 

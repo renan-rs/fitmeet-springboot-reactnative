@@ -2,6 +2,7 @@ package com.renanrs.allctivities.security;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.renanrs.allctivities.dto.response.ErrorResponseDTO;
+import com.renanrs.allctivities.exception.ErrorMessages;
 import com.renanrs.allctivities.service.JwtTokenService;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.JwtException;
@@ -83,8 +84,7 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
             AuthenticatedUser authUser = (AuthenticatedUser) userDetailsService.loadUserByUsername(email);
 
             if (authUser.user().getDeletedAt() != null) {
-                replyError(response, HttpServletResponse.SC_FORBIDDEN,
-                        "Esta conta foi desativada e não pode ser utilizada.");
+                replyError(response, HttpServletResponse.SC_FORBIDDEN, ErrorMessages.E6);
                 return;
             }
 
@@ -96,10 +96,10 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
                 SecurityContextHolder.getContext().setAuthentication(authentication);
             }
         } catch (JwtException | IllegalArgumentException e) {
-            replyError(response, HttpServletResponse.SC_UNAUTHORIZED, "Token de autenticação inválido ou expirado.");
+            replyError(response, HttpServletResponse.SC_UNAUTHORIZED, ErrorMessages.TOKEN_INVALID);
             return;
         } catch (UsernameNotFoundException e) {
-            replyError(response, HttpServletResponse.SC_UNAUTHORIZED, "Autenticação necessária.");
+            replyError(response, HttpServletResponse.SC_UNAUTHORIZED, ErrorMessages.E19);
             return;
         }
 

@@ -2,6 +2,7 @@ package com.renanrs.allctivities.security;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.renanrs.allctivities.dto.response.ErrorResponseDTO;
+import com.renanrs.allctivities.exception.ErrorMessages;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.http.MediaType;
@@ -26,6 +27,6 @@ public class ApiAuthenticationEntryPoint implements AuthenticationEntryPoint {
         response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
         response.setContentType(MediaType.APPLICATION_JSON_VALUE);
         response.setCharacterEncoding("UTF-8");
-        objectMapper.writeValue(response.getWriter(), new ErrorResponseDTO("Autenticação necessária."));
+        objectMapper.writeValue(response.getWriter(), new ErrorResponseDTO(ErrorMessages.E19));
     }
 }

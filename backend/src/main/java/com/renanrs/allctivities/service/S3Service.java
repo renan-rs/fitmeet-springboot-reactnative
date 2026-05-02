@@ -1,5 +1,6 @@
 package com.renanrs.allctivities.service;
 
+import com.renanrs.allctivities.exception.ErrorMessages;
 import jakarta.annotation.PostConstruct;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Value;
@@ -50,7 +51,7 @@ public class S3Service {
             s3Client.putObject(request, RequestBody.fromBytes(file.getBytes()));
             return endpoint + "/" + bucket + "/" + fileName;
         } catch (IOException e) {
-            throw new RuntimeException("Falha ao fazer upload da imagem.", e);
+            throw new RuntimeException(ErrorMessages.UPLOAD_FALHOU, e);
         }
     }
 

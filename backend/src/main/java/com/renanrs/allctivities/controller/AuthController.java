@@ -5,6 +5,7 @@ import com.renanrs.allctivities.dto.request.SignInDTO;
 import com.renanrs.allctivities.dto.response.AuthDataDTO;
 import com.renanrs.allctivities.dto.response.ErrorResponseDTO;
 import com.renanrs.allctivities.dto.response.SuccessResponseDTO;
+import com.renanrs.allctivities.exception.ErrorMessages;
 import com.renanrs.allctivities.service.AuthService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.Content;
@@ -42,17 +43,17 @@ public class AuthController {
                     content = @Content(mediaType = MediaType.APPLICATION_JSON_VALUE,
                             schema = @Schema(implementation = ErrorResponseDTO.class),
                             examples = @ExampleObject(name = "Campos obrigatórios não informados",
-                                    value = "{\"error\":\"Informe os campos obrigatórios corretamente.\"}"))),
+                                    value = "{\"error\":\"" + ErrorMessages.E1 + "\"}"))),
             @ApiResponse(responseCode = "409", description = "Conflict",
                     content = @Content(mediaType = MediaType.APPLICATION_JSON_VALUE,
                             schema = @Schema(implementation = ErrorResponseDTO.class),
                             examples = @ExampleObject(name = "E-mail ou CPF já existe",
-                                    value = "{\"error\":\"O e-mail ou CPF informado já pertence a outro usuário.\"}"))),
+                                    value = "{\"error\":\"" + ErrorMessages.E3 + "\"}"))),
             @ApiResponse(responseCode = "500", description = "Internal Server Error",
                     content = @Content(mediaType = MediaType.APPLICATION_JSON_VALUE,
                             schema = @Schema(implementation = ErrorResponseDTO.class),
                             examples = @ExampleObject(name = "Erro inesperado",
-                                    value = "{\"error\":\"Erro inesperado.\"}")))
+                                    value = "{\"error\":\"" + ErrorMessages.E500 + "\"}")))
     })
     @PostMapping("/register")
     public ResponseEntity<SuccessResponseDTO> register(@Valid @RequestBody CreateUserDTO dto) {
@@ -68,28 +69,27 @@ public class AuthController {
                     content = @Content(mediaType = MediaType.APPLICATION_JSON_VALUE,
                             schema = @Schema(implementation = ErrorResponseDTO.class),
                             examples = @ExampleObject(name = "Campos obrigatórios não informados",
-                                    value = "{\"error\":\"Informe os campos obrigatórios corretamente.\"}"))),
+                                    value = "{\"error\":\"" + ErrorMessages.E1 + "\"}"))),
             @ApiResponse(responseCode = "401", description = "Unauthorized",
                     content = @Content(mediaType = MediaType.APPLICATION_JSON_VALUE,
                             schema = @Schema(implementation = ErrorResponseDTO.class),
                             examples = @ExampleObject(name = "Senha incorreta",
-                                    value = "{\"error\":\"Senha incorreta.\"}"))),
+                                    value = "{\"error\":\"" + ErrorMessages.E5 + "\"}"))),
             @ApiResponse(responseCode = "403", description = "Forbidden",
                     content = @Content(mediaType = MediaType.APPLICATION_JSON_VALUE,
                             schema = @Schema(implementation = ErrorResponseDTO.class),
                             examples = @ExampleObject(name = "Conta desativada",
-                                    value = "{\"error\":\"Esta conta foi desativada e não pode ser utilizada.\"}"))),
+                                    value = "{\"error\":\"" + ErrorMessages.E6 + "\"}"))),
             @ApiResponse(responseCode = "404", description = "Not Found",
                     content = @Content(mediaType = MediaType.APPLICATION_JSON_VALUE,
                             schema = @Schema(implementation = ErrorResponseDTO.class),
                             examples = @ExampleObject(name = "Usuário não encontrado",
-                                    value = "{\"error\":\"Usuário não encontrado.\"}"))),
-
+                                    value = "{\"error\":\"" + ErrorMessages.E4 + "\"}"))),
             @ApiResponse(responseCode = "500", description = "Internal Server Error",
                     content = @Content(mediaType = MediaType.APPLICATION_JSON_VALUE,
                             schema = @Schema(implementation = ErrorResponseDTO.class),
                             examples = @ExampleObject(name = "Erro inesperado",
-                                    value = "{\"error\":\"Erro inesperado.\"}")))
+                                    value = "{\"error\":\"" + ErrorMessages.E500 + "\"}")))
     })
     @PostMapping("/sign-in")
     public ResponseEntity<AuthDataDTO> signIn(@Valid @RequestBody SignInDTO dto) {

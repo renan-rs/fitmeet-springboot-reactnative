@@ -1,5 +1,6 @@
 package com.renanrs.allctivities.controller;
 
+import com.renanrs.allctivities.exception.ErrorMessages;
 import com.renanrs.allctivities.dto.request.CheckInDTO;
 import com.renanrs.allctivities.dto.request.CreateActivityDTO;
 import com.renanrs.allctivities.dto.request.CreateActivityTypeDTO;
@@ -51,20 +52,20 @@ public class ActivityController {
                             schema = @Schema(implementation = ErrorResponseDTO.class),
                             examples = {
                                     @ExampleObject(name = "Requisição não-autenticada",
-                                            value = "{\"error\":\"Autenticação necessária.\"}"),
+                                            value = "{\"error\":\"" + ErrorMessages.E19 + "\"}"),
                                     @ExampleObject(name = "Token JWT inválido ou expirado",
-                                            value = "{\"error\":\"Token de autenticação inválido ou expirado.\"}")
+                                            value = "{\"error\":\"" + ErrorMessages.TOKEN_INVALID + "\"}")
                             })),
             @ApiResponse(responseCode = "403", description = "Forbidden",
                     content = @Content(mediaType = MediaType.APPLICATION_JSON_VALUE,
                             schema = @Schema(implementation = ErrorResponseDTO.class),
                             examples = @ExampleObject(name = "Conta desativada",
-                                    value = "{\"error\":\"Esta conta foi desativada e não pode ser utilizada.\"}"))),
+                                    value = "{\"error\":\"" + ErrorMessages.E6 + "\"}"))),
             @ApiResponse(responseCode = "500", description = "Internal Server Error",
                     content = @Content(mediaType = MediaType.APPLICATION_JSON_VALUE,
                             schema = @Schema(implementation = ErrorResponseDTO.class),
                             examples = @ExampleObject(name = "Erro inesperado",
-                                    value = "{\"error\":\"Erro inesperado.\"}")))
+                                    value = "{\"error\":\"" + ErrorMessages.E500 + "\"}")))
     })
     @GetMapping("/types")
     public ResponseEntity<List<ActivityTypeDTO>> getTypes() {
@@ -93,20 +94,20 @@ public class ActivityController {
                             schema = @Schema(implementation = ErrorResponseDTO.class),
                             examples = {
                                     @ExampleObject(name = "Requisição não-autenticada",
-                                            value = "{\"error\":\"Autenticação necessária.\"}"),
+                                            value = "{\"error\":\"" + ErrorMessages.E19 + "\"}"),
                                     @ExampleObject(name = "Token JWT inválido ou expirado",
-                                            value = "{\"error\":\"Token de autenticação inválido ou expirado.\"}")
+                                            value = "{\"error\":\"" + ErrorMessages.TOKEN_INVALID + "\"}")
                             })),
             @ApiResponse(responseCode = "403", description = "Forbidden",
                     content = @Content(mediaType = MediaType.APPLICATION_JSON_VALUE,
                             schema = @Schema(implementation = ErrorResponseDTO.class),
                             examples = @ExampleObject(name = "Conta desativada",
-                                    value = "{\"error\":\"Esta conta foi desativada e não pode ser utilizada.\"}"))),
+                                    value = "{\"error\":\"" + ErrorMessages.E6 + "\"}"))),
             @ApiResponse(responseCode = "500", description = "Internal Server Error",
                     content = @Content(mediaType = MediaType.APPLICATION_JSON_VALUE,
                             schema = @Schema(implementation = ErrorResponseDTO.class),
                             examples = @ExampleObject(name = "Erro inesperado",
-                                    value = "{\"error\":\"Erro inesperado.\"}")))
+                                    value = "{\"error\":\"" + ErrorMessages.E500 + "\"}")))
     })
     @GetMapping
     public ResponseEntity<PaginatedActivitiesDTO> listActivities(
@@ -132,20 +133,20 @@ public class ActivityController {
                             schema = @Schema(implementation = ErrorResponseDTO.class),
                             examples = {
                                     @ExampleObject(name = "Requisição não-autenticada",
-                                            value = "{\"error\":\"Autenticação necessária.\"}"),
+                                            value = "{\"error\":\"" + ErrorMessages.E19 + "\"}"),
                                     @ExampleObject(name = "Token JWT inválido ou expirado",
-                                            value = "{\"error\":\"Token de autenticação inválido ou expirado.\"}")
+                                            value = "{\"error\":\"" + ErrorMessages.TOKEN_INVALID + "\"}")
                             })),
             @ApiResponse(responseCode = "403", description = "Forbidden",
                     content = @Content(mediaType = MediaType.APPLICATION_JSON_VALUE,
                             schema = @Schema(implementation = ErrorResponseDTO.class),
                             examples = @ExampleObject(name = "Conta desativada",
-                                    value = "{\"error\":\"Esta conta foi desativada e não pode ser utilizada.\"}"))),
+                                    value = "{\"error\":\"" + ErrorMessages.E6 + "\"}"))),
             @ApiResponse(responseCode = "500", description = "Internal Server Error",
                     content = @Content(mediaType = MediaType.APPLICATION_JSON_VALUE,
                             schema = @Schema(implementation = ErrorResponseDTO.class),
                             examples = @ExampleObject(name = "Erro inesperado",
-                                    value = "{\"error\":\"Erro inesperado.\"}")))
+                                    value = "{\"error\":\"" + ErrorMessages.E500 + "\"}")))
     })
     @GetMapping("/all")
     public ResponseEntity<List<ActivityResponseDTO>> listAllActivities(
@@ -170,20 +171,20 @@ public class ActivityController {
                             schema = @Schema(implementation = ErrorResponseDTO.class),
                             examples = {
                                     @ExampleObject(name = "Requisição não-autenticada",
-                                            value = "{\"error\":\"Autenticação necessária.\"}"),
+                                            value = "{\"error\":\"" + ErrorMessages.E19 + "\"}"),
                                     @ExampleObject(name = "Token JWT inválido ou expirado",
-                                            value = "{\"error\":\"Token de autenticação inválido ou expirado.\"}")
+                                            value = "{\"error\":\"" + ErrorMessages.TOKEN_INVALID + "\"}")
                             })),
             @ApiResponse(responseCode = "403", description = "Forbidden",
                     content = @Content(mediaType = MediaType.APPLICATION_JSON_VALUE,
                             schema = @Schema(implementation = ErrorResponseDTO.class),
                             examples = @ExampleObject(name = "Conta desativada",
-                                    value = "{\"error\":\"Esta conta foi desativada e não pode ser utilizada.\"}"))),
+                                    value = "{\"error\":\"" + ErrorMessages.E6 + "\"}"))),
             @ApiResponse(responseCode = "500", description = "Internal Server Error",
                     content = @Content(mediaType = MediaType.APPLICATION_JSON_VALUE,
                             schema = @Schema(implementation = ErrorResponseDTO.class),
                             examples = @ExampleObject(name = "Erro inesperado",
-                                    value = "{\"error\":\"Erro inesperado.\"}")))
+                                    value = "{\"error\":\"" + ErrorMessages.E500 + "\"}")))
     })
     @GetMapping("/user/creator")
     public ResponseEntity<PaginatedActivitiesDTO> listCreatorActivities(
@@ -205,20 +206,20 @@ public class ActivityController {
                             schema = @Schema(implementation = ErrorResponseDTO.class),
                             examples = {
                                     @ExampleObject(name = "Requisição não-autenticada",
-                                            value = "{\"error\":\"Autenticação necessária.\"}"),
+                                            value = "{\"error\":\"" + ErrorMessages.E19 + "\"}"),
                                     @ExampleObject(name = "Token JWT inválido ou expirado",
-                                            value = "{\"error\":\"Token de autenticação inválido ou expirado.\"}")
+                                            value = "{\"error\":\"" + ErrorMessages.TOKEN_INVALID + "\"}")
                             })),
             @ApiResponse(responseCode = "403", description = "Forbidden",
                     content = @Content(mediaType = MediaType.APPLICATION_JSON_VALUE,
                             schema = @Schema(implementation = ErrorResponseDTO.class),
                             examples = @ExampleObject(name = "Conta desativada",
-                                    value = "{\"error\":\"Esta conta foi desativada e não pode ser utilizada.\"}"))),
+                                    value = "{\"error\":\"" + ErrorMessages.E6 + "\"}"))),
             @ApiResponse(responseCode = "500", description = "Internal Server Error",
                     content = @Content(mediaType = MediaType.APPLICATION_JSON_VALUE,
                             schema = @Schema(implementation = ErrorResponseDTO.class),
                             examples = @ExampleObject(name = "Erro inesperado",
-                                    value = "{\"error\":\"Erro inesperado.\"}")))
+                                    value = "{\"error\":\"" + ErrorMessages.E500 + "\"}")))
     })
     @GetMapping("/user/creator/all")
     public ResponseEntity<List<ActivityResponseDTO>> listAllCreatorActivities(
@@ -239,20 +240,20 @@ public class ActivityController {
                             schema = @Schema(implementation = ErrorResponseDTO.class),
                             examples = {
                                     @ExampleObject(name = "Requisição não-autenticada",
-                                            value = "{\"error\":\"Autenticação necessária.\"}"),
+                                            value = "{\"error\":\"" + ErrorMessages.E19 + "\"}"),
                                     @ExampleObject(name = "Token JWT inválido ou expirado",
-                                            value = "{\"error\":\"Token de autenticação inválido ou expirado.\"}")
+                                            value = "{\"error\":\"" + ErrorMessages.TOKEN_INVALID + "\"}")
                             })),
             @ApiResponse(responseCode = "403", description = "Forbidden",
                     content = @Content(mediaType = MediaType.APPLICATION_JSON_VALUE,
                             schema = @Schema(implementation = ErrorResponseDTO.class),
                             examples = @ExampleObject(name = "Conta desativada",
-                                    value = "{\"error\":\"Esta conta foi desativada e não pode ser utilizada.\"}"))),
+                                    value = "{\"error\":\"" + ErrorMessages.E6 + "\"}"))),
             @ApiResponse(responseCode = "500", description = "Internal Server Error",
                     content = @Content(mediaType = MediaType.APPLICATION_JSON_VALUE,
                             schema = @Schema(implementation = ErrorResponseDTO.class),
                             examples = @ExampleObject(name = "Erro inesperado",
-                                    value = "{\"error\":\"Erro inesperado.\"}")))
+                                    value = "{\"error\":\"" + ErrorMessages.E500 + "\"}")))
     })
     @GetMapping("/user/participant")
     public ResponseEntity<PaginatedActivitiesDTO> listParticipantActivities(
@@ -274,20 +275,20 @@ public class ActivityController {
                             schema = @Schema(implementation = ErrorResponseDTO.class),
                             examples = {
                                     @ExampleObject(name = "Requisição não-autenticada",
-                                            value = "{\"error\":\"Autenticação necessária.\"}"),
+                                            value = "{\"error\":\"" + ErrorMessages.E19 + "\"}"),
                                     @ExampleObject(name = "Token JWT inválido ou expirado",
-                                            value = "{\"error\":\"Token de autenticação inválido ou expirado.\"}")
+                                            value = "{\"error\":\"" + ErrorMessages.TOKEN_INVALID + "\"}")
                             })),
             @ApiResponse(responseCode = "403", description = "Forbidden",
                     content = @Content(mediaType = MediaType.APPLICATION_JSON_VALUE,
                             schema = @Schema(implementation = ErrorResponseDTO.class),
                             examples = @ExampleObject(name = "Conta desativada",
-                                    value = "{\"error\":\"Esta conta foi desativada e não pode ser utilizada.\"}"))),
+                                    value = "{\"error\":\"" + ErrorMessages.E6 + "\"}"))),
             @ApiResponse(responseCode = "500", description = "Internal Server Error",
                     content = @Content(mediaType = MediaType.APPLICATION_JSON_VALUE,
                             schema = @Schema(implementation = ErrorResponseDTO.class),
                             examples = @ExampleObject(name = "Erro inesperado",
-                                    value = "{\"error\":\"Erro inesperado.\"}")))
+                                    value = "{\"error\":\"" + ErrorMessages.E500 + "\"}")))
     })
     @GetMapping("/user/participant/all")
     public ResponseEntity<List<ActivityResponseDTO>> listAllParticipantActivities(
@@ -308,25 +309,25 @@ public class ActivityController {
                             schema = @Schema(implementation = ErrorResponseDTO.class),
                             examples = {
                                     @ExampleObject(name = "Requisição não-autenticada",
-                                            value = "{\"error\":\"Autenticação necessária.\"}"),
+                                            value = "{\"error\":\"" + ErrorMessages.E19 + "\"}"),
                                     @ExampleObject(name = "Token JWT inválido ou expirado",
-                                            value = "{\"error\":\"Token de autenticação inválido ou expirado.\"}")
+                                            value = "{\"error\":\"" + ErrorMessages.TOKEN_INVALID + "\"}")
                             })),
             @ApiResponse(responseCode = "403", description = "Forbidden",
                     content = @Content(mediaType = MediaType.APPLICATION_JSON_VALUE,
                             schema = @Schema(implementation = ErrorResponseDTO.class),
                             examples = @ExampleObject(name = "Conta desativada",
-                                    value = "{\"error\":\"Esta conta foi desativada e não pode ser utilizada.\"}"))),
+                                    value = "{\"error\":\"" + ErrorMessages.E6 + "\"}"))),
             @ApiResponse(responseCode = "404", description = "Not Found",
                     content = @Content(mediaType = MediaType.APPLICATION_JSON_VALUE,
                             schema = @Schema(implementation = ErrorResponseDTO.class),
                             examples = @ExampleObject(name = "Atividade não encontrada",
-                                    value = "{\"error\":\"Atividade não encontrada.\"}"))),
+                                    value = "{\"error\":\"" + ErrorMessages.ATIVIDADE_NAO_ENCONTRADA + "\"}"))),
             @ApiResponse(responseCode = "500", description = "Internal Server Error",
                     content = @Content(mediaType = MediaType.APPLICATION_JSON_VALUE,
                             schema = @Schema(implementation = ErrorResponseDTO.class),
                             examples = @ExampleObject(name = "Erro inesperado",
-                                    value = "{\"error\":\"Erro inesperado.\"}")))
+                                    value = "{\"error\":\"" + ErrorMessages.E500 + "\"}")))
     })
     @GetMapping("/{id}/participants")
     public ResponseEntity<List<ActivityParticipantDataDTO>> getParticipants(
@@ -349,34 +350,34 @@ public class ActivityController {
                             schema = @Schema(implementation = ErrorResponseDTO.class),
                             examples = {
                                     @ExampleObject(name = "Campos obrigatórios não informados",
-                                            value = "{\"error\":\"Informe os campos obrigatórios corretamente.\"}"),
+                                            value = "{\"error\":\"" + ErrorMessages.E1 + "\"}"),
                                     @ExampleObject(name = "Arquivo de imagem inválido",
-                                            value = "{\"error\":\"A imagem deve ser um arquivo PNG ou JPG.\"}")
+                                            value = "{\"error\":\"" + ErrorMessages.E2 + "\"}")
                             })),
             @ApiResponse(responseCode = "401", description = "Unauthorized",
                     content = @Content(mediaType = MediaType.APPLICATION_JSON_VALUE,
                             schema = @Schema(implementation = ErrorResponseDTO.class),
                             examples = {
                                     @ExampleObject(name = "Requisição não-autenticada",
-                                            value = "{\"error\":\"Autenticação necessária.\"}"),
+                                            value = "{\"error\":\"" + ErrorMessages.E19 + "\"}"),
                                     @ExampleObject(name = "Token JWT inválido ou expirado",
-                                            value = "{\"error\":\"Token de autenticação inválido ou expirado.\"}")
+                                            value = "{\"error\":\"" + ErrorMessages.TOKEN_INVALID + "\"}")
                             })),
             @ApiResponse(responseCode = "403", description = "Forbidden",
                     content = @Content(mediaType = MediaType.APPLICATION_JSON_VALUE,
                             schema = @Schema(implementation = ErrorResponseDTO.class),
                             examples = @ExampleObject(name = "Conta desativada",
-                                    value = "{\"error\":\"Esta conta foi desativada e não pode ser utilizada.\"}"))),
+                                    value = "{\"error\":\"" + ErrorMessages.E6 + "\"}"))),
             @ApiResponse(responseCode = "404", description = "Not Found",
                     content = @Content(mediaType = MediaType.APPLICATION_JSON_VALUE,
                             schema = @Schema(implementation = ErrorResponseDTO.class),
                             examples = @ExampleObject(name = "Tipo de atividade não encontrado",
-                                    value = "{\"error\":\"Tipo de atividade não encontrado.\"}"))),
+                                    value = "{\"error\":\"" + ErrorMessages.TIPO_NAO_ENCONTRADO + "\"}"))),
             @ApiResponse(responseCode = "500", description = "Internal Server Error",
                     content = @Content(mediaType = MediaType.APPLICATION_JSON_VALUE,
                             schema = @Schema(implementation = ErrorResponseDTO.class),
                             examples = @ExampleObject(name = "Erro inesperado",
-                                    value = "{\"error\":\"Erro inesperado.\"}")))
+                                    value = "{\"error\":\"" + ErrorMessages.E500 + "\"}")))
     })
     @PostMapping(value = "/new", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     public ResponseEntity<ActivityResponseDTO> createActivity(
@@ -396,36 +397,36 @@ public class ActivityController {
                             schema = @Schema(implementation = ErrorResponseDTO.class),
                             examples = {
                                     @ExampleObject(name = "Requisição não-autenticada",
-                                            value = "{\"error\":\"Autenticação necessária.\"}"),
+                                            value = "{\"error\":\"" + ErrorMessages.E19 + "\"}"),
                                     @ExampleObject(name = "Token JWT inválido ou expirado",
-                                            value = "{\"error\":\"Token de autenticação inválido ou expirado.\"}")
+                                            value = "{\"error\":\"" + ErrorMessages.TOKEN_INVALID + "\"}")
                             })),
             @ApiResponse(responseCode = "403", description = "Forbidden",
                     content = @Content(mediaType = MediaType.APPLICATION_JSON_VALUE,
                             schema = @Schema(implementation = ErrorResponseDTO.class),
                             examples = {
                                     @ExampleObject(name = "Conta desativada",
-                                            value = "{\"error\":\"Esta conta foi desativada e não pode ser utilizada.\"}"),
+                                            value = "{\"error\":\"" + ErrorMessages.E6 + "\"}"),
                                     @ExampleObject(name = "Criador não pode ser participante",
-                                            value = "{\"error\":\"O criador da atividade não pode se inscrever como um participante.\"}"),
+                                            value = "{\"error\":\"" + ErrorMessages.E8 + "\"}"),
                                     @ExampleObject(name = "Não pode se inscrever em atividade concluída",
-                                            value = "{\"error\":\"Não é possível se inscrever em uma atividade concluída.\"}")
+                                            value = "{\"error\":\"" + ErrorMessages.E12 + "\"}")
                             })),
             @ApiResponse(responseCode = "404", description = "Not Found",
                     content = @Content(mediaType = MediaType.APPLICATION_JSON_VALUE,
                             schema = @Schema(implementation = ErrorResponseDTO.class),
                             examples = @ExampleObject(name = "Atividade não encontrada",
-                                    value = "{\"error\":\"Atividade não encontrada.\"}"))),
+                                    value = "{\"error\":\"" + ErrorMessages.ATIVIDADE_NAO_ENCONTRADA + "\"}"))),
             @ApiResponse(responseCode = "409", description = "Conflict",
                     content = @Content(mediaType = MediaType.APPLICATION_JSON_VALUE,
                             schema = @Schema(implementation = ErrorResponseDTO.class),
                             examples = @ExampleObject(name = "Já se registrou",
-                                    value = "{\"error\":\"Você já se registrou nesta atividade.\"}"))),
+                                    value = "{\"error\":\"" + ErrorMessages.E7 + "\"}"))),
             @ApiResponse(responseCode = "500", description = "Internal Server Error",
                     content = @Content(mediaType = MediaType.APPLICATION_JSON_VALUE,
                             schema = @Schema(implementation = ErrorResponseDTO.class),
                             examples = @ExampleObject(name = "Erro inesperado",
-                                    value = "{\"error\":\"Erro inesperado.\"}")))
+                                    value = "{\"error\":\"" + ErrorMessages.E500 + "\"}")))
     })
     @PostMapping("/{id}/subscribe")
     public ResponseEntity<SubscribeToActivityResponseDTO> subscribe(
@@ -446,44 +447,44 @@ public class ActivityController {
                     content = @Content(mediaType = MediaType.APPLICATION_JSON_VALUE,
                             schema = @Schema(implementation = ErrorResponseDTO.class),
                             examples = @ExampleObject(name = "Arquivo de imagem inválido",
-                                    value = "{\"error\":\"A imagem deve ser um arquivo PNG ou JPG.\"}"))),
+                                    value = "{\"error\":\"" + ErrorMessages.E2 + "\"}"))),
             @ApiResponse(responseCode = "401", description = "Unauthorized",
                     content = @Content(mediaType = MediaType.APPLICATION_JSON_VALUE,
                             schema = @Schema(implementation = ErrorResponseDTO.class),
                             examples = {
                                     @ExampleObject(name = "Requisição não-autenticada",
-                                            value = "{\"error\":\"Autenticação necessária.\"}"),
+                                            value = "{\"error\":\"" + ErrorMessages.E19 + "\"}"),
                                     @ExampleObject(name = "Token JWT inválido ou expirado",
-                                            value = "{\"error\":\"Token de autenticação inválido ou expirado.\"}")
+                                            value = "{\"error\":\"" + ErrorMessages.TOKEN_INVALID + "\"}")
                             })),
             @ApiResponse(responseCode = "403", description = "Forbidden",
                     content = @Content(mediaType = MediaType.APPLICATION_JSON_VALUE,
                             schema = @Schema(implementation = ErrorResponseDTO.class),
                             examples = {
                                     @ExampleObject(name = "Conta desativada",
-                                            value = "{\"error\":\"Esta conta foi desativada e não pode ser utilizada.\"}"),
+                                            value = "{\"error\":\"" + ErrorMessages.E6 + "\"}"),
                                     @ExampleObject(name = "Permissão insuficiente",
-                                            value = "{\"error\":\"Apenas o criador da atividade pode editá-la.\"}")
+                                            value = "{\"error\":\"" + ErrorMessages.E14 + "\"}")
                             })),
             @ApiResponse(responseCode = "404", description = "Not Found",
                     content = @Content(mediaType = MediaType.APPLICATION_JSON_VALUE,
                             schema = @Schema(implementation = ErrorResponseDTO.class),
                             examples = {
                                     @ExampleObject(name = "Atividade não encontrada",
-                                            value = "{\"error\":\"Atividade não encontrada.\"}"),
+                                            value = "{\"error\":\"" + ErrorMessages.ATIVIDADE_NAO_ENCONTRADA + "\"}"),
                                     @ExampleObject(name = "Tipo de atividade não encontrado",
-                                            value = "{\"error\":\"Tipo de atividade não encontrado.\"}")
+                                            value = "{\"error\":\"" + ErrorMessages.TIPO_NAO_ENCONTRADO + "\"}")
                             })),
             @ApiResponse(responseCode = "409", description = "Conflict",
                     content = @Content(mediaType = MediaType.APPLICATION_JSON_VALUE,
                             schema = @Schema(implementation = ErrorResponseDTO.class),
                             examples = @ExampleObject(name = "Já se registrou",
-                                    value = "{\"error\":\"Você já se registrou nesta atividade.\"}"))),
+                                    value = "{\"error\":\"" + ErrorMessages.E7 + "\"}"))),
             @ApiResponse(responseCode = "500", description = "Internal Server Error",
                     content = @Content(mediaType = MediaType.APPLICATION_JSON_VALUE,
                             schema = @Schema(implementation = ErrorResponseDTO.class),
                             examples = @ExampleObject(name = "Erro inesperado",
-                                    value = "{\"error\":\"Erro inesperado.\"}")))
+                                    value = "{\"error\":\"" + ErrorMessages.E500 + "\"}")))
     })
     @PutMapping(value = "/{id}/update", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     public ResponseEntity<ActivityResponseDTO> updateActivity(
@@ -505,29 +506,29 @@ public class ActivityController {
                             schema = @Schema(implementation = ErrorResponseDTO.class),
                             examples = {
                                     @ExampleObject(name = "Requisição não-autenticada",
-                                            value = "{\"error\":\"Autenticação necessária.\"}"),
+                                            value = "{\"error\":\"" + ErrorMessages.E19 + "\"}"),
                                     @ExampleObject(name = "Token JWT inválido ou expirado",
-                                            value = "{\"error\":\"Token de autenticação inválido ou expirado.\"}")
+                                            value = "{\"error\":\"" + ErrorMessages.TOKEN_INVALID + "\"}")
                             })),
             @ApiResponse(responseCode = "403", description = "Forbidden",
                     content = @Content(mediaType = MediaType.APPLICATION_JSON_VALUE,
                             schema = @Schema(implementation = ErrorResponseDTO.class),
                             examples = {
                                     @ExampleObject(name = "Conta desativada",
-                                            value = "{\"error\":\"Esta conta foi desativada e não pode ser utilizada.\"}"),
+                                            value = "{\"error\":\"" + ErrorMessages.E6 + "\"}"),
                                     @ExampleObject(name = "Permissão insuficiente",
-                                            value = "{\"error\":\"Apenas o criador da atividade pode concluí-la.\"}")
+                                            value = "{\"error\":\"" + ErrorMessages.E17 + "\"}")
                             })),
             @ApiResponse(responseCode = "404", description = "Not Found",
                     content = @Content(mediaType = MediaType.APPLICATION_JSON_VALUE,
                             schema = @Schema(implementation = ErrorResponseDTO.class),
                             examples = @ExampleObject(name = "Atividade não encontrada",
-                                    value = "{\"error\":\"Atividade não encontrada.\"}"))),
+                                    value = "{\"error\":\"" + ErrorMessages.ATIVIDADE_NAO_ENCONTRADA + "\"}"))),
             @ApiResponse(responseCode = "500", description = "Internal Server Error",
                     content = @Content(mediaType = MediaType.APPLICATION_JSON_VALUE,
                             schema = @Schema(implementation = ErrorResponseDTO.class),
                             examples = @ExampleObject(name = "Erro inesperado",
-                                    value = "{\"error\":\"Erro inesperado.\"}")))
+                                    value = "{\"error\":\"" + ErrorMessages.E500 + "\"}")))
     })
     @PutMapping("/{id}/conclude")
     public ResponseEntity<SuccessResponseDTO> concludeActivity(
@@ -552,39 +553,39 @@ public class ActivityController {
                     content = @Content(mediaType = MediaType.APPLICATION_JSON_VALUE,
                             schema = @Schema(implementation = ErrorResponseDTO.class),
                             examples = @ExampleObject(name = "Campos obrigatórios não informados",
-                                    value = "{\"error\":\"Informe os campos obrigatórios corretamente.\"}"))),
+                                    value = "{\"error\":\"" + ErrorMessages.E1 + "\"}"))),
             @ApiResponse(responseCode = "401", description = "Unauthorized",
                     content = @Content(mediaType = MediaType.APPLICATION_JSON_VALUE,
                             schema = @Schema(implementation = ErrorResponseDTO.class),
                             examples = {
                                     @ExampleObject(name = "Requisição não-autenticada",
-                                            value = "{\"error\":\"Autenticação necessária.\"}"),
+                                            value = "{\"error\":\"" + ErrorMessages.E19 + "\"}"),
                                     @ExampleObject(name = "Token JWT inválido ou expirado",
-                                            value = "{\"error\":\"Token de autenticação inválido ou expirado.\"}")
+                                            value = "{\"error\":\"" + ErrorMessages.TOKEN_INVALID + "\"}")
                             })),
             @ApiResponse(responseCode = "403", description = "Forbidden",
                     content = @Content(mediaType = MediaType.APPLICATION_JSON_VALUE,
                             schema = @Schema(implementation = ErrorResponseDTO.class),
                             examples = {
                                     @ExampleObject(name = "Conta desativada",
-                                            value = "{\"error\":\"Esta conta foi desativada e não pode ser utilizada.\"}"),
+                                            value = "{\"error\":\"" + ErrorMessages.E6 + "\"}"),
                                     @ExampleObject(name = "Permissão insuficiente",
-                                            value = "{\"error\":\"Apenas o criador da atividade pode aprovar ou negar participantes.\"}")
+                                            value = "{\"error\":\"" + ErrorMessages.E16 + "\"}")
                             })),
             @ApiResponse(responseCode = "404", description = "Not Found",
                     content = @Content(mediaType = MediaType.APPLICATION_JSON_VALUE,
                             schema = @Schema(implementation = ErrorResponseDTO.class),
                             examples = {
                                     @ExampleObject(name = "Atividade não encontrada",
-                                            value = "{\"error\":\"Atividade não encontrada.\"}"),
+                                            value = "{\"error\":\"" + ErrorMessages.ATIVIDADE_NAO_ENCONTRADA + "\"}"),
                                     @ExampleObject(name = "Participante não encontrado",
-                                            value = "{\"error\":\"Participante não encontrado.\"}")
+                                            value = "{\"error\":\"" + ErrorMessages.PARTICIPANTE_NAO_ENCONTRADO + "\"}")
                             })),
             @ApiResponse(responseCode = "500", description = "Internal Server Error",
                     content = @Content(mediaType = MediaType.APPLICATION_JSON_VALUE,
                             schema = @Schema(implementation = ErrorResponseDTO.class),
                             examples = @ExampleObject(name = "Erro inesperado",
-                                    value = "{\"error\":\"Erro inesperado.\"}")))
+                                    value = "{\"error\":\"" + ErrorMessages.E500 + "\"}")))
     })
     @PutMapping("/{id}/approve")
     public ResponseEntity<SuccessResponseDTO> approveParticipant(
@@ -607,45 +608,45 @@ public class ActivityController {
                             schema = @Schema(implementation = ErrorResponseDTO.class),
                             examples = {
                                     @ExampleObject(name = "Campos obrigatórios não informados",
-                                            value = "{\"error\":\"Informe os campos obrigatórios corretamente.\"}"),
+                                            value = "{\"error\":\"" + ErrorMessages.E1 + "\"}"),
                                     @ExampleObject(name = "Código de confirmação incorreto",
-                                            value = "{\"error\":\"Código de confirmação incorreto.\"}")
+                                            value = "{\"error\":\"" + ErrorMessages.E10 + "\"}")
                             })),
             @ApiResponse(responseCode = "401", description = "Unauthorized",
                     content = @Content(mediaType = MediaType.APPLICATION_JSON_VALUE,
                             schema = @Schema(implementation = ErrorResponseDTO.class),
                             examples = {
                                     @ExampleObject(name = "Requisição não-autenticada",
-                                            value = "{\"error\":\"Autenticação necessária.\"}"),
+                                            value = "{\"error\":\"" + ErrorMessages.E19 + "\"}"),
                                     @ExampleObject(name = "Token JWT inválido ou expirado",
-                                            value = "{\"error\":\"Token de autenticação inválido ou expirado.\"}")
+                                            value = "{\"error\":\"" + ErrorMessages.TOKEN_INVALID + "\"}")
                             })),
             @ApiResponse(responseCode = "403", description = "Forbidden",
                     content = @Content(mediaType = MediaType.APPLICATION_JSON_VALUE,
                             schema = @Schema(implementation = ErrorResponseDTO.class),
                             examples = {
                                     @ExampleObject(name = "Conta desativada",
-                                            value = "{\"error\":\"Esta conta foi desativada e não pode ser utilizada.\"}"),
+                                            value = "{\"error\":\"" + ErrorMessages.E6 + "\"}"),
                                     @ExampleObject(name = "Apenas aprovados podem fazer check-in",
-                                            value = "{\"error\":\"Apenas participantes aprovados na atividade podem fazer check-in.\"}"),
+                                            value = "{\"error\":\"" + ErrorMessages.E9 + "\"}"),
                                     @ExampleObject(name = "Atividade concluída",
-                                            value = "{\"error\":\"Não é possível confirmar presença em uma atividade concluída.\"}")
+                                            value = "{\"error\":\"" + ErrorMessages.E13 + "\"}")
                             })),
             @ApiResponse(responseCode = "404", description = "Not Found",
                     content = @Content(mediaType = MediaType.APPLICATION_JSON_VALUE,
                             schema = @Schema(implementation = ErrorResponseDTO.class),
                             examples = @ExampleObject(name = "Atividade não encontrada",
-                                    value = "{\"error\":\"Atividade não encontrada.\"}"))),
+                                    value = "{\"error\":\"" + ErrorMessages.ATIVIDADE_NAO_ENCONTRADA + "\"}"))),
             @ApiResponse(responseCode = "409", description = "Conflict",
                     content = @Content(mediaType = MediaType.APPLICATION_JSON_VALUE,
                             schema = @Schema(implementation = ErrorResponseDTO.class),
                             examples = @ExampleObject(name = "Participação já confirmada",
-                                    value = "{\"error\":\"Você já confirmou sua participação nesta atividade.\"}"))),
+                                    value = "{\"error\":\"" + ErrorMessages.E11 + "\"}"))),
             @ApiResponse(responseCode = "500", description = "Internal Server Error",
                     content = @Content(mediaType = MediaType.APPLICATION_JSON_VALUE,
                             schema = @Schema(implementation = ErrorResponseDTO.class),
                             examples = @ExampleObject(name = "Erro inesperado",
-                                    value = "{\"error\":\"Erro inesperado.\"}")))
+                                    value = "{\"error\":\"" + ErrorMessages.E500 + "\"}")))
     })
     @PutMapping("/{id}/check-in")
     public ResponseEntity<SuccessResponseDTO> checkIn(
@@ -667,35 +668,35 @@ public class ActivityController {
                     content = @Content(mediaType = MediaType.APPLICATION_JSON_VALUE,
                             schema = @Schema(implementation = ErrorResponseDTO.class),
                             examples = @ExampleObject(name = "Usuário não se inscreveu na atividade",
-                                    value = "{\"error\":\"Você não se inscreveu nesta atividade.\"}"))),
+                                    value = "{\"error\":\"" + ErrorMessages.NAO_INSCRITO + "\"}"))),
             @ApiResponse(responseCode = "401", description = "Unauthorized",
                     content = @Content(mediaType = MediaType.APPLICATION_JSON_VALUE,
                             schema = @Schema(implementation = ErrorResponseDTO.class),
                             examples = {
                                     @ExampleObject(name = "Requisição não-autenticada",
-                                            value = "{\"error\":\"Autenticação necessária.\"}"),
+                                            value = "{\"error\":\"" + ErrorMessages.E19 + "\"}"),
                                     @ExampleObject(name = "Token JWT inválido ou expirado",
-                                            value = "{\"error\":\"Token de autenticação inválido ou expirado.\"}")
+                                            value = "{\"error\":\"" + ErrorMessages.TOKEN_INVALID + "\"}")
                             })),
             @ApiResponse(responseCode = "403", description = "Forbidden",
                     content = @Content(mediaType = MediaType.APPLICATION_JSON_VALUE,
                             schema = @Schema(implementation = ErrorResponseDTO.class),
                             examples = {
                                     @ExampleObject(name = "Conta desativada",
-                                            value = "{\"error\":\"Esta conta foi desativada e não pode ser utilizada.\"}"),
+                                            value = "{\"error\":\"" + ErrorMessages.E6 + "\"}"),
                                     @ExampleObject(name = "Não pode cancelar inscrição pois presença já foi confirmada",
-                                            value = "{\"error\":\"Não é possível cancelar a inscrição, pois sua presença já foi confirmada.\"}")
+                                            value = "{\"error\":\"" + ErrorMessages.E18 + "\"}")
                             })),
             @ApiResponse(responseCode = "404", description = "Not Found",
                     content = @Content(mediaType = MediaType.APPLICATION_JSON_VALUE,
                             schema = @Schema(implementation = ErrorResponseDTO.class),
                             examples = @ExampleObject(name = "Atividade não encontrada",
-                                    value = "{\"error\":\"Atividade não encontrada.\"}"))),
+                                    value = "{\"error\":\"" + ErrorMessages.ATIVIDADE_NAO_ENCONTRADA + "\"}"))),
             @ApiResponse(responseCode = "500", description = "Internal Server Error",
                     content = @Content(mediaType = MediaType.APPLICATION_JSON_VALUE,
                             schema = @Schema(implementation = ErrorResponseDTO.class),
                             examples = @ExampleObject(name = "Erro inesperado",
-                                    value = "{\"error\":\"Erro inesperado.\"}")))
+                                    value = "{\"error\":\"" + ErrorMessages.E500 + "\"}")))
     })
     @DeleteMapping("/{id}/unsubscribe")
     public ResponseEntity<SuccessResponseDTO> unsubscribe(
@@ -716,29 +717,29 @@ public class ActivityController {
                             schema = @Schema(implementation = ErrorResponseDTO.class),
                             examples = {
                                     @ExampleObject(name = "Requisição não-autenticada",
-                                            value = "{\"error\":\"Autenticação necessária.\"}"),
+                                            value = "{\"error\":\"" + ErrorMessages.E19 + "\"}"),
                                     @ExampleObject(name = "Token JWT inválido ou expirado",
-                                            value = "{\"error\":\"Token de autenticação inválido ou expirado.\"}")
+                                            value = "{\"error\":\"" + ErrorMessages.TOKEN_INVALID + "\"}")
                             })),
             @ApiResponse(responseCode = "403", description = "Forbidden",
                     content = @Content(mediaType = MediaType.APPLICATION_JSON_VALUE,
                             schema = @Schema(implementation = ErrorResponseDTO.class),
                             examples = {
                                     @ExampleObject(name = "Conta desativada",
-                                            value = "{\"error\":\"Esta conta foi desativada e não pode ser utilizada.\"}"),
+                                            value = "{\"error\":\"" + ErrorMessages.E6 + "\"}"),
                                     @ExampleObject(name = "Permissão insuficiente",
-                                            value = "{\"error\":\"Apenas o criador da atividade pode exclui-la.\"}")
+                                            value = "{\"error\":\"" + ErrorMessages.E15 + "\"}")
                             })),
             @ApiResponse(responseCode = "404", description = "Not Found",
                     content = @Content(mediaType = MediaType.APPLICATION_JSON_VALUE,
                             schema = @Schema(implementation = ErrorResponseDTO.class),
                             examples = @ExampleObject(name = "Atividade não encontrada",
-                                    value = "{\"error\":\"Atividade não encontrada.\"}"))),
+                                    value = "{\"error\":\"" + ErrorMessages.ATIVIDADE_NAO_ENCONTRADA + "\"}"))),
             @ApiResponse(responseCode = "500", description = "Internal Server Error",
                     content = @Content(mediaType = MediaType.APPLICATION_JSON_VALUE,
                             schema = @Schema(implementation = ErrorResponseDTO.class),
                             examples = @ExampleObject(name = "Erro inesperado",
-                                    value = "{\"error\":\"Erro inesperado.\"}")))
+                                    value = "{\"error\":\"" + ErrorMessages.E500 + "\"}")))
     })
     @DeleteMapping("/{id}/delete")
     public ResponseEntity<SuccessResponseDTO> deleteActivity(

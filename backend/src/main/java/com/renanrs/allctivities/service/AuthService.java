@@ -9,6 +9,7 @@ import com.renanrs.allctivities.entity.User;
 import com.renanrs.allctivities.entity.UserAchievement;
 import com.renanrs.allctivities.exception.ConflictException;
 import com.renanrs.allctivities.exception.EntityNotFoundException;
+import com.renanrs.allctivities.exception.ErrorMessages;
 import com.renanrs.allctivities.exception.ForbiddenException;
 import com.renanrs.allctivities.exception.UnauthorizedException;
 import com.renanrs.allctivities.repository.UserAchievementRepository;
@@ -35,7 +36,7 @@ public class AuthService {
 
     public SuccessResponseDTO register(CreateUserDTO dto) {
         if (userRepository.existsByEmail(dto.email()) || userRepository.existsByCpf(dto.cpf())) {
-            throw new ConflictException("O e-mail ou CPF informado já pertence a outro usuário.");
+            throw new ConflictException(ErrorMessages.E3);
         }
 
         User user = new User();
@@ -55,14 +56,14 @@ public class AuthService {
     @Transactional(readOnly = true)
     public AuthDataDTO signIn(SignInDTO dto) {
         User user = userRepository.findByEmail(dto.email())
-                .orElseThrow(() -> new EntityNotFoundException("Usuário não encontrado."));
+                .orElseThrow(() -> new EntityNotFoundException(ErrorMessages.E4));
 
         if (!passwordEncoder.matches(dto.password(), user.getPassword())) {
-            throw new UnauthorizedException("Senha incorreta.");
+            throw new UnauthorizedException(ErrorMessages.E5);
         }
 
         if (user.getDeletedAt() != null) {
-            throw new ForbiddenException("Esta conta foi desativada e não pode ser utilizada.");
+            throw new ForbiddenException(ErrorMessages.E6);
         }
 
         List<AchievementDTO> achievements = mapAchievements(userAchievementRepository.findByUser(user));
