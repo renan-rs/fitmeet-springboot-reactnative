@@ -234,6 +234,9 @@ public class ActivityService {
         if (!activity.getCreator().getId().equals(requester.getId())) {
             throw new ForbiddenException(ErrorMessages.E14);
         }
+        if (activity.getCompletedAt() != null) {
+            throw new ForbiddenException(ErrorMessages.ATIVIDADE_JA_CONCLUIDA);
+        }
 
         activity.setTitle(dto.title());
         activity.setDescription(dto.description());

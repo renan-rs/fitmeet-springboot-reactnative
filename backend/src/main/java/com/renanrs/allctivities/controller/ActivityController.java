@@ -476,7 +476,9 @@ public class ActivityController {
                                     @ExampleObject(name = "Conta desativada",
                                             value = "{\"error\":\"" + ErrorMessages.E6 + "\"}"),
                                     @ExampleObject(name = "Permissão insuficiente",
-                                            value = "{\"error\":\"" + ErrorMessages.E14 + "\"}")
+                                            value = "{\"error\":\"" + ErrorMessages.E14 + "\"}"),
+                                    @ExampleObject(name = "Atividade já concluída",
+                                            value = "{\"error\":\"" + ErrorMessages.ATIVIDADE_JA_CONCLUIDA + "\"}")
                             })),
             @ApiResponse(responseCode = "404", description = "Not Found",
                     content = @Content(mediaType = MediaType.APPLICATION_JSON_VALUE,
