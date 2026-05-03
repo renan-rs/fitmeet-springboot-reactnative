@@ -35,14 +35,16 @@ public class AuthService {
     private final S3Service s3Service;
 
     public SuccessResponseDTO register(CreateUserDTO dto) {
-        if (userRepository.existsByEmail(dto.email()) || userRepository.existsByCpf(dto.cpf())) {
+        String normalizedCpf = dto.cpf().replaceAll("[^0-9]", "");
+
+        if (userRepository.existsByEmail(dto.email()) || userRepository.existsByCpf(normalizedCpf)) {
             throw new ConflictException(ErrorMessages.E3);
         }
 
         User user = new User();
         user.setName(dto.name());
         user.setEmail(dto.email());
-        user.setCpf(dto.cpf());
+        user.setCpf(normalizedCpf);
         user.setPassword(passwordEncoder.encode(dto.password()));
         user.setXp(0);
         user.setLevel(0);
