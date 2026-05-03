@@ -280,7 +280,7 @@ public class ActivityService {
             throw new ForbiddenException(ErrorMessages.E17);
         }
         if (LocalDateTime.now().isBefore(activity.getScheduledDate())) {
-            throw new BusinessException(ErrorMessages.ATIVIDADE_CONCLUIR_ANTES_DATA);
+            throw new ForbiddenException(ErrorMessages.ATIVIDADE_CONCLUIR_ANTES_DATA);
         }
 
         activity.setCompletedAt(LocalDateTime.now());

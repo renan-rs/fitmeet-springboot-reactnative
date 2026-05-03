@@ -529,7 +529,9 @@ public class ActivityController {
                                     @ExampleObject(name = "Conta desativada",
                                             value = "{\"error\":\"" + ErrorMessages.E6 + "\"}"),
                                     @ExampleObject(name = "Permissão insuficiente",
-                                            value = "{\"error\":\"" + ErrorMessages.E17 + "\"}")
+                                            value = "{\"error\":\"" + ErrorMessages.E17 + "\"}"),
+                                    @ExampleObject(name = "Atividade não pode ser concluída antes da data agendada",
+                                            value = "{\"error\":\"" + ErrorMessages.ATIVIDADE_CONCLUIR_ANTES_DATA + "\"}")
                             })),
             @ApiResponse(responseCode = "404", description = "Not Found",
                     content = @Content(mediaType = MediaType.APPLICATION_JSON_VALUE,
