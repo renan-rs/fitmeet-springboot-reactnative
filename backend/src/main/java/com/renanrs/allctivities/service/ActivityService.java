@@ -284,7 +284,12 @@ public class ActivityService {
 
         activity.setCompletedAt(LocalDateTime.now());
         activityRepository.save(activity);
-        xpService.awardXp(requester, XpService.XP_PER_CONCLUDE_ACTIVITY);
+
+        boolean hasCheckedInParticipants = activity.getParticipants().stream()
+                .anyMatch(p -> p.getConfirmedAt() != null);
+        if (hasCheckedInParticipants) {
+            xpService.awardXp(requester, XpService.XP_PER_CONCLUDE_ACTIVITY);
+        }
         achievementService.checkAndGrant(requester, "FIRST_ACTIVITY_CONCLUDED");
 
         return new SuccessResponseDTO("Atividade concluída com sucesso.");
