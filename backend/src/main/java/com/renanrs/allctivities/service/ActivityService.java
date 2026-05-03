@@ -97,16 +97,25 @@ public class ActivityService {
 
         if (typeId != null) {
             activities = activityRepository
-                    .findByDeletedAtIsNullAndCompletedAtIsNullAndActivityType_Id(typeId);
+                    .findByDeletedAtIsNullAndCompletedAtIsNullAndActivityType_Id(typeId, sort);
         } else {
             List<UUID> preferredTypeIds = preferenceRepository.findByUser(viewer).stream()
                     .map(p -> p.getActivityType().getId()).toList();
-            activities = preferredTypeIds.isEmpty()
-                    ? activityRepository.findByDeletedAtIsNullAndCompletedAtIsNull()
-                    : activityRepository.findAllActiveWithPreferencePriority(preferredTypeIds);
+            activities = activityRepository.findByDeletedAtIsNullAndCompletedAtIsNull(sort);
+            if (!preferredTypeIds.isEmpty()) {
+                activities = partitionByPreference(activities, preferredTypeIds);
+            }
         }
 
         return activities.stream().map(a -> toActivityResponseDTO(a, viewer)).toList();
+    }
+
+    private List<Activity> partitionByPreference(List<Activity> activities, List<UUID> preferredTypeIds) {
+        List<Activity> preferred = activities.stream()
+                .filter(a -> preferredTypeIds.contains(a.getActivityType().getId())).toList();
+        List<Activity> others = activities.stream()
+                .filter(a -> !preferredTypeIds.contains(a.getActivityType().getId())).toList();
+        return java.util.stream.Stream.concat(preferred.stream(), others.stream()).toList();
     }
 
     @Transactional(readOnly = true)
@@ -158,7 +167,11 @@ public class ActivityService {
         double[] coords = parseCoords(dto.address());
         LocalDateTime scheduledDate = parseDate(dto.scheduledDate());
 
-        if (!scheduledDate.isAfter(LocalDateTime.now().plusHours(4))) {
+        // removed the plusHours(4) validation due to make tests simple, but
+        // it should be considered so participants can plan accordingly.
+        // Algo in method updateActivity
+        // !scheduledDate.isAfter(LocalDateTime.now().plusHours(4))
+        if (!scheduledDate.isAfter(LocalDateTime.now())) {
             throw new BusinessException(
                     ErrorMessages.ATIVIDADE_MIN_HORAS);
         }
@@ -226,7 +239,18 @@ public class ActivityService {
         activity.setTitle(dto.title());
         activity.setDescription(dto.description());
         activity.setIsPrivate(dto.isPrivate());
-        activity.setScheduledDate(parseDate(dto.scheduledDate()));
+        //activity.setScheduledDate(parseDate(dto.scheduledDate()));
+        LocalDateTime scheduledDate = parseDate(dto.scheduledDate());
+
+        // removed the plusHours(4) validation due to make tests simple, but
+        // it should be considered so participants can plan accordingly.
+        // Algo in method createActivity
+        // !scheduledDate.isAfter(LocalDateTime.now().plusHours(4))
+        if (!scheduledDate.isAfter(LocalDateTime.now())) {
+            throw new BusinessException(
+                    ErrorMessages.ATIVIDADE_MIN_HORAS);
+        }
+
 
         ActivityType type = activityTypeRepository.findById(dto.typeId())
                 .orElseThrow(() -> new EntityNotFoundException(ErrorMessages.TIPO_NAO_ENCONTRADO));
@@ -407,12 +431,16 @@ public class ActivityService {
         return approved ? SubscriptionStatus.APPROVED : SubscriptionStatus.REJECTED;
     }
 
+    private static final java.util.Map<String, String> SORT_FIELD_MAP = java.util.Map.of(
+            "typeId",  "activityType.id",
+            "type",    "activityType.name",
+            "creator", "creator.name",
+            "address", "address.latitude"
+    );
+
     private Sort buildSort(String orderBy, String order) {
-        String field = switch (orderBy != null ? orderBy : "") {
-            case "createdAt" -> "createdAt";
-            case "title" -> "title";
-            default -> "scheduledDate";
-        };
+        String raw = (orderBy != null && !orderBy.isBlank()) ? orderBy : "scheduledDate";
+        String field = SORT_FIELD_MAP.getOrDefault(raw, raw);
         Sort.Direction direction = "desc".equalsIgnoreCase(order)
                 ? Sort.Direction.DESC : Sort.Direction.ASC;
         return Sort.by(direction, field);

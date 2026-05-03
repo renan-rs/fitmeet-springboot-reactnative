@@ -4,6 +4,7 @@ import com.renanrs.allctivities.entity.Activity;
 import com.renanrs.allctivities.entity.User;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
@@ -21,9 +22,9 @@ public interface ActivityRepository extends JpaRepository<Activity, UUID> {
 
     Page<Activity> findByDeletedAtIsNullAndCompletedAtIsNullAndActivityType_Id(UUID typeId, Pageable pageable);
 
-    List<Activity> findByDeletedAtIsNullAndCompletedAtIsNull();
+    List<Activity> findByDeletedAtIsNullAndCompletedAtIsNull(Sort sort);
 
-    List<Activity> findByDeletedAtIsNullAndCompletedAtIsNullAndActivityType_Id(UUID typeId);
+    List<Activity> findByDeletedAtIsNullAndCompletedAtIsNullAndActivityType_Id(UUID typeId, Sort sort);
 
     // Public listing with preference-type priority (preferred types shown first)
     @Query(value = """
