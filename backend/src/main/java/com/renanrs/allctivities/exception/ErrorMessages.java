@@ -34,7 +34,7 @@ public final class ErrorMessages {
     public static final String PARTICIPANTE_NAO_ENCONTRADO = "Participante não encontrado.";
     // public static final String ATIVIDADE_MIN_HORAS = "A atividade deve ser agendada para pelo menos 4 horas a partir de agora.";
     public static final String ATIVIDADE_MIN_HORAS       = "A atividade deve ser agendada para uma data futura.";
-    public static final String ATIVIDADE_JA_OCORREU      = "Não é possível se inscrever em uma atividade que já ocorreu ou está ocorrendo.";
+    public static final String ATIVIDADE_JA_OCORREU      = "Não é possível se inscrever em uma atividade concluída (ou que está ocorrendo).";
     public static final String ATIVIDADE_CONCLUIR_ANTES_DATA = "Não é possível concluir uma atividade antes da data agendada.";
     public static final String ATIVIDADE_JA_CONCLUIDA        = "Não é possível editar uma atividade que já foi concluída.";
     public static final String ATIVIDADE_JA_FOI_CONCLUIDA    = "Essa atividade já foi concluída.";

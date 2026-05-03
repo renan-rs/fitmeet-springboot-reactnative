@@ -206,6 +206,9 @@ public class ActivityService {
     public SubscribeToActivityResponseDTO subscribe(UUID activityId, User user) {
         Activity activity = findActive(activityId);
 
+        if (participantRepository.existsByActivityAndUser(activity, user)) {
+            throw new ConflictException(ErrorMessages.E7);
+        }
         if (activity.getCreator().getId().equals(user.getId())) {
             throw new ForbiddenException(ErrorMessages.E8);
         }
@@ -213,10 +216,7 @@ public class ActivityService {
             throw new ForbiddenException(ErrorMessages.E12);
         }
         if (!LocalDateTime.now().isBefore(activity.getScheduledDate())) {
-            throw new BusinessException(ErrorMessages.ATIVIDADE_JA_OCORREU);
-        }
-        if (participantRepository.existsByActivityAndUser(activity, user)) {
-            throw new ConflictException(ErrorMessages.E7);
+            throw new ForbiddenException(ErrorMessages.ATIVIDADE_JA_OCORREU);
         }
 
         ActivityParticipant participant = new ActivityParticipant();

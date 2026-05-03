@@ -414,7 +414,9 @@ public class ActivityController {
                                     @ExampleObject(name = "Criador não pode ser participante",
                                             value = "{\"error\":\"" + ErrorMessages.E8 + "\"}"),
                                     @ExampleObject(name = "Não pode se inscrever em atividade concluída",
-                                            value = "{\"error\":\"" + ErrorMessages.E12 + "\"}")
+                                            value = "{\"error\":\"" + ErrorMessages.E12 + "\"}"),
+                                    @ExampleObject(name = "Não pode se inscrever em atividade que já ocorreu ou está ocorrendo",
+                                            value = "{\"error\":\"" + ErrorMessages.ATIVIDADE_JA_OCORREU + "\"}")
                             })),
             @ApiResponse(responseCode = "404", description = "Not Found",
                     content = @Content(mediaType = MediaType.APPLICATION_JSON_VALUE,
