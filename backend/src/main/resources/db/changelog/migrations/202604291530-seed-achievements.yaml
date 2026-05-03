@@ -1,0 +1,70 @@
+databaseChangeLog:
+  - changeSet:
+      id: 202604291530
+      author: 'Renan Siqueira'
+      comment: 'Expand criterion column and seed initial achievements'
+      changes:
+        - modifyDataType:
+            tableName: achievements
+            columnName: criterion
+            newDataType: varchar(50)
+        - insert:
+            tableName: achievements
+            columns:
+              - column:
+                  name: id
+                  value: '13de83f4-054d-4331-8d12-74546f02894b'
+              - column:
+                  name: name
+                  value: 'Câmera, Ação!'
+              - column:
+                  name: criterion
+                  value: 'FIRST_AVATAR'
+        - insert:
+            tableName: achievements
+            columns:
+              - column:
+                  name: id
+                  value: 'e9e0fff7-d598-449d-9456-db4b01b391c0'
+              - column:
+                  name: name
+                  value: 'Subindo na Vida'
+              - column:
+                  name: criterion
+                  value: 'FIRST_LEVEL_UP'
+        - insert:
+            tableName: achievements
+            columns:
+              - column:
+                  name: id
+                  value: '331e3a00-31bb-4602-b510-41e07c15321a'
+              - column:
+                  name: name
+                  value: 'Primeiro Passo'
+              - column:
+                  name: criterion
+                  value: 'FIRST_CHECK_IN'
+        - insert:
+            tableName: achievements
+            columns:
+              - column:
+                  name: id
+                  value: '4bbaae43-8dfc-49e9-92b7-c73834996154'
+              - column:
+                  name: name
+                  value: 'Líder NATO'
+              - column:
+                  name: criterion
+                  value: 'FIRST_ACTIVITY_CREATED'
+        - insert:
+            tableName: achievements
+            columns:
+              - column:
+                  name: id
+                  value: 'd0edf7bc-3f0e-4d56-9050-b77b9389c8a9'
+              - column:
+                  name: name
+                  value: 'Ponto Final'
+              - column:
+                  name: criterion
+                  value: 'FIRST_ACTIVITY_CONCLUDED'

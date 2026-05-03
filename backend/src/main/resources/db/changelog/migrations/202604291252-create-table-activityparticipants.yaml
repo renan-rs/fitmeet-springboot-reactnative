@@ -1,0 +1,40 @@
+databaseChangeLog:
+  - changeSet:
+      id: 202604291252
+      author: 'Renan Siqueira'
+      changes:
+        - createTable:
+            tableName: activity_participants
+            columns:
+              - column:
+                  name: id
+                  type: UUID
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: activity_id
+                  type: UUID
+                  constraints:
+                    nullable: false
+                    referencedTableName: activities
+                    referencedColumnNames: id
+                    foreignKeyName: fk_activityparticipants_activity
+              - column:
+                  name: user_id
+                  type: UUID
+                  constraints:
+                    nullable: false
+                    referencedTableName: users
+                    referencedColumnNames: id
+                    foreignKeyName: fk_activityparticipants_user
+              - column:
+                  name: approved
+                  type: boolean
+                  constraints:
+                    nullable: true
+              - column:
+                  name: confirmed_at
+                  type: timestamp
+                  constraints:
+                    nullable: true

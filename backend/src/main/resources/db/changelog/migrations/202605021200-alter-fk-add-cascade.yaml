@@ -1,0 +1,93 @@
+# Cascade por atividade deletada:
+#   - activity_addresses.activity_id
+#   - activity_participants.activity_id
+#
+# Cascade por achievement deletado:
+#   - user_achievements.achievement_id
+#
+# Cascade por usuário deletado:
+#   - preferences.user_id
+#   - activities.creator_id
+#   - activity_participants.user_id
+#   - user_achievements.user_id
+databaseChangeLog:
+  - changeSet:
+      id: 202605021200
+      author: 'Renan Siqueira'
+      changes:
+        - dropForeignKeyConstraint:
+            baseTableName: activity_addresses
+            constraintName: fk_activityaddresses_activity
+        - addForeignKeyConstraint:
+            constraintName: fk_activityaddresses_activity
+            baseTableName: activity_addresses
+            baseColumnNames: activity_id
+            referencedTableName: activities
+            referencedColumnNames: id
+            onDelete: CASCADE
+
+        - dropForeignKeyConstraint:
+            baseTableName: activity_participants
+            constraintName: fk_activityparticipants_activity
+        - addForeignKeyConstraint:
+            constraintName: fk_activityparticipants_activity
+            baseTableName: activity_participants
+            baseColumnNames: activity_id
+            referencedTableName: activities
+            referencedColumnNames: id
+            onDelete: CASCADE
+
+        - dropForeignKeyConstraint:
+            baseTableName: user_achievements
+            constraintName: fk_userachievements_achievement
+        - addForeignKeyConstraint:
+            constraintName: fk_userachievements_achievement
+            baseTableName: user_achievements
+            baseColumnNames: achievement_id
+            referencedTableName: achievements
+            referencedColumnNames: id
+            onDelete: CASCADE
+
+        - dropForeignKeyConstraint:
+            baseTableName: preferences
+            constraintName: fk_preferences_user
+        - addForeignKeyConstraint:
+            constraintName: fk_preferences_user
+            baseTableName: preferences
+            baseColumnNames: user_id
+            referencedTableName: users
+            referencedColumnNames: id
+            onDelete: CASCADE
+
+        - dropForeignKeyConstraint:
+            baseTableName: activities
+            constraintName: fk_activities_user
+        - addForeignKeyConstraint:
+            constraintName: fk_activities_user
+            baseTableName: activities
+            baseColumnNames: creator_id
+            referencedTableName: users
+            referencedColumnNames: id
+            onDelete: CASCADE
+
+        - dropForeignKeyConstraint:
+            baseTableName: activity_participants
+            constraintName: fk_activityparticipants_user
+        - addForeignKeyConstraint:
+            constraintName: fk_activityparticipants_user
+            baseTableName: activity_participants
+            baseColumnNames: user_id
+            referencedTableName: users
+            referencedColumnNames: id
+            onDelete: CASCADE
+
+        - dropForeignKeyConstraint:
+            baseTableName: user_achievements
+            constraintName: fk_userachievements_user
+        - addForeignKeyConstraint:
+            constraintName: fk_userachievements_user
+            baseTableName: user_achievements
+            baseColumnNames: user_id
+            referencedTableName: users
+            referencedColumnNames: id
+            onDelete: CASCADE

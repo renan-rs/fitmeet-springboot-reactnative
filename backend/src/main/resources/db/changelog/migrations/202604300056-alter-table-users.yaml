@@ -1,0 +1,9 @@
+databaseChangeLog:
+  - changeSet:
+      id: 202604300056
+      author: 'Renan Siqueira'
+      changes:
+        - modifyDataType:
+            tableName: users
+            columnName: cpf
+            newDataType: varchar(14)

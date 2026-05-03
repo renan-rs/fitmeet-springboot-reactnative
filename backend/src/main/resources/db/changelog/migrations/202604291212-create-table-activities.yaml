@@ -1,0 +1,77 @@
+databaseChangeLog:
+  - changeSet:
+      id: 202604291212
+      author: 'Renan Siqueira'
+      changes:
+        - createTable:
+            tableName: activities
+            columns:
+              - column:
+                  name: id
+                  type: UUID
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: title
+                  type: varchar(70)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: description
+                  type: varchar(255)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: type
+                  type: UUID
+                  constraints:
+                    nullable: false
+                    referencedTableName: activity_types
+                    referencedColumnNames: id
+                    foreignKeyName: fk_activities_activitytype
+              - column:
+                  name: confirmation_code
+                  type: varchar(6)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: image
+                  type: varchar(1000)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: scheduled_date
+                  type: timestamp
+                  constraints:
+                    nullable: false
+              - column:
+                  name: created_at
+                  type: timestamp
+                  defaultValueComputed: now()
+                  constraints:
+                    nullable: false
+              - column:
+                  name: deleted_at
+                  type: timestamp
+                  constraints:
+                    nullable: true
+              - column:
+                  name: completed_at
+                  type: timestamp
+                  constraints:
+                    nullable: true
+              - column:
+                  name: private
+                  type: boolean
+                  defaultValue: false
+                  constraints:
+                    nullable: false
+              - column:
+                  name: creator_id
+                  type: UUID
+                  constraints:
+                    nullable: false
+                    referencedTableName: users
+                    referencedColumnNames: id
+                    foreignKeyName: fk_activities_user

@@ -1,0 +1,30 @@
+databaseChangeLog:
+  - changeSet:
+      id: 202604281948
+      author: 'Renan Siqueira'
+      changes:
+        - createTable:
+            tableName: user_achievements
+            columns:
+              - column:
+                  name: id
+                  type: UUID
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: achievement_id
+                  type: UUID
+                  constraints:
+                    nullable: false
+                    referencedTableName: achievements
+                    referencedColumnNames: id
+                    foreignKeyName: fk_userachievements_achievement
+              - column:
+                  name: user_id
+                  type: UUID
+                  constraints:
+                    nullable: false
+                    referencedTableName: users
+                    referencedColumnNames: id
+                    foreignKeyName: fk_userachievements_user

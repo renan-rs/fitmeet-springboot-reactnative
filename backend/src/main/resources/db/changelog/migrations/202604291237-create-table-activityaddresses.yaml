@@ -1,0 +1,33 @@
+databaseChangeLog:
+  - changeSet:
+      id: 202604291237
+      author: 'Renan Siqueira'
+      changes:
+        - createTable:
+            tableName: activity_addresses
+            columns:
+              - column:
+                  name: id
+                  type: UUID
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: activity_id
+                  type: UUID
+                  constraints:
+                    nullable: false
+                    unique: true
+                    referencedTableName: activities
+                    referencedColumnNames: id
+                    foreignKeyName: fk_activityaddresses_activity
+              - column:
+                  name: latitude
+                  type: double precision
+                  constraints:
+                    nullable: false
+              - column:
+                  name: longitude
+                  type: double precision
+                  constraints:
+                    nullable: false
