@@ -115,9 +115,12 @@ public class ActivityController {
             @Parameter(description = "Número da página.") @RequestParam(defaultValue = "1") int page,
             @Parameter(description = "Tamanho da página.") @RequestParam(defaultValue = "10") int pageSize,
             @Parameter(description = "Filtrar atividades por tipo.") @RequestParam(required = false) UUID typeId,
-            @Parameter(description = "Ordenar atividades por um campo específico: scheduledDate | createdAt | title.")
-                @RequestParam(required = false, defaultValue = "createdAt") String orderBy,
-            @Parameter(description = "Ordem das atividades: asc | desc.") @RequestParam(required = false, defaultValue = "desc") String order) {
+            @Parameter(description = "Ordenar atividades por um campo específico: scheduledDate | createdAt | title.",
+                schema = @Schema(type = "string", defaultValue = "createdAt"))
+                @RequestParam(required = false) String orderBy,
+            @Parameter(description = "Ordem das atividades: asc | desc.",
+                schema = @Schema(type = "string", defaultValue = "desc"))
+                @RequestParam(required = false) String order) {
         return ResponseEntity.ok(activityService.listActivities(page, pageSize, typeId, orderBy, order,
                 userDetails.user()));
     }
@@ -152,8 +155,10 @@ public class ActivityController {
     public ResponseEntity<List<ActivityResponseDTO>> listAllActivities(
             @AuthenticationPrincipal AuthenticatedUser userDetails,
             @Parameter(description = "Filtrar atividades por tipo.") @RequestParam(required = false) UUID typeId,
-            @Parameter(description = "Ordenar as atividades por um campo específico: scheduledDate | createdAt | title.") @RequestParam(required = false, defaultValue = "createdAt") String orderBy,
-            @Parameter(description = "Ordem das atividades: asc | desc.") @RequestParam(required = false, defaultValue = "desc") String order) {
+            @Parameter(description = "Ordenar as atividades por um campo específico: scheduledDate | createdAt | title.",
+                schema = @Schema(type = "string", defaultValue = "createdAt")) @RequestParam(required = false) String orderBy,
+            @Parameter(description = "Ordem das atividades: asc | desc.",
+                schema = @Schema(type = "string", defaultValue = "desc")) @RequestParam(required = false) String order) {
         return ResponseEntity.ok(activityService.listAllActivities(typeId, orderBy, order,
                 userDetails.user()));
     }

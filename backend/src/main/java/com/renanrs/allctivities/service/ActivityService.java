@@ -79,12 +79,17 @@ public class ActivityService {
         if (typeId != null) {
             result = activityRepository
                     .findByDeletedAtIsNullAndCompletedAtIsNullAndActivityType_Id(typeId, pageable);
-        } else {
+        } else if (orderBy == null || orderBy.isBlank()) {
             List<UUID> preferredTypeIds = preferenceRepository.findByUser(viewer).stream()
                     .map(p -> p.getActivityType().getId()).toList();
-            result = preferredTypeIds.isEmpty()
-                    ? activityRepository.findByDeletedAtIsNullAndCompletedAtIsNull(pageable)
-                    : activityRepository.findActiveWithPreferencePriority(preferredTypeIds, pageable);
+            if (preferredTypeIds.isEmpty()) {
+                result = activityRepository.findByDeletedAtIsNullAndCompletedAtIsNull(pageable);
+            } else {
+                result = activityRepository.findActiveWithPreferencePriority(
+                        preferredTypeIds, PageRequest.of(page - 1, pageSize, sort));
+            }
+        } else {
+            result = activityRepository.findByDeletedAtIsNullAndCompletedAtIsNull(pageable);
         }
 
         return toPaginatedDTO(result, page, pageSize, viewer);
@@ -98,13 +103,15 @@ public class ActivityService {
         if (typeId != null) {
             activities = activityRepository
                     .findByDeletedAtIsNullAndCompletedAtIsNullAndActivityType_Id(typeId, sort);
-        } else {
+        } else if (orderBy == null || orderBy.isBlank()) {
             List<UUID> preferredTypeIds = preferenceRepository.findByUser(viewer).stream()
                     .map(p -> p.getActivityType().getId()).toList();
             activities = activityRepository.findByDeletedAtIsNullAndCompletedAtIsNull(sort);
             if (!preferredTypeIds.isEmpty()) {
                 activities = partitionByPreference(activities, preferredTypeIds);
             }
+        } else {
+            activities = activityRepository.findByDeletedAtIsNullAndCompletedAtIsNull(sort);
         }
 
         return activities.stream().map(a -> toActivityResponseDTO(a, viewer)).toList();
@@ -449,10 +456,10 @@ public class ActivityService {
     );
 
     private Sort buildSort(String orderBy, String order) {
-        String raw = (orderBy != null && !orderBy.isBlank()) ? orderBy : "scheduledDate";
+        String raw = (orderBy != null && !orderBy.isBlank()) ? orderBy : "createdAt";
         String field = SORT_FIELD_MAP.getOrDefault(raw, raw);
-        Sort.Direction direction = "desc".equalsIgnoreCase(order)
-                ? Sort.Direction.DESC : Sort.Direction.ASC;
+        Sort.Direction direction = "asc".equalsIgnoreCase(order)
+                ? Sort.Direction.ASC : Sort.Direction.DESC;
         return Sort.by(direction, field);
     }
 
