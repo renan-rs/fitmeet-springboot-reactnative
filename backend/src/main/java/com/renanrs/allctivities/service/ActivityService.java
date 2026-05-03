@@ -169,7 +169,7 @@ public class ActivityService {
 
         // removed the plusHours(4) validation due to make tests simple, but
         // it should be considered so participants can plan accordingly.
-        // Algo in method updateActivity
+        // Also in method updateActivity.
         // !scheduledDate.isAfter(LocalDateTime.now().plusHours(4))
         if (!scheduledDate.isAfter(LocalDateTime.now())) {
             throw new BusinessException(
@@ -239,18 +239,17 @@ public class ActivityService {
         activity.setTitle(dto.title());
         activity.setDescription(dto.description());
         activity.setIsPrivate(dto.isPrivate());
-        //activity.setScheduledDate(parseDate(dto.scheduledDate()));
-        LocalDateTime scheduledDate = parseDate(dto.scheduledDate());
 
+        LocalDateTime scheduledDate = parseDate(dto.scheduledDate());
         // removed the plusHours(4) validation due to make tests simple, but
         // it should be considered so participants can plan accordingly.
-        // Algo in method createActivity
+        // Algo in method createActivity.
         // !scheduledDate.isAfter(LocalDateTime.now().plusHours(4))
         if (!scheduledDate.isAfter(LocalDateTime.now())) {
             throw new BusinessException(
                     ErrorMessages.ATIVIDADE_MIN_HORAS);
         }
-
+        activity.setScheduledDate(parseDate(dto.scheduledDate()));
 
         ActivityType type = activityTypeRepository.findById(dto.typeId())
                 .orElseThrow(() -> new EntityNotFoundException(ErrorMessages.TIPO_NAO_ENCONTRADO));

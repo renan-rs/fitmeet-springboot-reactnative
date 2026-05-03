@@ -502,7 +502,7 @@ public class ActivityController {
     public ResponseEntity<ActivityResponseDTO> updateActivity(
             @AuthenticationPrincipal AuthenticatedUser userDetails,
             @Parameter(description = "ID da atividade a ser editada.") @PathVariable UUID id,
-            @ModelAttribute UpdateActivityDTO dto) {
+            @Valid @ModelAttribute UpdateActivityDTO dto) {
         return ResponseEntity.ok(activityService.updateActivity(id, dto, userDetails.user()));
     }
 
