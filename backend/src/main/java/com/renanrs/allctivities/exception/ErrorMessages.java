@@ -37,6 +37,7 @@ public final class ErrorMessages {
     public static final String ATIVIDADE_JA_OCORREU      = "Não é possível se inscrever em uma atividade que já ocorreu ou está ocorrendo.";
     public static final String ATIVIDADE_CONCLUIR_ANTES_DATA = "Não é possível concluir uma atividade antes da data agendada.";
     public static final String ATIVIDADE_JA_CONCLUIDA        = "Não é possível editar uma atividade que já foi concluída.";
+    public static final String ATIVIDADE_JA_FOI_CONCLUIDA    = "Essa atividade já foi concluída.";
     public static final String CHECKIN_ANTES_DO_EVENTO   = "O check-in só é permitido a partir da data e hora do evento.";
     public static final String NAO_INSCRITO              = "Você não se inscreveu nesta atividade.";
     public static final String UPLOAD_FALHOU             = "Falha ao fazer upload da imagem.";

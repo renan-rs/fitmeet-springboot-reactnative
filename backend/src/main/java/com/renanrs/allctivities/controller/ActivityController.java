@@ -533,7 +533,9 @@ public class ActivityController {
                                     @ExampleObject(name = "Permissão insuficiente",
                                             value = "{\"error\":\"" + ErrorMessages.E17 + "\"}"),
                                     @ExampleObject(name = "Atividade não pode ser concluída antes da data agendada",
-                                            value = "{\"error\":\"" + ErrorMessages.ATIVIDADE_CONCLUIR_ANTES_DATA + "\"}")
+                                            value = "{\"error\":\"" + ErrorMessages.ATIVIDADE_CONCLUIR_ANTES_DATA + "\"}"),
+                                    @ExampleObject(name = "Atividade já foi concluída",
+                                            value = "{\"error\":\"" + ErrorMessages.ATIVIDADE_JA_FOI_CONCLUIDA + "\"}")
                             })),
             @ApiResponse(responseCode = "404", description = "Not Found",
                     content = @Content(mediaType = MediaType.APPLICATION_JSON_VALUE,

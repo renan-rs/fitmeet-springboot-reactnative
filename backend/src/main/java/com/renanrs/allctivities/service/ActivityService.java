@@ -281,6 +281,9 @@ public class ActivityService {
         if (!activity.getCreator().getId().equals(requester.getId())) {
             throw new ForbiddenException(ErrorMessages.E17);
         }
+        if (activity.getCompletedAt() != null) {
+            throw new ForbiddenException(ErrorMessages.ATIVIDADE_JA_FOI_CONCLUIDA);
+        }
         if (LocalDateTime.now().isBefore(activity.getScheduledDate())) {
             throw new ForbiddenException(ErrorMessages.ATIVIDADE_CONCLUIR_ANTES_DATA);
         }
