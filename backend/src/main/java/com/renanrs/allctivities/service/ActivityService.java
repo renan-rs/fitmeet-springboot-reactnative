@@ -198,7 +198,6 @@ public class ActivityService {
         activityAddressRepository.save(address);
         activity.setAddress(address);
 
-        xpService.awardXp(creator, XpService.XP_PER_ACTIVITY_CREATED);
         achievementService.checkAndGrant(creator, "FIRST_ACTIVITY_CREATED");
 
         return toActivityResponseDTO(activity, creator);
@@ -285,6 +284,7 @@ public class ActivityService {
 
         activity.setCompletedAt(LocalDateTime.now());
         activityRepository.save(activity);
+        xpService.awardXp(requester, XpService.XP_PER_CONCLUDE_ACTIVITY);
         achievementService.checkAndGrant(requester, "FIRST_ACTIVITY_CONCLUDED");
 
         return new SuccessResponseDTO("Atividade concluída com sucesso.");
@@ -334,7 +334,7 @@ public class ActivityService {
         participantRepository.save(participant);
 
         xpService.awardXp(user, XpService.XP_PER_CHECK_IN);
-        xpService.awardXp(activity.getCreator(), XpService.XP_PER_CHECK_IN);
+        xpService.awardXp(activity.getCreator(), XpService.XP_PER_CREATOR_CHECK_IN);
         achievementService.checkAndGrant(user, "FIRST_CHECK_IN");
 
         return new SuccessResponseDTO("Check-in realizado com sucesso.");

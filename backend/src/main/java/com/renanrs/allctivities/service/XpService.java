@@ -11,8 +11,9 @@ import org.springframework.transaction.annotation.Transactional;
 @Transactional
 public class XpService {
 
-    public static final int XP_PER_ACTIVITY_CREATED = 30;
     public static final int XP_PER_CHECK_IN = 50;
+    public static final int XP_PER_CREATOR_CHECK_IN = 20;
+    public static final int XP_PER_CONCLUDE_ACTIVITY = 50;
     private static final int XP_PER_LEVEL = 100;
 
     private final UserRepository userRepository;
