@@ -21,6 +21,9 @@ public record ActivityResponseDTO(
         LocalDateTime createdAt,
         LocalDateTime completedAt,
         ActivityCreatorDTO creator,
-        @JsonInclude(JsonInclude.Include.NON_NULL) SubscriptionStatus userSubscriptionStatus,
+
+        //@JsonInclude(JsonInclude.Include.NON_NULL)
+        SubscriptionStatus userSubscriptionStatus,
+
         Boolean isPrivate
 ) {}

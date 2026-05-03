@@ -35,6 +35,7 @@ out/
 
 ### VS Code ###
 *.zip
+.RestfulApiTool/
 docker-compose.yaml
 backend/src/main/resources/
 gradle.properties
