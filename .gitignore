@@ -33,9 +33,7 @@ out/
 /nbdist/
 /.nb-gradle/
 
-### VS Code ###
+### Others ###
 *.zip
 .RestfulApiTool/
-docker-compose.yaml
-backend/src/main/resources/
 gradle.properties

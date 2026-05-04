@@ -34,5 +34,4 @@ out/
 /.nb-gradle/
 
 ### Others ###
-docker-compose.yaml
 gradle.properties
