@@ -5,12 +5,17 @@ public final class ErrorMessages {
     private ErrorMessages() {}
 
     // ── E1–E19 (códigos oficiais da especificação) ────────────────────────────
+    // Field validation
     public static final String E1  = "Informe os campos obrigatórios corretamente.";
     public static final String E2  = "A imagem deve ser um arquivo PNG ou JPG.";
+
+    // Users
     public static final String E3  = "O e-mail ou CPF informado já pertence a outro usuário.";
     public static final String E4  = "Usuário não encontrado.";
     public static final String E5  = "Senha incorreta.";
     public static final String E6  = "Esta conta foi desativada e não pode ser utilizada.";
+
+    // Activities
     public static final String E7  = "Você já se registrou nesta atividade.";
     public static final String E8  = "O criador da atividade não pode se inscrever como um participante.";
     public static final String E9  = "Apenas participantes aprovados na atividade podem fazer check-in.";
@@ -23,6 +28,8 @@ public final class ErrorMessages {
     public static final String E16 = "Apenas o criador da atividade pode aprovar ou negar participantes.";
     public static final String E17 = "Apenas o criador da atividade pode concluí-la.";
     public static final String E18 = "Não é possível cancelar a inscrição, pois sua presença já foi confirmada.";
+
+    // Auth
     public static final String E19 = "Autenticação necessária.";
 
     // ── Extras ────────────────────────────────────────────────────────────────

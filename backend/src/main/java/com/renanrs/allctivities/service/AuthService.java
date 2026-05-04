@@ -35,17 +35,20 @@ public class AuthService {
     private final S3Service s3Service;
 
     public SuccessResponseDTO register(CreateUserDTO dto) {
+        String name = dto.name().trim();
+        String email = dto.email().trim();
+        String password = dto.password().trim();
         String normalizedCpf = dto.cpf().replaceAll("[^0-9]", "");
 
-        if (userRepository.existsByEmail(dto.email()) || userRepository.existsByCpf(normalizedCpf)) {
+        if (userRepository.existsByEmail(email) || userRepository.existsByCpf(normalizedCpf)) {
             throw new ConflictException(ErrorMessages.E3);
         }
 
         User user = new User();
-        user.setName(dto.name());
-        user.setEmail(dto.email());
+        user.setName(name);
+        user.setEmail(email);
         user.setCpf(normalizedCpf);
-        user.setPassword(passwordEncoder.encode(dto.password()));
+        user.setPassword(passwordEncoder.encode(password));
         user.setXp(0);
         user.setLevel(0);
         user.setAvatar(s3Service.defaultAvatarUrl());
@@ -57,10 +60,10 @@ public class AuthService {
 
     @Transactional(readOnly = true)
     public AuthDataDTO signIn(SignInDTO dto) {
-        User user = userRepository.findByEmail(dto.email())
+        User user = userRepository.findByEmail(dto.email().trim())
                 .orElseThrow(() -> new EntityNotFoundException(ErrorMessages.E4));
 
-        if (!passwordEncoder.matches(dto.password(), user.getPassword())) {
+        if (!passwordEncoder.matches(dto.password().trim(), user.getPassword())) {
             throw new UnauthorizedException(ErrorMessages.E5);
         }
 

@@ -187,8 +187,8 @@ public class ActivityService {
         String imageUrl = s3Service.uploadImage(fileName, dto.image());
 
         Activity activity = new Activity();
-        activity.setTitle(dto.title());
-        activity.setDescription(dto.description());
+        activity.setTitle(dto.title().trim());
+        activity.setDescription(dto.description().trim());
         activity.setConfirmationCode(codeGenerator.generate());
         activity.setImage(imageUrl);
         activity.setScheduledDate(scheduledDate);
@@ -245,8 +245,8 @@ public class ActivityService {
             throw new ForbiddenException(ErrorMessages.ATIVIDADE_JA_CONCLUIDA);
         }
 
-        activity.setTitle(dto.title());
-        activity.setDescription(dto.description());
+        activity.setTitle(dto.title().trim());
+        activity.setDescription(dto.description().trim());
         activity.setIsPrivate(dto.isPrivate());
 
         LocalDateTime scheduledDate = parseDate(dto.scheduledDate());
@@ -344,7 +344,7 @@ public class ActivityService {
         if (participant.getConfirmedAt() != null) {
             throw new ConflictException(ErrorMessages.E11);
         }
-        if (!activity.getConfirmationCode().equals(dto.confirmationCode())) {
+        if (!activity.getConfirmationCode().equals(dto.confirmationCode().trim())) {
             throw new BusinessException(ErrorMessages.E10);
         }
 

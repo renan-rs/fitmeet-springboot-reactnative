@@ -52,14 +52,17 @@ public class UserService {
     }
 
     public UserDataDTO updateData(User user, UpdateUserDTO dto) {
-        if (dto.email() != null && !dto.email().equals(user.getEmail())) {
-            if (userRepository.existsByEmailAndIdNot(dto.email(), user.getId())) {
-                throw new ConflictException(ErrorMessages.E3);
+        if (dto.email() != null) {
+            String email = dto.email().trim();
+            if (!email.equals(user.getEmail())) {
+                if (userRepository.existsByEmailAndIdNot(email, user.getId())) {
+                    throw new ConflictException(ErrorMessages.E3);
+                }
+                user.setEmail(email);
             }
-            user.setEmail(dto.email());
         }
-        if (dto.name() != null) user.setName(dto.name());
-        if (dto.password() != null) user.setPassword(passwordEncoder.encode(dto.password()));
+        if (dto.name() != null) user.setName(dto.name().trim());
+        if (dto.password() != null) user.setPassword(passwordEncoder.encode(dto.password().trim()));
         userRepository.save(user);
         List<AchievementDTO> achievements = mapAchievements(userAchievementRepository.findByUser(user));
         return new UserDataDTO(user.getId(), user.getName(), user.getEmail(), user.getCpf(),
