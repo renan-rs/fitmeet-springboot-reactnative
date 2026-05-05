@@ -17,9 +17,9 @@ spring:
     change-log: 'classpath:db/changelog/db.changelog-master.yaml'
     default-schema: public
 
-logging:
-  level:
-    liquibase: DEBUG
+#logging:
+#  level:
+#    liquibase: DEBUG
 
 app:
   jwt:
@@ -31,5 +31,6 @@ aws:
     region: us-east-1
     bucket: images
     endpoint: http://localhost:4566
+    public-url: http://localhost:4566
     access-key: test
     secret-key: test

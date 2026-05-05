@@ -26,6 +26,9 @@ import org.springframework.transaction.annotation.Transactional;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.OffsetDateTime;
+import java.time.ZoneOffset;
+import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeFormatterBuilder;
 import java.time.format.DateTimeParseException;
 import java.util.List;
 import java.util.UUID;
@@ -177,8 +180,8 @@ public class ActivityService {
         // removed the plusHours(4) validation due to make tests simple, but
         // it should be considered so participants can plan accordingly.
         // Also in method updateActivity.
-        // !scheduledDate.isAfter(LocalDateTime.now().plusHours(4))
-        if (!scheduledDate.isAfter(LocalDateTime.now())) {
+        // !scheduledDate.isAfter(LocalDateTime.now(ZoneOffset.UTC).plusHours(4))
+        if (!scheduledDate.isAfter(LocalDateTime.now(ZoneOffset.UTC))) {
             throw new BusinessException(
                     ErrorMessages.ATIVIDADE_MIN_HORAS);
         }
@@ -192,7 +195,7 @@ public class ActivityService {
         activity.setConfirmationCode(codeGenerator.generate());
         activity.setImage(imageUrl);
         activity.setScheduledDate(scheduledDate);
-        activity.setCreatedAt(LocalDateTime.now());
+        activity.setCreatedAt(LocalDateTime.now(ZoneOffset.UTC));
         activity.setIsPrivate(dto.isPrivate());
         activity.setCreator(creator);
         activity.setActivityType(type);
@@ -222,7 +225,7 @@ public class ActivityService {
         if (activity.getCompletedAt() != null) {
             throw new ForbiddenException(ErrorMessages.E12);
         }
-        if (!LocalDateTime.now().isBefore(activity.getScheduledDate())) {
+        if (!LocalDateTime.now(ZoneOffset.UTC).isBefore(activity.getScheduledDate())) {
             throw new ForbiddenException(ErrorMessages.ATIVIDADE_JA_OCORREU);
         }
 
@@ -253,8 +256,8 @@ public class ActivityService {
         // removed the plusHours(4) validation due to make tests simple, but
         // it should be considered so participants can plan accordingly.
         // Algo in method createActivity.
-        // !scheduledDate.isAfter(LocalDateTime.now().plusHours(4))
-        if (!scheduledDate.isAfter(LocalDateTime.now())) {
+        // !scheduledDate.isAfter(LocalDateTime.now(ZoneOffset.UTC).plusHours(4))
+        if (!scheduledDate.isAfter(LocalDateTime.now(ZoneOffset.UTC))) {
             throw new BusinessException(
                     ErrorMessages.ATIVIDADE_MIN_HORAS);
         }
@@ -291,11 +294,11 @@ public class ActivityService {
         if (activity.getCompletedAt() != null) {
             throw new ForbiddenException(ErrorMessages.ATIVIDADE_JA_FOI_CONCLUIDA);
         }
-        if (LocalDateTime.now().isBefore(activity.getScheduledDate())) {
+        if (LocalDateTime.now(ZoneOffset.UTC).isBefore(activity.getScheduledDate())) {
             throw new ForbiddenException(ErrorMessages.ATIVIDADE_CONCLUIR_ANTES_DATA);
         }
 
-        activity.setCompletedAt(LocalDateTime.now());
+        activity.setCompletedAt(LocalDateTime.now(ZoneOffset.UTC));
         activityRepository.save(activity);
 
         boolean hasCheckedInParticipants = activity.getParticipants().stream()
@@ -330,7 +333,7 @@ public class ActivityService {
         if (activity.getCompletedAt() != null) {
             throw new ForbiddenException(ErrorMessages.E13);
         }
-        if (LocalDateTime.now().isBefore(activity.getScheduledDate())) {
+        if (LocalDateTime.now(ZoneOffset.UTC).isBefore(activity.getScheduledDate())) {
             throw new BusinessException(ErrorMessages.CHECKIN_ANTES_DO_EVENTO);
         }
 
@@ -348,7 +351,7 @@ public class ActivityService {
             throw new BusinessException(ErrorMessages.E10);
         }
 
-        participant.setConfirmedAt(LocalDateTime.now());
+        participant.setConfirmedAt(LocalDateTime.now(ZoneOffset.UTC));
         participantRepository.save(participant);
 
         xpService.awardXp(user, XpService.XP_PER_CHECK_IN);
@@ -472,9 +475,17 @@ public class ActivityService {
         }
     }
 
+    private static final DateTimeFormatter FLEXIBLE_DT = new DateTimeFormatterBuilder()
+            .parseCaseInsensitive()
+            .append(DateTimeFormatter.ISO_LOCAL_DATE_TIME)
+            .appendPattern("[XXX][XX][X]")
+            .toFormatter();
+
     private LocalDateTime parseDate(String date) {
         try {
-            return OffsetDateTime.parse(date).toLocalDateTime();
+            return OffsetDateTime.parse(date, FLEXIBLE_DT)
+                    .withOffsetSameInstant(ZoneOffset.UTC)
+                    .toLocalDateTime();
         } catch (DateTimeParseException e) {
             try {
                 return LocalDateTime.parse(date);

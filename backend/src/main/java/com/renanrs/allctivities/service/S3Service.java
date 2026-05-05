@@ -28,6 +28,9 @@ public class S3Service {
     @Value("${aws.s3.endpoint}")
     private String endpoint;
 
+    @Value("${aws.s3.public-url}")
+    private String publicUrl;
+
     @PostConstruct
     public void init() {
         try {
@@ -38,7 +41,7 @@ public class S3Service {
     }
 
     public String defaultAvatarUrl() {
-        return endpoint + "/" + bucket + "/defaults/default-avatar.png";
+        return publicUrl + "/" + bucket + "/defaults/default-avatar.png";
     }
 
     public String uploadImage(String fileName, MultipartFile file) {
@@ -49,7 +52,7 @@ public class S3Service {
                     .contentType(file.getContentType())
                     .build();
             s3Client.putObject(request, RequestBody.fromBytes(file.getBytes()));
-            return endpoint + "/" + bucket + "/" + fileName;
+            return publicUrl + "/" + bucket + "/" + fileName;
         } catch (IOException e) {
             throw new RuntimeException(ErrorMessages.UPLOAD_FALHOU, e);
         }
@@ -62,7 +65,7 @@ public class S3Service {
                 .contentType(contentType)
                 .build();
         s3Client.putObject(request, RequestBody.fromBytes(bytes));
-        return endpoint + "/" + bucket + "/" + fileName;
+        return publicUrl + "/" + bucket + "/" + fileName;
     }
 
     public byte[] downloadImage(String fileName) {

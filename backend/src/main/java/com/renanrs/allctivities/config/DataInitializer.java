@@ -69,18 +69,18 @@ public class DataInitializer implements ApplicationRunner {
     }
 
     private void seedActivityTypes() throws IOException {
-        if (activityTypeRepository.count() > 0) {
-            return;
-        }
+        boolean shouldSeedDb = activityTypeRepository.count() == 0;
         for (TypeSeed seed : TYPE_SEEDS) {
             byte[] bytes = readResource(seed.imagePath());
             String fileName = "types/" + seed.imagePath().substring(seed.imagePath().lastIndexOf('/') + 1);
             String imageUrl = s3Service.uploadImage(fileName, bytes, JPG);
-            ActivityType type = new ActivityType();
-            type.setName(seed.name());
-            type.setDescription(seed.description());
-            type.setImage(imageUrl);
-            activityTypeRepository.save(type);
+            if (shouldSeedDb) {
+                ActivityType type = new ActivityType();
+                type.setName(seed.name());
+                type.setDescription(seed.description());
+                type.setImage(imageUrl);
+                activityTypeRepository.save(type);
+            }
         }
     }
 
