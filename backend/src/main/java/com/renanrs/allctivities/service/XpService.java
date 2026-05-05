@@ -1,5 +1,6 @@
 package com.renanrs.allctivities.service;
 
+import com.renanrs.allctivities.config.XpProperties;
 import com.renanrs.allctivities.entity.User;
 import com.renanrs.allctivities.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
@@ -11,18 +12,26 @@ import org.springframework.transaction.annotation.Transactional;
 @Transactional
 public class XpService {
 
-    public static final int XP_PER_CHECK_IN = 50;
-    public static final int XP_PER_CREATOR_CHECK_IN = 20;
-    public static final int XP_PER_CONCLUDE_ACTIVITY = 50;
-    private static final int XP_PER_LEVEL = 100;
-
     private final UserRepository userRepository;
     private final AchievementService achievementService;
+    private final XpProperties xpProperties;
 
-    public void awardXp(User user, int amount) {
+    public void awardCheckIn(User user) {
+        awardXp(user, xpProperties.getCheckIn());
+    }
+
+    public void awardCreatorCheckIn(User user) {
+        awardXp(user, xpProperties.getCreatorCheckIn());
+    }
+
+    public void awardConcludeActivity(User user) {
+        awardXp(user, xpProperties.getConcludeActivity());
+    }
+
+    private void awardXp(User user, int amount) {
         int oldLevel = user.getLevel();
         user.setXp(user.getXp() + amount);
-        int newLevel = user.getXp() / XP_PER_LEVEL;
+        int newLevel = user.getXp() / xpProperties.getPerLevel();
         if (newLevel > oldLevel) {
             user.setLevel(newLevel);
             achievementService.checkAndGrant(user, "FIRST_LEVEL_UP");

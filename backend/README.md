@@ -29,6 +29,9 @@ Só isso. JDK e Gradle não precisam estar instalados localmente se você rodar 
 
 ## Rodando a aplicação
 
+> O `docker compose up --build` **não executa os testes** — o Dockerfile usa `-x test` intencionalmente.
+> Rode os testes separadamente antes de buildar. Para mais informações veja o tópico [Testes](#testes).
+
 ### Tudo via Docker (recomendado)
 
 Dentro da pasta `backend/`:
@@ -60,17 +63,28 @@ docker compose up postgres localstack
 
 ---
 
+## <span id="testes">Testes</span>
+
+Os testes são **unitários** (Mockito) e não precisam de banco de dados nem LocalStack para rodar.
+
+> O `docker compose up --build` **não executa os testes** — o Dockerfile usa `-x test` intencionalmente. 
+> Rode os testes separadamente antes de buildar.
+
+```bash
+# Rodar todos os testes
+./gradlew test
+
+# Rodar um teste específico
+./gradlew test --tests "com.renanrs.allctivities.service.ActivityServiceTest"
+```
+
+---
+
 ## Outros comandos úteis
 
 ```bash
 # Compilar
 ./gradlew build
-
-# Rodar testes
-./gradlew test
-
-# Rodar um teste específico
-./gradlew test --tests "com.renanrs.allctivities.service.ActivityServiceTest"
 
 # Limpar e recompilar
 ./gradlew clean build
@@ -147,7 +161,7 @@ nível = XP total ÷ 100 (inteiro)
 
 Exemplos: 0–99 XP → nível 0, 100–199 XP → nível 1, 200–299 XP → nível 2.
 
-### Conquistas
+### Conquistas - Achievements
 
 Desbloqueadas automaticamente na primeira vez que o usuário realiza determinada ação.
 
@@ -161,7 +175,7 @@ Desbloqueadas automaticamente na primeira vez que o usuário realiza determinada
 
 ---
 
-## Tipos de atividade
+## Tipos de atividade - Activity Types
 
 Populados automaticamente na primeira inicialização:
 
@@ -218,4 +232,4 @@ Quando o backend sobe via `docker compose`, duas variáveis sobrescrevem o `appl
 ## Resumo curto para ganhar XP
 - Usuário criador de uma atividade ganha 20 XP quando participantes fazem check in em sua atividade.
 - Usuário criador de uma atividade ganha 50 XP quando conclui uma atividade em que participantes fizeram check-in.
-- Usuário participante de uma atividade ganha 50 XP quando faz check-in em uma antividade.
+- Usuário participante de uma atividade ganha 50 XP quando faz check-in em uma atividade.

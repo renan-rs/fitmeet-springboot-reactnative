@@ -166,8 +166,8 @@ class ActivityServiceTest {
 
         // Assert
         assertThat(ap.getConfirmedAt()).isNotNull();
-        verify(xpService).awardXp(participant, XpService.XP_PER_CHECK_IN);
-        verify(xpService).awardXp(creator, XpService.XP_PER_CREATOR_CHECK_IN);
+        verify(xpService).awardCheckIn(participant);
+        verify(xpService).awardCreatorCheckIn(creator);
         verify(achievementService).checkAndGrant(participant, "FIRST_CHECK_IN");
     }
 

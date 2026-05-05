@@ -25,6 +25,11 @@ app:
   jwt:
     secret: allctivities-sysmap-bootcamp-2026-jwt-secret-key-must-be-at-least-256-bits-long
     expiration-ms: 86400000 # 86400000 = 24h | 120000 = 2min
+  xp:
+    check-in: 50
+    creator-check-in: 20
+    conclude-activity: 50
+    per-level: 100
 
 aws:
   s3:

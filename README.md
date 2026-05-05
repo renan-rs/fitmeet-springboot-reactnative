@@ -26,8 +26,13 @@ Veja o [README do backend](./backend/README.md) para instruções completas de c
 ### Início rápido
 
 ```bash
-- Clone o repositório
+# Clone o repositório
 cd backend
+
+# Rodar testes (não precisam de infraestrutura)
+./gradlew test
+
+# Subir a aplicação
 docker compose up --build
 ```
 

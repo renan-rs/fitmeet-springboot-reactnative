@@ -304,7 +304,7 @@ public class ActivityService {
         boolean hasCheckedInParticipants = activity.getParticipants().stream()
                 .anyMatch(p -> p.getConfirmedAt() != null);
         if (hasCheckedInParticipants) {
-            xpService.awardXp(requester, XpService.XP_PER_CONCLUDE_ACTIVITY);
+            xpService.awardConcludeActivity(requester);
         }
         achievementService.checkAndGrant(requester, "FIRST_ACTIVITY_CONCLUDED");
 
@@ -354,8 +354,8 @@ public class ActivityService {
         participant.setConfirmedAt(LocalDateTime.now(ZoneOffset.UTC));
         participantRepository.save(participant);
 
-        xpService.awardXp(user, XpService.XP_PER_CHECK_IN);
-        xpService.awardXp(activity.getCreator(), XpService.XP_PER_CREATOR_CHECK_IN);
+        xpService.awardCheckIn(user);
+        xpService.awardCreatorCheckIn(activity.getCreator());
         achievementService.checkAndGrant(user, "FIRST_CHECK_IN");
 
         return new SuccessResponseDTO("Check-in realizado com sucesso.");
