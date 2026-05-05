@@ -41,6 +41,7 @@ public final class ErrorMessages {
     public static final String DESCRIPTION_SIZE    = "A descrição deve ter entre 5 e 255 caracteres.";
     public static final String CONFIRMATION_CODE_SIZE = "O código de confirmação deve ter exatamente 6 caracteres.";
     public static final String CPF_INVALID            = "CPF inválido.";
+    public static final String INVALID_PATH_ID        = "O parâmetro id deve ser um UUID válido.";
 
     // ── Extras ────────────────────────────────────────────────────────────────
     public static final String E500                      = "Erro inesperado.";

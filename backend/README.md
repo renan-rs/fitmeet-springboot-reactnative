@@ -131,11 +131,11 @@ Ao subir pela primeira vez, o `DataInitializer` faz o upload automático no Loca
 
 ### XP
 
-| Evento                                                  | XP recebido |
-|---------------------------------------------------------|-------------|
-| Participante faz check-in                               | +50 XP      |
-| Criador recebe um check-in                              | +20 XP      |
-| Criador conclui atividade com participantes confirmados | +50 XP      |
+| Evento                                                           | XP recebido |
+|------------------------------------------------------------------|-------------|
+| Participante faz check-in                                        | +50 XP      |
+| Criador recebe um check-in                                       | +20 XP      |
+| Criador conclui atividade com participantes que fizeram check-in | +50 XP      |
 
 ### Nível
 

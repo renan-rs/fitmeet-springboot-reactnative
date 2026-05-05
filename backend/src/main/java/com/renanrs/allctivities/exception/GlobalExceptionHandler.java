@@ -8,11 +8,12 @@ import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.validation.FieldError;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.MissingServletRequestParameterException;
-
-import java.util.List;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 import org.springframework.web.multipart.MultipartException;
+
+import java.util.List;
 
 @Slf4j
 @RestControllerAdvice
@@ -61,7 +62,11 @@ public class GlobalExceptionHandler {
         errors.forEach(e -> log.warn("[Validation] field='{}' code='{}' message='{}'", e.getField(), e.getCode(), e.getDefaultMessage()));
 
         boolean hasMandatoryViolation = errors.stream()
-                .anyMatch(e -> "NotBlank".equals(e.getCode()) || "NotNull".equals(e.getCode()));
+                .anyMatch(e -> {
+                    String code = e.getCode();
+                    return "NotBlank".equals(code) || "NotNull".equals(code)
+                            || (code != null && code.startsWith("typeMismatch"));
+                });
 
         if (hasMandatoryViolation) {
             return ResponseEntity.badRequest().body(new ErrorResponseDTO(ErrorMessages.E1));
@@ -73,6 +78,12 @@ public class GlobalExceptionHandler {
                 .orElse(ErrorMessages.E1);
 
         return ResponseEntity.badRequest().body(new ErrorResponseDTO(message));
+    }
+
+    @ExceptionHandler(MethodArgumentTypeMismatchException.class)
+    public ResponseEntity<ErrorResponseDTO> handleTypeMismatch(MethodArgumentTypeMismatchException ex) {
+        //log.warn("[MethodArgumentTypeMismatchException] param='{}' value='{}'", ex.getName(), ex.getValue());
+        return ResponseEntity.badRequest().body(new ErrorResponseDTO(ErrorMessages.INVALID_PATH_ID));
     }
 
     @ExceptionHandler(HttpMessageNotReadableException.class)
