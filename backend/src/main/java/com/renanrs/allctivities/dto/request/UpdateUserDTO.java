@@ -1,13 +1,16 @@
 package com.renanrs.allctivities.dto.request;
 
 import com.renanrs.allctivities.exception.ErrorMessages;
+import com.renanrs.allctivities.validation.NomeValido;
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.Size;
 
 public record UpdateUserDTO(
         @Size(min = 3, max = 70, message = ErrorMessages.NAME_SIZE)
-        @Schema(description = "Nome completo", minLength = 3, maxLength = 70)
+        @NomeValido
+        @Schema(description = "Nome completo. Permite letras (incluindo acentuadas), espaços, pontos e hifens. Não permite 3 ou mais caracteres iguais seguidos. Ex: 'João Silva', 'Ana-Paula', 'José Jr.'",
+                minLength = 3, maxLength = 70)
         String name,
 
         @Email(message = ErrorMessages.EMAIL_INVALID)

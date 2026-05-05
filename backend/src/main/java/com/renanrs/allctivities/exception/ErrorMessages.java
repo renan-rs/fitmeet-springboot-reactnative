@@ -33,7 +33,9 @@ public final class ErrorMessages {
     public static final String E19 = "Autenticação necessária.";
 
     // ── Field size/format ─────────────────────────────────────────────────────
-    public static final String NAME_SIZE        = "O nome deve ter entre 3 e 70 caracteres.";
+    public static final String NAME_SIZE           = "O nome deve ter entre 3 e 70 caracteres.";
+    public static final String NAME_INVALID_CHARS  = "O nome deve conter apenas letras, espaços, pontos e hifens.";
+    public static final String NAME_REPEATED_CHARS = "O nome não pode ter o mesmo caractere repetido 3 ou mais vezes seguidas.";
     public static final String EMAIL_INVALID    = "Informe um e-mail válido.";
     public static final String EMAIL_SIZE       = "O e-mail deve ter no máximo 255 caracteres.";
     public static final String PASSWORD_SIZE    = "A senha deve ter entre 6 e 255 caracteres.";
