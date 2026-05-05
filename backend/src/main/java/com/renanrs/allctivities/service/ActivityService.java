@@ -130,27 +130,27 @@ public class ActivityService {
 
     @Transactional(readOnly = true)
     public PaginatedActivitiesDTO listCreatorActivities(int page, int pageSize, User creator) {
-        Pageable pageable = PageRequest.of(page - 1, pageSize, Sort.by(Sort.Direction.DESC, "createdAt"));
-        Page<Activity> result = activityRepository.findByCreator(creator, pageable);
+        Pageable pageable = PageRequest.of(page - 1, pageSize);
+        Page<Activity> result = activityRepository.findByCreatorActive(creator, pageable);
         return toPaginatedDTO(result, page, pageSize, creator);
     }
 
     @Transactional(readOnly = true)
     public List<ActivityResponseDTO> listAllCreatorActivities(User creator) {
-        return activityRepository.findByCreator(creator).stream()
+        return activityRepository.findAllByCreatorActive(creator).stream()
                 .map(a -> toActivityResponseDTO(a, creator)).toList();
     }
 
     @Transactional(readOnly = true)
     public PaginatedActivitiesDTO listParticipantActivities(int page, int pageSize, User user) {
-        Pageable pageable = PageRequest.of(page - 1, pageSize, Sort.by(Sort.Direction.ASC, "scheduledDate"));
-        Page<Activity> result = activityRepository.findByParticipant(user, pageable);
+        Pageable pageable = PageRequest.of(page - 1, pageSize);
+        Page<Activity> result = activityRepository.findByParticipantActive(user, pageable);
         return toPaginatedDTO(result, page, pageSize, user);
     }
 
     @Transactional(readOnly = true)
     public List<ActivityResponseDTO> listAllParticipantActivities(User user) {
-        return activityRepository.findAllByParticipant(user).stream()
+        return activityRepository.findAllByParticipantActive(user).stream()
                 .map(a -> toActivityResponseDTO(a, user)).toList();
     }
 

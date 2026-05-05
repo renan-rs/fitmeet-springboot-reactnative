@@ -40,22 +40,41 @@ public interface ActivityRepository extends JpaRepository<Activity, UUID> {
             @Param("preferredTypeIds") List<UUID> preferredTypeIds,
             Pageable pageable);
 
+    // Creator activities — excludes deleted, concluded at end
+    @Query(value = """
+            SELECT a FROM Activity a
+            WHERE a.creator = :creator AND a.deletedAt IS NULL
+            ORDER BY CASE WHEN a.completedAt IS NULL THEN 0 ELSE 1 END, a.createdAt DESC
+            """,
+            countQuery = """
+            SELECT COUNT(a) FROM Activity a
+            WHERE a.creator = :creator AND a.deletedAt IS NULL
+            """)
+    Page<Activity> findByCreatorActive(@Param("creator") User creator, Pageable pageable);
+
     @Query("""
             SELECT a FROM Activity a
-            WHERE a.deletedAt IS NULL AND a.completedAt IS NULL
-            ORDER BY CASE WHEN a.activityType.id IN :preferredTypeIds THEN 0 ELSE 1 END
+            WHERE a.creator = :creator AND a.deletedAt IS NULL
+            ORDER BY CASE WHEN a.completedAt IS NULL THEN 0 ELSE 1 END, a.createdAt DESC
             """)
-    List<Activity> findAllActiveWithPreferencePriority(@Param("preferredTypeIds") List<UUID> preferredTypeIds);
+    List<Activity> findAllByCreatorActive(@Param("creator") User creator);
 
-    // Activities created by a specific user
-    Page<Activity> findByCreator(User creator, Pageable pageable);
+    // Activities where the user is a participant — excludes deleted, concluded at end
+    @Query(value = """
+            SELECT a FROM Activity a JOIN a.participants p
+            WHERE p.user = :user AND a.deletedAt IS NULL
+            ORDER BY CASE WHEN a.completedAt IS NULL THEN 0 ELSE 1 END, a.createdAt DESC
+            """,
+            countQuery = """
+            SELECT COUNT(a) FROM Activity a JOIN a.participants p
+            WHERE p.user = :user AND a.deletedAt IS NULL
+            """)
+    Page<Activity> findByParticipantActive(@Param("user") User user, Pageable pageable);
 
-    List<Activity> findByCreator(User creator);
-
-    // Activities where the user is a participant
-    @Query("SELECT a FROM Activity a JOIN a.participants p WHERE p.user = :user")
-    Page<Activity> findByParticipant(@Param("user") User user, Pageable pageable);
-
-    @Query("SELECT a FROM Activity a JOIN a.participants p WHERE p.user = :user")
-    List<Activity> findAllByParticipant(@Param("user") User user);
+    @Query("""
+            SELECT a FROM Activity a JOIN a.participants p
+            WHERE p.user = :user AND a.deletedAt IS NULL
+            ORDER BY CASE WHEN a.completedAt IS NULL THEN 0 ELSE 1 END, a.createdAt DESC
+            """)
+    List<Activity> findAllByParticipantActive(@Param("user") User user);
 }
