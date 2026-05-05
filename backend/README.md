@@ -23,6 +23,8 @@ Desenvolvido como projeto do **Bootcamp SysMap Full Stack 2026**.
 
 Só isso. JDK e Gradle não precisam estar instalados localmente se você rodar via Docker.
 
+1. **Clone o repositório.**
+
 ---
 
 ## Rodando a aplicação

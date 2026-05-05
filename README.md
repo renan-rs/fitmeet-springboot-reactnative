@@ -26,6 +26,7 @@ Veja o [README do backend](./backend/README.md) para instruções completas de c
 ### Início rápido
 
 ```bash
+- Clone o repositório
 cd backend
 docker compose up --build
 ```
