@@ -185,3 +185,37 @@ Quando o backend sobe via `docker compose`, duas variáveis sobrescrevem o `appl
 |-------------------------|---------------------------------------------------|
 | `SPRING_DATASOURCE_URL` | `jdbc:postgresql://postgres:5432/allctivities_db` |
 | `AWS_S3_ENDPOINT`       | `http://localstack:4566`                          |
+
+
+## Cenários de uso exemplo
+### Criador de atividade
+1. Registre `Usuário A` no endpoint `/auth/register`.
+2. Faça login através do endpoint `/auth/sign-in` e copie o token. A partir daqui, todas as requisições devem passar o `token`.
+3. Crie uma atividade através do endpoint `/activities/new`. Para isso você precisará passar um `typeId` que pode ser encontrado chamando `/activities/types`. Copie o id da atividade criada. 
+4. Deverá ganhar o achievement `FIRST_ACTIVITY_CREATED` por ser sua primeira atividade criada. 
+5. Se a atividade for públicos, outros usuários poderão se inscrever e virar participantes. Se não, cabe ao criador da atividade aprovar ou não a inscrição de um participante através do endpoint `/activities/{id}/approve` passando o id da atividade e o id do participante que pode ser pego no endpoint `/activities/{id}/participants` (não é o id do usuário). 
+6. Quando um usuário se inscrever, e estiver aprovado para a atividade, o criador deve informar o `confirmationCode` que foi gerado durante a criação da atividade, para os participantes confirmarem presença através do `/activities/{id}/check-in` quando chegar a data/hora da atividade. 
+7. Quando um usuário faz check-in em sua atividade, você ganha XP (em menor quantidade). 
+8. Após concluir sua atividade, os usuários não mais poderão fazer check-in. 
+9. Se for sua primeira atividade concluída e houver participantes que fizeram check-in nela você ganhará o achievement `FIRST_ACTIVITY_CONCLUDED` e consequentemente mais XP.
+
+### Usuário participante de atividade
+1. Registre `Usuário B` no endpoint `/auth/register`.
+2. Faça login através do endpoint `/auth/sign-in` e copie o token. A partir daqui, todas as requisições devem passar o `token`.
+3. Encontre uma atividade para se inscrever através do endpoint `/activities` ou `/activities/all`.
+4. Se a atividade for pública e ainda não ocorreu, você poderá se inscrever. Se for privada e ainda não ocorreu, poderá se inscrever, mas precisará ser aprovado (ou não) pelo criado da atividade.
+5. Ao ser aprovado em uma atividade, quando ela estiver ocorrendo, você poderá confirmar presença como participante através do endpoint `/activities/{id}/check-in` passando o `confirmationCode` informado pelo criador da atividade. Só é possível confirmar a presença se a data/hora que estiver tentando fazer check-in for maior ou igual à data cadastrada no scheduledDate da atividade, e se a atividade ainda não foi concluída pelo criado.
+6. Quando fizer um check-in, você ganha XP, e se for seu primeiro check-in deverá ganhar o achievement `FIRST_CHECK_IN`.
+
+### Destravando o achievement FIRST_AVATAR
+1. Faça login com um usuário ativo através do endpoint `/auth/sign-in` e copie o token. A partir daqui, todas as requisições devem passar o `token`. 
+2. Através do endpoint `/user/avatar` faça o upload de uma imagem de perfil. 
+3. Na primeira troca de avatar, você ganhará o achievement `FIRST_AVATAR`
+
+### Destravando o achievement FIRST_LEVEL_UP
+1. Ao subir de level pela primeira vez, ganhará o achievement `FIRST_LEVEL_UP`
+
+## Resumo curto para ganhar XP
+- Usuário criador de uma atividade ganha 20 XP quando participantes fazem check in em sua atividade.
+- Usuário criador de uma atividade ganha 50 XP quando conclui uma atividade em que participantes fizeram check-in.
+- Usuário participante de uma atividade ganha 50 XP quando faz check-in em uma antividade.
