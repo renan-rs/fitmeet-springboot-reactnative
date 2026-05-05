@@ -32,3 +32,6 @@ databaseChangeLog:
   - include:
       file: 'migrations/202605021200-alter-fk-add-cascade.yaml'
       relativeToChangelogFile: true
+  - include:
+      file: 'migrations/202605050000-alter-add-check-constraints.yaml'
+      relativeToChangelogFile: true

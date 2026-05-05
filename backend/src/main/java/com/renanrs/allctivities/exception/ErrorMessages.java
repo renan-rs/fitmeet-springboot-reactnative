@@ -32,6 +32,16 @@ public final class ErrorMessages {
     // Auth
     public static final String E19 = "Autenticação necessária.";
 
+    // ── Field size/format ─────────────────────────────────────────────────────
+    public static final String NAME_SIZE        = "O nome deve ter entre 3 e 70 caracteres.";
+    public static final String EMAIL_INVALID    = "Informe um e-mail válido.";
+    public static final String EMAIL_SIZE       = "O e-mail deve ter no máximo 255 caracteres.";
+    public static final String PASSWORD_SIZE    = "A senha deve ter entre 6 e 255 caracteres.";
+    public static final String TITLE_SIZE       = "O título deve ter entre 5 e 70 caracteres.";
+    public static final String DESCRIPTION_SIZE    = "A descrição deve ter entre 5 e 255 caracteres.";
+    public static final String CONFIRMATION_CODE_SIZE = "O código de confirmação deve ter exatamente 6 caracteres.";
+    public static final String CPF_INVALID            = "CPF inválido.";
+
     // ── Extras ────────────────────────────────────────────────────────────────
     public static final String E500                      = "Erro inesperado.";
     public static final String TOKEN_INVALID             = "Token de autenticação inválido ou expirado.";

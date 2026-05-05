@@ -5,8 +5,11 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
+import org.springframework.validation.FieldError;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.MissingServletRequestParameterException;
+
+import java.util.List;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.multipart.MultipartException;
@@ -54,9 +57,22 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ResponseEntity<ErrorResponseDTO> handleValidation(MethodArgumentNotValidException ex) {
-        ex.getBindingResult().getFieldErrors()
-                .forEach(e -> log.warn("[Validation] field='{}' message='{}'", e.getField(), e.getDefaultMessage()));
-        return ResponseEntity.badRequest().body(new ErrorResponseDTO(ErrorMessages.E1));
+        List<FieldError> errors = ex.getBindingResult().getFieldErrors();
+        errors.forEach(e -> log.warn("[Validation] field='{}' code='{}' message='{}'", e.getField(), e.getCode(), e.getDefaultMessage()));
+
+        boolean hasMandatoryViolation = errors.stream()
+                .anyMatch(e -> "NotBlank".equals(e.getCode()) || "NotNull".equals(e.getCode()));
+
+        if (hasMandatoryViolation) {
+            return ResponseEntity.badRequest().body(new ErrorResponseDTO(ErrorMessages.E1));
+        }
+
+        String message = errors.stream()
+                .findFirst()
+                .map(FieldError::getDefaultMessage)
+                .orElse(ErrorMessages.E1);
+
+        return ResponseEntity.badRequest().body(new ErrorResponseDTO(message));
     }
 
     @ExceptionHandler(HttpMessageNotReadableException.class)

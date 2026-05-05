@@ -1,0 +1,11 @@
+databaseChangeLog:
+  - changeSet:
+      id: 202605050000
+      author: 'Renan Siqueira'
+      changes:
+        - sql:
+            sql: ALTER TABLE users ADD CONSTRAINT chk_users_name_minlength CHECK (char_length(name) >= 3)
+        - sql:
+            sql: ALTER TABLE activities ADD CONSTRAINT chk_activities_title_minlength CHECK (char_length(title) >= 5)
+        - sql:
+            sql: ALTER TABLE activities ADD CONSTRAINT chk_activities_description_minlength CHECK (char_length(description) >= 5)
