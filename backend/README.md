@@ -29,9 +29,6 @@ Só isso. JDK e Gradle não precisam estar instalados localmente se você rodar 
 
 ## Rodando a aplicação
 
-> O `docker compose up --build` **não executa os testes** — o Dockerfile usa `-x test` intencionalmente.
-> Rode os testes separadamente antes de buildar. Para mais informações veja o tópico [Testes](#testes).
-
 ### Tudo via Docker (recomendado)
 
 Dentro da pasta `backend/`:
@@ -67,8 +64,8 @@ docker compose up postgres localstack
 
 Os testes são **unitários** (Mockito) e não precisam de banco de dados nem LocalStack para rodar.
 
-> O `docker compose up --build` **não executa os testes** — o Dockerfile usa `-x test` intencionalmente. 
-> Rode os testes separadamente antes de buildar.
+> O `docker compose up --build` **já executa os testes**.
+> Para executar os testes separadamente:.
 
 ```bash
 # Rodar todos os testes
@@ -98,6 +95,7 @@ Com a aplicação rodando, acesse o Swagger UI:
 
 ```
 http://localhost:8080/swagger-ui.html
+http://localhost:8080/swagger-ui/index.html
 ```
 
 ---

@@ -29,7 +29,7 @@ Veja o [README do backend](./backend/README.md) para instruções completas de c
 # Clone o repositório
 cd backend
 
-# Rodar testes (não precisam de infraestrutura)
+# Rodar testes apenas (não precisam de infraestrutura)
 ./gradlew test
 
 # Subir a aplicação
@@ -37,7 +37,7 @@ docker compose up --build
 ```
 
 API disponível em `http://localhost:8080`
-Swagger UI em `http://localhost:8080/swagger-ui.html`
+Swagger UI em `http://localhost:8080/swagger-ui.html` / `http://localhost:8080/swagger-ui/index.html`
 
 ### Stack
 
