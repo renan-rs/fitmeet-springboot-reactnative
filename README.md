@@ -58,13 +58,13 @@ A cada 100 XP acumulados o usuário sobe um nível.
 
 ### Conquistas
 
-| Nome            | Critério                 | Quando é desbloqueada          |
-|-----------------|--------------------------|--------------------------------|
-| Câmera, Ação!   | FIRST_AVATAR             | Primeiro upload de avatar      |
-| Subindo na Vida | FIRST_LEVEL_UP           | Primeiro aumento de nível      |
-| Primeiro Passo  | FIRST_CHECK_IN           | Primeiro check-in em atividade |
-| Líder NATO      | FIRST_ACTIVITY_CREATED   | Primeira atividade criada      |
-| Ponto Final     | FIRST_ACTIVITY_CONCLUDED | Primeira atividade concluída   |
+| Nome            | Critério                 | Quando é desbloqueada                                                                  |
+|-----------------|--------------------------|----------------------------------------------------------------------------------------|
+| Câmera, Ação!   | FIRST_AVATAR             | Primeiro upload de avatar                                                              |
+| Subindo na Vida | FIRST_LEVEL_UP           | Primeiro aumento de nível                                                              |
+| Primeiro Passo  | FIRST_CHECK_IN           | Primeiro check-in em atividade                                                         |
+| Líder NATO      | FIRST_ACTIVITY_CREATED   | Primeira atividade criada                                                              |
+| Ponto Final     | FIRST_ACTIVITY_CONCLUDED | Primeira atividade concluída (apenas atividades com um mais participantes confirmados) |
 
 ---
 

@@ -17,6 +17,11 @@ spring:
     change-log: 'classpath:db/changelog/db.changelog-master.yaml'
     default-schema: public
 
+springdoc:
+  swagger-ui:
+    syntaxHighlight:
+      theme: nord
+
 #logging:
 #  level:
 #    liquibase: DEBUG

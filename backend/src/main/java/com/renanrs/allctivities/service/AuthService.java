@@ -11,6 +11,7 @@ import com.renanrs.allctivities.exception.ConflictException;
 import com.renanrs.allctivities.exception.EntityNotFoundException;
 import com.renanrs.allctivities.exception.ErrorMessages;
 import com.renanrs.allctivities.exception.ForbiddenException;
+import com.renanrs.allctivities.exception.SuccessMessages;
 import com.renanrs.allctivities.exception.UnauthorizedException;
 import com.renanrs.allctivities.repository.UserAchievementRepository;
 import com.renanrs.allctivities.repository.UserRepository;
@@ -55,7 +56,7 @@ public class AuthService {
 
         userRepository.save(user);
 
-        return new SuccessResponseDTO("Usuário criado com sucesso.");
+        return new SuccessResponseDTO(SuccessMessages.USUARIO_CRIADO);
     }
 
     @Transactional(readOnly = true)

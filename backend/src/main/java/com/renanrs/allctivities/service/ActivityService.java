@@ -10,6 +10,7 @@ import com.renanrs.allctivities.dto.response.*;
 import com.renanrs.allctivities.entity.*;
 import com.renanrs.allctivities.exception.*;
 import com.renanrs.allctivities.exception.ErrorMessages;
+import com.renanrs.allctivities.exception.SuccessMessages;
 import com.renanrs.allctivities.repository.*;
 import com.renanrs.allctivities.util.ConfirmationCodeGenerator;
 import com.renanrs.allctivities.util.ImageValidator;
@@ -69,7 +70,7 @@ public class ActivityService {
         activityType.setImage(imageUrl);
         activityTypeRepository.save(activityType);
 
-        return new SuccessResponseDTO("Tipo de atividade criado com sucesso.");
+        return new SuccessResponseDTO(SuccessMessages.TIPO_CRIADO);
     }
 
     @Transactional(readOnly = true)
@@ -216,11 +217,11 @@ public class ActivityService {
     public SubscribeToActivityResponseDTO subscribe(UUID activityId, User user) {
         Activity activity = findActive(activityId);
 
-        if (participantRepository.existsByActivityAndUser(activity, user)) {
-            throw new ConflictException(ErrorMessages.E7);
-        }
         if (activity.getCreator().getId().equals(user.getId())) {
             throw new ForbiddenException(ErrorMessages.E8);
+        }
+        if (participantRepository.existsByActivityAndUser(activity, user)) {
+            throw new ConflictException(ErrorMessages.E7);
         }
         if (activity.getCompletedAt() != null) {
             throw new ForbiddenException(ErrorMessages.E12);
@@ -261,7 +262,7 @@ public class ActivityService {
             throw new BusinessException(
                     ErrorMessages.ATIVIDADE_MIN_HORAS);
         }
-        activity.setScheduledDate(parseDate(dto.scheduledDate()));
+        activity.setScheduledDate(scheduledDate);
 
         ActivityType type = activityTypeRepository.findById(dto.typeId())
                 .orElseThrow(() -> new EntityNotFoundException(ErrorMessages.TIPO_NAO_ENCONTRADO));
@@ -305,10 +306,10 @@ public class ActivityService {
                 .anyMatch(p -> p.getConfirmedAt() != null);
         if (hasCheckedInParticipants) {
             xpService.awardConcludeActivity(requester);
+            achievementService.checkAndGrant(requester, "FIRST_ACTIVITY_CONCLUDED");
         }
-        achievementService.checkAndGrant(requester, "FIRST_ACTIVITY_CONCLUDED");
 
-        return new SuccessResponseDTO("Atividade concluída com sucesso.");
+        return new SuccessResponseDTO(SuccessMessages.ATIVIDADE_CONCLUIDA);
     }
 
     public SuccessResponseDTO approveParticipant(UUID activityId, ParticipantApprovalDTO dto, User requester) {
@@ -321,10 +322,17 @@ public class ActivityService {
         ActivityParticipant participant = participantRepository.findById(dto.participantId())
                 .orElseThrow(() -> new EntityNotFoundException(ErrorMessages.PARTICIPANTE_NAO_ENCONTRADO));
 
+        if (!participant.getActivity().getId().equals(activityId)) {
+            throw new EntityNotFoundException(ErrorMessages.PARTICIPANTE_NAO_ENCONTRADO);
+        }
+
         participant.setApproved(dto.approved());
         participantRepository.save(participant);
 
-        return new SuccessResponseDTO("Participante atualizado com sucesso.");
+        String message = Boolean.TRUE.equals(dto.approved())
+                ? SuccessMessages.PARTICIPANTE_APROVADO
+                : SuccessMessages.PARTICIPANTE_REJEITADO;
+        return new SuccessResponseDTO(message);
     }
 
     public SuccessResponseDTO checkIn(UUID activityId, CheckInDTO dto, User user) {
@@ -358,7 +366,7 @@ public class ActivityService {
         xpService.awardCreatorCheckIn(activity.getCreator());
         achievementService.checkAndGrant(user, "FIRST_CHECK_IN");
 
-        return new SuccessResponseDTO("Check-in realizado com sucesso.");
+        return new SuccessResponseDTO(SuccessMessages.CHECKIN_REALIZADO);
     }
 
     public SuccessResponseDTO unsubscribe(UUID activityId, User user) {
@@ -373,7 +381,7 @@ public class ActivityService {
         }
 
         participantRepository.delete(participant);
-        return new SuccessResponseDTO("Inscrição cancelada com sucesso.");
+        return new SuccessResponseDTO(SuccessMessages.INSCRICAO_CANCELADA);
     }
 
     public SuccessResponseDTO deleteActivity(UUID activityId, User requester) {
@@ -385,7 +393,7 @@ public class ActivityService {
 
         activity.setDeletedAt(LocalDate.now());
         activityRepository.save(activity);
-        return new SuccessResponseDTO("Atividade excluída com sucesso.");
+        return new SuccessResponseDTO(SuccessMessages.ATIVIDADE_EXCLUIDA);
     }
 
     // ── helpers ──────────────────────────────────────────────────────────────

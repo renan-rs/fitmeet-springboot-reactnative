@@ -13,6 +13,7 @@ import com.renanrs.allctivities.entity.UserAchievement;
 import com.renanrs.allctivities.exception.ConflictException;
 import com.renanrs.allctivities.exception.EntityNotFoundException;
 import com.renanrs.allctivities.exception.ErrorMessages;
+import com.renanrs.allctivities.exception.SuccessMessages;
 import com.renanrs.allctivities.repository.ActivityTypeRepository;
 import com.renanrs.allctivities.repository.PreferenceRepository;
 import com.renanrs.allctivities.repository.UserAchievementRepository;
@@ -106,13 +107,13 @@ public class UserService {
                 })
                 .toList();
         preferenceRepository.saveAll(preferences);
-        return new SuccessResponseDTO("Preferências definidas com sucesso.");
+        return new SuccessResponseDTO(SuccessMessages.PREFERENCIAS_DEFINIDAS);
     }
 
     public SuccessResponseDTO deactivate(User user) {
         user.setDeletedAt(LocalDate.now());
         userRepository.save(user);
-        return new SuccessResponseDTO("Conta desativada com sucesso.");
+        return new SuccessResponseDTO(SuccessMessages.CONTA_DESATIVADA);
     }
 
     private String resolveExtension(MultipartFile file) {
