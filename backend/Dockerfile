@@ -6,7 +6,7 @@ RUN chmod +x gradlew
 COPY build.gradle.kts settings.gradle.kts ./
 RUN ./gradlew dependencies --no-daemon
 COPY src/ src/
-RUN ./gradlew build --no-daemon --console=plain
+RUN ./gradlew build --no-daemon
 
 FROM eclipse-temurin:25-jre-noble
 WORKDIR /app
