@@ -134,6 +134,8 @@ class ActivityServiceTest {
                 .hasMessageContaining("concluída");
     }
 
+    // Commented test because a validation in ActivityService, subscribe() method, was removed.
+    /*
     @Test
     @DisplayName("Deve lançar ForbiddenException ao tentar se inscrever em atividade cuja data já passou")
     void subscribe_pastActivity_throwsForbidden() {
@@ -147,6 +149,7 @@ class ActivityServiceTest {
                 .isInstanceOf(ForbiddenException.class)
                 .hasMessageContaining("ocorrendo");
     }
+    */
 
     // ── checkIn ───────────────────────────────────────────────────────────────
 

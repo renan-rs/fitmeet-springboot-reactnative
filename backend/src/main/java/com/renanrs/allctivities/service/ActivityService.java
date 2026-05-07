@@ -226,9 +226,12 @@ public class ActivityService {
         if (activity.getCompletedAt() != null) {
             throw new ForbiddenException(ErrorMessages.E12);
         }
-        if (!LocalDateTime.now(ZoneOffset.UTC).isBefore(activity.getScheduledDate())) {
+
+        // For now, let the user subscribe to an activity
+        // even if the current date/time is >= the activity's scheduledDate
+        /*if (!LocalDateTime.now(ZoneOffset.UTC).isBefore(activity.getScheduledDate())) {
             throw new ForbiddenException(ErrorMessages.ATIVIDADE_JA_OCORREU);
-        }
+        }*/
 
         ActivityParticipant participant = new ActivityParticipant();
         participant.setActivity(activity);
