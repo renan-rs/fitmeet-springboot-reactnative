@@ -1,27 +1,42 @@
-import { useState } from "react";
-import { Button } from "./components/ui/button";
-import { BrowserRouter, Route, Routes } from "react-router";
+import { createBrowserRouter, RouterProvider, Navigate } from "react-router";
+import { AuthProvider } from './contexts/AuthContext';
+import { UserProvider } from './contexts/UserContext';
+import SignInPage from "./pages/auth/SignInPage";
+import RegisterPage from "./pages/auth/RegisterPage";
+import ProtectedRoute from "./components/common/ProtectedRoute";
+import HomePage from "./pages/home/HomePage";
+
+const router = createBrowserRouter([
+  {
+    path: '/',
+    element: <Navigate to="/sign-in" replace />,
+  },
+  {
+    path: '/sign-in',
+    element: <SignInPage />,
+  },
+  {
+    path: '/register',
+    element: <RegisterPage />,
+  },
+  {
+    path: '/home',
+    element: (
+      <ProtectedRoute>
+        <HomePage />
+      </ProtectedRoute>
+    ),
+  },
+])
 
 function App() {
-  const [count, setCount] = useState(0);
-
   return (
-    <BrowserRouter>
-      <Routes>
-        <Route
-          index
-          element={
-            <Button
-              type="button"
-              onClick={() => setCount((count) => count + 1)}
-            >
-              Count is {count}
-            </Button>
-          }
-        />
-      </Routes>
-    </BrowserRouter>
-  );
+    <AuthProvider>
+      <UserProvider>
+        <RouterProvider router={router} />
+      </UserProvider>
+    </AuthProvider>
+  )
 }
 
 export default App;
