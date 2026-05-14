@@ -5,6 +5,7 @@ import SignInPage from "./pages/auth/SignInPage";
 import RegisterPage from "./pages/auth/RegisterPage";
 import ProtectedRoute from "./components/common/ProtectedRoute";
 import HomePage from "./pages/home/HomePage";
+import ProfilePage from "./pages/profile/ProfilePage";
 
 const router = createBrowserRouter([
   {
@@ -27,6 +28,14 @@ const router = createBrowserRouter([
       </ProtectedRoute>
     ),
   },
+  {
+    path: '/profile',
+    element: (
+      <ProtectedRoute>
+        <ProfilePage />
+      </ProtectedRoute>
+    ),
+  }
 ])
 
 function App() {
