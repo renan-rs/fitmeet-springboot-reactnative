@@ -33,6 +33,26 @@ out/
 /nbdist/
 /.nb-gradle/
 
+# Dependency directories
+node_modules/
+dist/
+dist-ssr/
+*.local
+
+# Environment variables
+.env
+.env.development.local
+.env.test.local
+.env.production.local
+.env.local
+
+# TypeScript
+*.tsbuildinfo
+
+# Optional: Vercel or Netlify build folders
+.vercel
+.netlify
+
 ### Others ###
 *.zip
 .RestfulApiTool/
