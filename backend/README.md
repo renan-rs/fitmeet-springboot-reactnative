@@ -1,4 +1,4 @@
-# ALLctivities — Backend
+# Backend
 
 REST API de uma plataforma social de atividades. Usuários se cadastram, criam e participam de atividades, acumulam XP, sobem de nível e desbloqueiam conquistas.
 

@@ -1,4 +1,4 @@
-# ALLctivities
+# FITMeet
 
 Plataforma social de atividades onde usuários se cadastram, criam e participam de eventos, acumulam XP, sobem de nível e desbloqueiam conquistas.
 
