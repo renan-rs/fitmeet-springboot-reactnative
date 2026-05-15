@@ -28,6 +28,13 @@ export interface UserProfile {
   achievements: Achievement[]
 }
 
+export interface ActivityType {
+  id: string
+  name: string
+  description: string
+  image: string
+}
+
 export interface AuthContextValue {
   token: string | null
   isAuthenticated: boolean

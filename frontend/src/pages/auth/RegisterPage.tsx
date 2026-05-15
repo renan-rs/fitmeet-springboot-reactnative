@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/Input'
 import { PasswordInput } from '@/components/ui/PasswordInput'
+import { FormField } from '@/components/ui/form-field'
 import { Logo } from '@/components/ui/Logo'
 import authService from '@/services/authService'
 import { getApiError } from '@/utils/errors'
@@ -98,10 +99,7 @@ export default function RegisterPage() {
 
               <form onSubmit={handleSubmit} noValidate className="space-y-6">
                 <div className="space-y-4">
-                  <div className="flex flex-col gap-1.5">
-                    <label className="font-body font-semibold text-base text-body">
-                      Nome completo <span className="text-danger">*</span>
-                    </label>
+                  <FormField label="Nome completo *" error={errors.name}>
                     <Input
                       type="text"
                       value={name}
@@ -109,13 +107,9 @@ export default function RegisterPage() {
                       placeholder="Ex.: João Silva"
                       error={!!errors.name}
                     />
-                    {errors.name && <p className="font-body text-xs text-danger">{errors.name}</p>}
-                  </div>
+                  </FormField>
 
-                  <div className="flex flex-col gap-1.5">
-                    <label className="font-body font-semibold text-base text-body">
-                      CPF <span className="text-danger">*</span>
-                    </label>
+                  <FormField label="CPF *" error={errors.cpf}>
                     <Input
                       type="text"
                       inputMode="numeric"
@@ -124,13 +118,9 @@ export default function RegisterPage() {
                       placeholder="Ex.: 123.456.789-01"
                       error={!!errors.cpf}
                     />
-                    {errors.cpf && <p className="font-body text-xs text-danger">{errors.cpf}</p>}
-                  </div>
+                  </FormField>
 
-                  <div className="flex flex-col gap-1.5">
-                    <label className="font-body font-semibold text-base text-body">
-                      E-mail <span className="text-danger">*</span>
-                    </label>
+                  <FormField label="E-mail *" error={errors.email}>
                     <Input
                       type="email"
                       value={email}
@@ -138,21 +128,16 @@ export default function RegisterPage() {
                       placeholder="Ex.: joao@email.com"
                       error={!!errors.email}
                     />
-                    {errors.email && <p className="font-body text-xs text-danger">{errors.email}</p>}
-                  </div>
+                  </FormField>
 
-                  <div className="flex flex-col gap-1.5">
-                    <label className="font-body font-semibold text-base text-body">
-                      Senha <span className="text-danger">*</span>
-                    </label>
+                  <FormField label="Senha *" error={errors.password}>
                     <PasswordInput
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
                       placeholder="Ex.: joao123"
                       error={!!errors.password}
                     />
-                    {errors.password && <p className="font-body text-xs text-danger">{errors.password}</p>}
-                  </div>
+                  </FormField>
                 </div>
 
                 <Button type="submit" disabled={loading} className="w-full">
