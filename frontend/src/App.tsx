@@ -7,6 +7,7 @@ import ProtectedRoute from "./components/common/protected-route";
 import HomePage from "./pages/home/HomePage";
 import ProfilePage from "./pages/profile/ProfilePage";
 import EditProfilePage from "./pages/profile/EditProfilePage";
+import ActivityTypePage from "./pages/activities/ActivityTypePage";
 
 const router = createBrowserRouter([
   {
@@ -42,6 +43,14 @@ const router = createBrowserRouter([
     element: (
       <ProtectedRoute>
         <EditProfilePage />
+      </ProtectedRoute>
+    ),
+  },
+  {
+    path: '/activities/type/:typeId',
+    element: (
+      <ProtectedRoute>
+        <ActivityTypePage />
       </ProtectedRoute>
     ),
   }
