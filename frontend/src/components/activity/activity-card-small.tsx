@@ -2,6 +2,7 @@ import { Users, Lock, CalendarDays } from 'lucide-react'
 import { getImageUrl } from '@/utils/images'
 import { formatActivityDate } from '@/utils/format'
 import type { Activity } from '@/types'
+import { Label, Small } from '../ui/typography'
 
 interface ActivityCardSmallProps {
   activity: Activity
@@ -30,22 +31,22 @@ export default function ActivityCardSmall({ activity, onClick }: ActivityCardSma
       </div>
 
       <div className="flex flex-col gap-3 shrink-0 min-w-0">
-        <p className="font-body font-semibold text-base leading-5 text-heading line-clamp-2 group-hover:text-brand transition-colors">
+        <Label className="line-clamp-2 group-hover:text-brand transition-colors">
           {activity.title}
-        </p>
+        </Label>
         <div className="flex items-center gap-3">
           <div className="flex items-center gap-1.5 shrink-0">
             <CalendarDays size={20} className="text-brand shrink-0" />
-            <span className="font-body text-xs leading-4 text-body whitespace-nowrap">
+            <Small className="whitespace-nowrap">
               {formatActivityDate(activity.scheduledDate)}
-            </span>
+            </Small>
           </div>
           <div className="w-px h-2.5 bg-hint shrink-0" />
           <div className="flex items-center gap-1.5 shrink-0">
             <Users size={20} className="text-brand shrink-0" />
-            <span className="font-body text-xs leading-4 text-body">
+            <Small className="whitespace-nowrap">
               {activity.participantCount}
-            </span>
+            </Small>
           </div>
         </div>
       </div>

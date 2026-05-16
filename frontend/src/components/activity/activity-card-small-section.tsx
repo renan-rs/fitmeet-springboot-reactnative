@@ -1,7 +1,8 @@
 import { ChevronDown } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import ActivityCardSmall from '@/components/activity/ActivityCardSmall'
+import ActivityCardSmall from '@/components/activity/activity-card-small'
 import type { Activity } from '@/types'
+import { EmptyList, Subtitle } from '../ui/typography'
 
 interface ActivityCardSmallSectionProps {
   title?: string
@@ -24,9 +25,9 @@ export default function ActivityCardSmallSection({
 }: ActivityCardSmallSectionProps) {
   return (
     <div className="flex flex-col gap-4">
-      {title && <h2 className="text-2xl font-display">{title}</h2>}
+      {title && <Subtitle>{title}</Subtitle>}
       {activities.length === 0 && emptyMessage ? (
-        <p className="font-body text-sm text-hint">{emptyMessage}</p>
+        <EmptyList>{emptyMessage}</EmptyList>
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
           {activities.map((a) => (
