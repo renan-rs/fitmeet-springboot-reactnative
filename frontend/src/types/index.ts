@@ -28,6 +28,25 @@ export interface UserProfile {
   achievements: Achievement[]
 }
 
+export type SubscriptionStatus = 'WAITING' | 'APPROVED' | 'REJECTED'
+
+export interface Activity {
+  id: string
+  title: string
+  description: string
+  type: string
+  confirmationCode: string
+  participantCount: number
+  image: string
+  address: { latitude: number; longitude: number }
+  scheduledDate: string
+  createdAt: string
+  completedAt: string
+  creator: Pick<UserProfile, 'id' | 'name' | 'avatar'>
+  userSubscriptionStatus: SubscriptionStatus | null
+  private: boolean
+}
+
 export interface ActivityType {
   id: string
   name: string
