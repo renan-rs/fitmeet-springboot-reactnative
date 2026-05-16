@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect } from 'react'
+import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router'
 import { Trophy, Pencil, User } from 'lucide-react'
 import Header from '@/components/layout/header'
@@ -20,7 +20,6 @@ const GRADIENT = 'linear-gradient(to right, #009966, #00bc7d)'
 
 export default function ProfilePage() {
   const navigate = useNavigate()
-  const carouselRef = useRef<HTMLDivElement>(null)
   const { user, refreshUser } = useUser()
 
   const [creatorActivities, setCreatorActivities] = useState<Activity[]>([])
@@ -30,7 +29,6 @@ export default function ProfilePage() {
   const [loadingMore, setLoadingMore] = useState<'creator' | 'participant' | null>(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
-  const [activeDot, setActiveDot] = useState(0)
 
   const handleCreateActivity = () => {};
 
@@ -86,23 +84,7 @@ export default function ProfilePage() {
     }
   }
 
-  function handleCarouselScroll() {
-    if (!carouselRef.current) return
-    const page = Math.round(carouselRef.current.scrollLeft / carouselRef.current.offsetWidth)
-    setActiveDot(page)
-  }
-
-  function scrollToPage(page: number) {
-    if (!carouselRef.current) return
-    carouselRef.current.scrollLeft = page * carouselRef.current.offsetWidth
-    setActiveDot(page)
-  }
-
   const achievements = user?.achievements ?? []
-  /*const achievementPages: (typeof achievements)[] = []
-  for (let i = 0; i < achievements.length; i += 3) {
-    achievementPages.push(achievements.slice(i, i + 3))
-  }*/
 
   const xpPercent = user ? Math.min(100, (user.xp / 1000) * 100) : 0
 

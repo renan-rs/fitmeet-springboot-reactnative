@@ -9,8 +9,10 @@ import { getImageUrl } from '@/utils/images'
 import { getApiError } from '@/utils/errors'
 import type { Activity, ActivityType } from '@/types'
 import { EmptyList, Subtitle } from '@/components/ui/typography'
+import ActivityCardSmallSection from '@/components/activity/activity-card-small-section'
 
 const POPULAR_SIZE = 8
+const SMALL_PAGE_SIZE = 8
 
 export default function ActivityTypePage() {
   const { typeId } = useParams<{ typeId: string }>()
@@ -20,6 +22,7 @@ export default function ActivityTypePage() {
   const [otherTypes, setOtherTypes] = useState<ActivityType[]>([])
   const [popularActivities, setPopularActivities] = useState<Activity[]>([])
   const [allActivities, setAllActivities] = useState<Activity[]>([])
+  const [activities, setActivities] = useState<Activity[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
 
@@ -48,11 +51,16 @@ export default function ActivityTypePage() {
       const sorted = [...allRes].sort((a, b) => b.participantCount - a.participantCount)
       setPopularActivities(sorted.slice(0, POPULAR_SIZE))
       setAllActivities(sorted)
+      setActivities(sorted.slice(0, SMALL_PAGE_SIZE * 2))
     } catch (e: unknown) {
       if (!silent) setError(getApiError(e, 'Erro ao carregar atividades.'))
     } finally {
       if (!silent) setLoading(false)
     }
+  }
+
+  function handleLoadMore() {
+    setActivities((prev) => allActivities.slice(0, prev.length + SMALL_PAGE_SIZE))
   }
 
   return (
@@ -82,6 +90,14 @@ export default function ActivityTypePage() {
                     <ActivityCardLarge key={a.id} activity={a} onClick={() => {}} />
                   ))}
                 </div>
+              )}
+              {activities.length > 0 && (
+                <ActivityCardSmallSection
+                  activities={activities}
+                  hasMore={activities.length < allActivities.length}
+                  onLoadMore={handleLoadMore}
+                  onActivityClick={() => {}}
+                />
               )}
               </>
             )}
