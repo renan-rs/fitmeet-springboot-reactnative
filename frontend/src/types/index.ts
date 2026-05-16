@@ -47,6 +47,16 @@ export interface Activity {
   private: boolean
 }
 
+export interface PaginatedActivities {
+  page: number
+  pageSize: number
+  totalActivities: number
+  totalPages: number
+  previous: number
+  next: number
+  activities: Activity[]
+}
+
 export interface ActivityType {
   id: string
   name: string

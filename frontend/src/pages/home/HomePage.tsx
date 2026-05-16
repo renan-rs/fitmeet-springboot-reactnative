@@ -1,18 +1,20 @@
 import Header from '@/components/layout/header'
 import Spinner from '@/components/common/spinner';
 import { useEffect, useState } from 'react';
-import type { ActivityType } from '@/types';
+import type { Activity, ActivityType } from '@/types';
 import { CategoryBubble } from '@/components/ui/category-bubble';
 import { getImageUrl } from '@/utils/images';
 import { useNavigate } from 'react-router';
 import { getApiError } from '@/utils/errors';
 import activityService from '@/services/activityService';
 import { Subtitle } from '@/components/ui/typography';
+import ActivityCardLarge from '@/components/activity/activity-card-large';
 
 const handleCreateActivity = () => {return};
 
 export default function HomePage() {
   const navigate = useNavigate()
+  const [recommended, setRecommended] = useState<Activity[]>([])
   const [types, setTypes] = useState<ActivityType[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
@@ -27,10 +29,12 @@ export default function HomePage() {
       setError(null)
     }
     try {
-      const [typesRes] = await Promise.all([
+      const [activitiesRes, typesRes] = await Promise.all([
+        activityService.getActivities({ pageSize: 8 }),
         activityService.getTypes()
       ])
 
+      setRecommended(activitiesRes.activities)
       setTypes(typesRes)
 
 
@@ -53,6 +57,20 @@ export default function HomePage() {
         )}
         {!loading && error && (
           <p className="font-body text-sm text-danger text-center py-10">{error}</p>
+        )}
+
+        {/* Recomendado para você */}
+        {!loading && recommended.length > 0 && (
+          <section className="flex flex-col gap-4">
+            <h2 className="font-display text-[28px] leading-8 text-heading">
+              Recomendado para você
+            </h2>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-3 gap-y-8">
+              {recommended.map((a) => (
+                <ActivityCardLarge key={a.id} activity={a} onClick={() => '/'} />
+              ))}
+            </div>
+          </section>
         )}
 
         {/* Tipos de atividade */}
