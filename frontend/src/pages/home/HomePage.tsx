@@ -9,15 +9,18 @@ import { getApiError } from '@/utils/errors';
 import activityService from '@/services/activityService';
 import { EmptyList, Subtitle } from '@/components/ui/typography';
 import ActivityCardLarge from '@/components/activity/activity-card-large';
-
-const handleCreateActivity = () => {return};
+import { ChevronRight } from 'lucide-react';
+import ActivityCardSmall from '@/components/activity/activity-card-small';
 
 export default function HomePage() {
   const navigate = useNavigate()
   const [recommended, setRecommended] = useState<Activity[]>([])
   const [types, setTypes] = useState<ActivityType[]>([])
+  const [activitiesByType, setActivitiesByType] = useState<Record<string, Activity[]>>({})
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
+
+  const handleCreateActivity = () => {return};
 
   useEffect(() => {
     loadAll()
@@ -37,7 +40,14 @@ export default function HomePage() {
       setRecommended(activitiesRes.activities)
       setTypes(typesRes)
 
-
+      const results = await Promise.all(
+        typesRes.map((t) => activityService.getActivities({ typeId: t.id, pageSize: 6 }))
+      )
+      const byType: Record<string, Activity[]> = {}
+      typesRes.forEach((t, i) => {
+        byType[t.id] = results[i].activities
+      })
+      setActivitiesByType(byType)
     } catch (e: unknown) {
       if (!silent) setError(getApiError(e, 'Erro ao carregar atividades.'))
     } finally {
@@ -96,6 +106,40 @@ export default function HomePage() {
             </EmptyList>
           )}
         </section>
+
+        {/* Seções por tipo */}
+        {!loading && types.length > 0 && (
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-7 gap-y-10">
+            {types.map((type) => {
+              const activities = activitiesByType[type.id] ?? []
+              return (
+                <div key={type.id} className="flex flex-col gap-4">
+                  <div className="flex items-center justify-between">
+                    <Subtitle>{type.name}</Subtitle>
+                    {activities.length > 0 && (
+                      <button
+                        onClick={() => navigate(`/activities/type/${type.id}`)}
+                        className="flex items-center gap-1 font-body font-bold text-sm text-brand hover:underline cursor-pointer"
+                      >
+                        Ver mais <ChevronRight size={16} />
+                      </button>
+                    )}
+                  </div>
+                  <div className="grid grid-cols-2 gap-3">
+                    {activities.length > 0 ? 
+                      activities.map((a) => (
+                        <ActivityCardSmall key={a.id} activity={a} onClick={() => {}} />
+                      )) : (
+                      <EmptyList>
+                        Nenhuma atividade cadastrada para este tipo.
+                      </EmptyList>
+                    )}
+                  </div>
+                </div>
+              )
+            })}
+          </div>
+        )}
       </main>
     </div>
   )

@@ -197,8 +197,8 @@ export default function ProfilePage() {
                           </CarouselItem>
                         ))}
                       </CarouselContent>
-                      <CarouselPrevious className="-left-8 disabled:opacity-50"/>
-                      <CarouselNext className="-right-8"/>
+                      <CarouselPrevious type="button" className="-left-8 active:scale-95 active:translate-y-0"/>
+                      <CarouselNext type="button" className="-right-8 active:scale-95 active:translate-y-0"/>
                     </Carousel>
                   )}
                 </div>
