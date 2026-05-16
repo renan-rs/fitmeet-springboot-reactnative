@@ -4,7 +4,7 @@ import { getImageUrl } from '@/utils/images'
 import { useAuth } from '@/contexts/AuthContext'
 import { useUser } from '@/contexts/UserContext'
 import { Button } from '@/components/ui/button'
-import { Logo } from '@/components/ui/Logo'
+import { Logo } from '@/components/ui/logo'
 
 const GRADIENT = 'linear-gradient(to bottom, #00bc7d, #009966)'
 

@@ -2,18 +2,19 @@ import { useState, useEffect, useRef } from 'react'
 import { useNavigate } from 'react-router'
 import { Camera, ChevronLeft, Trash2, User } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import { Input } from '@/components/ui/Input'
+import { Input } from '@/components/ui/input'
 import { FormField } from '@/components/ui/form-field'
-import { PasswordInput } from '@/components/ui/PasswordInput'
+import { PasswordInput } from '@/components/ui/password-input'
 import { CategoryBubble } from '@/components/ui/category-bubble'
-import Header from '@/components/layout/Header'
-import Spinner from '@/components/common/Spinner'
+import Header from '@/components/layout/header'
+import Spinner from '@/components/common/spinner'
 import { useUser } from '@/contexts/UserContext'
 import userService from '@/services/userService'
 import { getApiError } from '@/utils/errors'
 import activityService from '@/services/activityService'
 import { getImageUrl } from '@/utils/images'
 import type { ActivityType } from '@/types'
+import { BodyText, Label } from '@/components/ui/typography'
 
 export default function EditProfilePage() {
   const navigate = useNavigate()
@@ -32,7 +33,8 @@ export default function EditProfilePage() {
   const [loading, setLoading] = useState(true)
   const [saving, setSaving] = useState(false)
   const [avatarLoading, setAvatarLoading] = useState(false)
-  const [error, setError] = useState<string | null>(null)
+  const [errors, setErrors] = useState<{ name?: string; email?: string; password?: string }>({})
+  const [apiError, setApiError] = useState<string | null>(null)
 
   const handleCreateActivity = () => {}
 
@@ -57,33 +59,41 @@ export default function EditProfilePage() {
       .finally(() => setLoading(false))
   }, [])
 
+  function validate(): boolean {
+    const errs: { name?: string; email?: string; password?: string } = {}
+    if (!name.trim()) errs.name = 'Nome é obrigatório'
+    if (!email.trim()) errs.email = 'E-mail é obrigatório'
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) errs.email = 'Formato de e-mail inválido'
+    if (password && password.trim().length < 6) errs.password = 'Senha deve ter pelo menos 6 caracteres'
+    setErrors(errs)
+    return Object.keys(errs).length === 0
+  }
+
   async function handleAvatarChange(e: React.ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0]
     if (!file) return
     if (!['image/png', 'image/jpeg'].includes(file.type)) {
-      setError('A imagem deve ser PNG ou JPG.')
+      setApiError('A imagem deve ser PNG ou JPG.')
       return
     }
     setAvatarPreview(URL.createObjectURL(file))
     setAvatarLoading(true)
-    setError(null)
+    setApiError(null)
     try {
       await userService.updateAvatar(file)
       await refreshUser()
     } catch (e: unknown) {
-      setError(getApiError(e, 'Erro ao atualizar foto de perfil'))
+      setApiError(getApiError(e, 'Erro ao atualizar foto de perfil'))
     } finally {
       setAvatarLoading(false)
     }
   }
 
   async function handleSave() {
-    if (password && password.length < 6) {
-      setError('A senha deve ter pelo menos 6 caracteres.')
-      return
-    }
+    if (!validate()) return
+
     setSaving(true)
-    setError(null)
+    setApiError(null)
     try {
       const body: { name?: string; email?: string; password?: string } = {
         name: name.trim(),
@@ -98,7 +108,7 @@ export default function EditProfilePage() {
       await refreshUser()
       navigate('/profile')
     } catch (e: unknown) {
-      setError(getApiError(e, 'Erro ao salvar perfil'))
+      setApiError(getApiError(e, 'Erro ao salvar perfil'))
     } finally {
       setSaving(false)
     }
@@ -128,7 +138,7 @@ export default function EditProfilePage() {
           className="mb-10 flex items-center gap-1.5 cursor-pointer"
         >
           <ChevronLeft size={20} />
-          <span className="font-bold">Voltar para o perfil</span>
+          <BodyText className="font-bold">Voltar para o perfil</BodyText>
         </button>
 
         {/* Avatar */}
@@ -160,12 +170,13 @@ export default function EditProfilePage() {
 
         {/* Form fields */}
         <div className="space-y-4 mt-10 mb-6">
-          <FormField label="Nome completo *">
+          <FormField label="Nome completo *" error={errors.name}>
             <Input
               type="text"
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="Ex.: João Silva"
+              error={!!errors.name}
             />
           </FormField>
 
@@ -178,20 +189,22 @@ export default function EditProfilePage() {
             />
           </FormField>
 
-          <FormField label="E-mail *">
+          <FormField label="E-mail *" error={errors.email}>
             <Input
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="Ex.: joao@email.com"
+              error={!!errors.email}
             />
           </FormField>
 
-          <FormField label="Senha">
+          <FormField label="Senha" error={errors.password}>
             <PasswordInput
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="Ex.: joao123"
+              error={!!errors.password}
             />
           </FormField>
 
@@ -211,7 +224,7 @@ export default function EditProfilePage() {
           </FormField>
         </div>
 
-        {error && <p className="font-body text-sm text-danger mb-4">{error}</p>}
+        {apiError && <Label className="text-danger mb-4">{apiError}</Label>}
 
         <div className="flex gap-1.5">
           <Button

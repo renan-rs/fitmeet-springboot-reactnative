@@ -1,5 +1,5 @@
-import Header from '@/components/layout/Header'
-import Spinner from '@/components/common/Spinner';
+import Header from '@/components/layout/header'
+import Spinner from '@/components/common/spinner';
 import { useEffect, useState } from 'react';
 import type { ActivityType } from '@/types';
 import { CategoryBubble } from '@/components/ui/category-bubble';
@@ -7,6 +7,7 @@ import { getImageUrl } from '@/utils/images';
 import { useNavigate } from 'react-router';
 import { getApiError } from '@/utils/errors';
 import activityService from '@/services/activityService';
+import { Subtitle } from '@/components/ui/typography';
 
 const handleCreateActivity = () => {return};
 
@@ -57,9 +58,7 @@ export default function HomePage() {
         {/* Tipos de atividade */}
         {!loading && types.length > 0 && (
           <section className="flex flex-col gap-4">
-            <h2 className="font-display text-[28px] leading-8 text-heading">
-              Tipos de atividade
-            </h2>
+            <Subtitle>Tipos de atividade</Subtitle>
             <div className="flex gap-3 overflow-x-auto pb-1">
               {types.map((type) => (
                 <CategoryBubble

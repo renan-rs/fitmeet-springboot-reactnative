@@ -1,4 +1,5 @@
 import { cn } from '@/lib/utils'
+import { Label } from './typography'
 
 interface CategoryBubbleProps {
   name: string
@@ -16,7 +17,7 @@ export function CategoryBubble({ name, imageUrl, selected, onClick, className }:
       className={cn('flex flex-col items-center gap-3 cursor-pointer group', className)}
     >
       <div
-        className="size-[90px] rounded-full flex items-center justify-center transition-all"
+        className="size-22.5 rounded-full flex items-center justify-center transition-all"
         style={
           selected
             ? {
@@ -40,14 +41,9 @@ export function CategoryBubble({ name, imageUrl, selected, onClick, className }:
           )}
         </div>
       </div>
-      <span
-        className={cn(
-          'font-body font-semibold text-base leading-5 text-center',
-          selected ? 'text-brand' : 'text-heading'
-        )}
-      >
+      <Label className={cn('text-center', selected ? 'text-brand' : 'text-heading')}>
         {name}
-      </span>
+      </Label>
     </button>
   )
 }

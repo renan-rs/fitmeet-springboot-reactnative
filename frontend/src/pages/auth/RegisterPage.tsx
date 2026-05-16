@@ -1,10 +1,10 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router'
 import { Button } from '@/components/ui/button'
-import { Input } from '@/components/ui/Input'
-import { PasswordInput } from '@/components/ui/PasswordInput'
+import { Input } from '@/components/ui/input'
+import { PasswordInput } from '@/components/ui/password-input'
 import { FormField } from '@/components/ui/form-field'
-import { Logo } from '@/components/ui/Logo'
+import { Logo } from '@/components/ui/logo'
 import authService from '@/services/authService'
 import { getApiError } from '@/utils/errors'
 import heroImage from '@/assets/login-hero.jpg'
@@ -68,7 +68,7 @@ export default function RegisterPage() {
         email,
         password,
       })
-      navigate('/login')
+      navigate('/sign-in')
     } catch (err: unknown) {
       setApiError(getApiError(err, 'Erro ao criar conta. Tente novamente.'))
     } finally {

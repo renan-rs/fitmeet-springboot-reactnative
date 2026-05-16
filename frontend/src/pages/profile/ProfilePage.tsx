@@ -1,11 +1,12 @@
 import { useState, useRef, useEffect } from 'react'
 import { useNavigate } from 'react-router'
 import { Trophy, Pencil, User } from 'lucide-react'
-import Header from '@/components/layout/Header'
-import Spinner from '@/components/common/Spinner'
+import Header from '@/components/layout/header'
+import Spinner from '@/components/common/spinner'
 import { useUser } from '@/contexts/UserContext'
 import { getImageUrl } from '@/utils/images'
 import imageXpLevel from '@/assets/image_xp_level.png'
+import { BodyText, EmptyList, Label, Small, Subtitle, TextSm, Title } from '@/components/ui/typography'
 
 const GRADIENT = 'linear-gradient(to right, #009966, #00bc7d)'
 
@@ -62,7 +63,7 @@ export default function ProfilePage() {
       ) : error ? (
         <p className="font-body text-sm text-danger text-center py-40">{error}</p>
       ) : (
-        <main className="max-w-[1220px] mx-auto px-6 space-y-12 pb-10 pt-6">
+        <main className="max-w-7xl mx-auto px-6 space-y-12 pb-10 pt-6">
           {/* Profile card */}
           <div className="p-10 rounded-lg bg-neutral-100 grid gap-4">
             {/* Edit button */}
@@ -90,25 +91,25 @@ export default function ProfilePage() {
                     <User size={64} className="text-hint" />
                   )}
                 </div>
-                <h1 className="text-black text-3xl font-display">{user?.name}</h1>
+                <Title>{user?.name}</Title>
               </div>
 
               {/* XP card + Achievements card */}
-              <div className="flex justify-center gap-3">
+              <div className="flex justify-center gap-3 flex-wrap">
                 {/* XP / Level card */}
                 <div className="w-96 p-8 bg-neutral-200/50 rounded-lg grid content-center gap-8">
                   <div className="flex justify-between items-center">
                     <div className="grid gap-2">
-                      <span className="text-sm font-semibold">Seu nível é</span>
-                      <span className="text-2xl font-bold">{user?.level}</span>
+                      <TextSm className='font-semibold'>Seu nível é</TextSm>
+                      <Subtitle className='text-2xl font-bold'>{user?.level}</Subtitle>
                     </div>
                     <img src={imageXpLevel} alt="" className="pointer-events-none" />
                   </div>
                   <div className="grid gap-2">
                     <div className="flex items-end justify-between">
-                      <span className="text-xs leading-5">Pontos para o próximo nível</span>
-                      <span className="font-bold">
-                        {user?.xp}/1000 <span className="text-xs">pts</span>
+                      <Small className='font-medium' >Pontos para o próximo nível</Small>
+                      <span className='font-body font-bold text-md'>
+                        <>{user?.xp}/1000 <span className='font-body text-xs'>pts</span></>
                       </span>
                     </div>
                     <div className="h-1 relative">
@@ -124,7 +125,7 @@ export default function ProfilePage() {
                 {/* Achievements card */}
                 <div className="w-96 py-6 bg-neutral-200/50 rounded-lg flex justify-center items-center">
                   {achievementPages.length === 0 ? (
-                    <p className="font-body text-xs text-hint px-8">Nenhuma conquista ainda.</p>
+                    <EmptyList>Nenhuma conquista ainda.</EmptyList>
                   ) : (
                     <div className="space-y-4">
                       <div
