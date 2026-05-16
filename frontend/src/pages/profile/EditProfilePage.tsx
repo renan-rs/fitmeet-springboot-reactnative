@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from 'react'
 import { useNavigate } from 'react-router'
 import { Camera, ChevronLeft, Trash2, User } from 'lucide-react'
-import { Button } from '@/components/ui/button'
+import { Buttons } from '@/components/ui/buttons'
 import { Input } from '@/components/ui/input'
 import { FormField } from '@/components/ui/form-field'
 import { PasswordInput } from '@/components/ui/password-input'
@@ -227,15 +227,15 @@ export default function EditProfilePage() {
         {apiError && <Label className="text-danger mb-4">{apiError}</Label>}
 
         <div className="flex gap-1.5">
-          <Button
+          <Buttons
             type="button"
             onClick={handleSave}
             disabled={saving}
             className="flex-1"
           >
             {saving ? 'Salvando...' : 'Editar'}
-          </Button>
-          <Button
+          </Buttons>
+          <Buttons
             type="button"
             variant="outline-neutral"
             onClick={() => navigate('/profile')}
@@ -243,7 +243,7 @@ export default function EditProfilePage() {
             className="flex-1"
           >
             Cancelar
-          </Button>
+          </Buttons>
         </div>
 
         <button

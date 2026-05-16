@@ -8,7 +8,7 @@ import activityService from '@/services/activityService'
 import { getImageUrl } from '@/utils/images'
 import { getApiError } from '@/utils/errors'
 import type { Activity, ActivityType } from '@/types'
-import { EmptyList, Label, Subtitle } from '@/components/ui/typography'
+import { EmptyList, Subtitle } from '@/components/ui/typography'
 
 const POPULAR_SIZE = 8
 
@@ -88,9 +88,9 @@ export default function ActivityTypePage() {
           </section>
 
           {/* Outros Tipos de atividade */}
-          {otherTypes.length > 0 && (
-            <section className="flex flex-col gap-4">
-              <Subtitle>Outros Tipos de atividade</Subtitle>
+          <section className="flex flex-col gap-4">
+            <Subtitle>Outros Tipos de atividade</Subtitle>
+            {otherTypes.length > 0 ? (
               <div className="flex gap-3 overflow-x-auto pb-1">
                 {otherTypes.map((type) => (
                   <CategoryBubble
@@ -102,8 +102,12 @@ export default function ActivityTypePage() {
                   />
                 ))}
               </div>
-            </section>
-          )}
+            ) : (
+              <EmptyList>
+                Nenhum outro tipo de atividade cadastrado.
+              </EmptyList>
+            )}
+          </section>
         </main>
       )}
     </div>

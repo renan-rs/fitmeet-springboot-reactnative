@@ -2,6 +2,10 @@ import api from './api'
 import type { Activity, ActivityType, PaginatedActivities } from '@/types'
 
 const activityService = {
+  getTypes: async (): Promise<ActivityType[]> => {
+    const res = await api.get<ActivityType[]>('/activities/types')
+    return res.data
+  },
   getActivities: async (params?: {
     page?: number
     pageSize?: number
@@ -20,8 +24,13 @@ const activityService = {
     const res = await api.get<Activity[]>('/activities/all', { params })
     return res.data
   },
-  getTypes: async (): Promise<ActivityType[]> => {
-    const res = await api.get<ActivityType[]>('/activities/types')
+  getCreatorActivities: async (params?: { page?: number; pageSize?: number }): Promise<PaginatedActivities> => {
+    const res = await api.get<PaginatedActivities>('/activities/user/creator', { params })
+    return res.data
+  },
+
+  getParticipantActivities: async (params?: { page?: number; pageSize?: number }): Promise<PaginatedActivities> => {
+    const res = await api.get<PaginatedActivities>('/activities/user/participant', { params })
     return res.data
   }
 }

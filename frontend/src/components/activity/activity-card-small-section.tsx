@@ -1,5 +1,5 @@
 import { ChevronDown } from 'lucide-react'
-import { Button } from '@/components/ui/button'
+import { Buttons } from '@/components/ui/buttons'
 import ActivityCardSmall from '@/components/activity/activity-card-small'
 import type { Activity } from '@/types'
 import { EmptyList, Subtitle } from '../ui/typography'
@@ -36,10 +36,10 @@ export default function ActivityCardSmallSection({
         </div>
       )}
       {hasMore && onLoadMore && (
-        <Button onClick={onLoadMore} disabled={loadingMore} className="self-center px-8">
+        <Buttons onClick={onLoadMore} disabled={loadingMore} className="self-center px-8">
           {loadingMore ? 'Carregando...' : 'Ver mais'}
           <ChevronDown size={20} />
-        </Button>
+        </Buttons>
       )}
     </div>
   )

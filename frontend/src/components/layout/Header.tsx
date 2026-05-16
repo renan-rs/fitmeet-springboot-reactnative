@@ -3,7 +3,7 @@ import { PlusCircle, LogOut, User } from 'lucide-react'
 import { getImageUrl } from '@/utils/images'
 import { useAuth } from '@/contexts/AuthContext'
 import { useUser } from '@/contexts/UserContext'
-import { Button } from '@/components/ui/button'
+import { Buttons } from '@/components/ui/buttons'
 import { Logo } from '@/components/ui/logo'
 
 const GRADIENT = 'linear-gradient(to bottom, #00bc7d, #009966)'
@@ -31,10 +31,10 @@ export default function Header({ onCreateActivity }: HeaderProps) {
           </button>
 
           <div className="flex items-center gap-5 shrink-0">
-            <Button size="sm" onClick={onCreateActivity}>
+            <Buttons size="sm" onClick={onCreateActivity}>
               <PlusCircle size={20} />
               Criar atividade
-            </Button>
+            </Buttons>
 
             {/* Avatar with gradient border, level badge and hover dropdown */}
             <div className="relative group pb-2">

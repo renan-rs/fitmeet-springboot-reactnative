@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router'
-import { Button } from '@/components/ui/button'
+import { Buttons } from '@/components/ui/buttons'
 import { Input } from '@/components/ui/input'
 import { PasswordInput } from '@/components/ui/password-input'
 import { FormField } from '@/components/ui/form-field'
@@ -140,9 +140,9 @@ export default function RegisterPage() {
                   </FormField>
                 </div>
 
-                <Button type="submit" disabled={loading} className="w-full">
+                <Buttons type="submit" disabled={loading} className="w-full">
                   {loading ? 'Cadastrando...' : 'Cadastrar'}
-                </Button>
+                </Buttons>
               </form>
             </div>
 
