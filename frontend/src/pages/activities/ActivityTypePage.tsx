@@ -82,7 +82,7 @@ export default function ActivityTypePage() {
           {/* Popular em [tipo] — CardLarge + CardSmall sob o mesmo título */}
           <section className="flex flex-col gap-6">
             <Subtitle>Popular em {currentType?.name}</Subtitle>
-            {allActivities.length === 0 ? (
+            {popularActivities.length === 0 ? (
               <EmptyList>
                 Este tipo de atividade ainda não possui atividades cadastradas.
               </EmptyList>
