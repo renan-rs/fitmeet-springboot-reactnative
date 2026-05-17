@@ -5,7 +5,7 @@ import { Buttons } from '../ui/buttons'
 import { Dialog, DialogContent } from '@/components/ui/dialog'
 import userService from '@/services/userService'
 import type { ActivityType } from '@/types'
-import { Title } from '../ui/typography'
+import { Label, Title } from '../ui/typography'
 import { CategoryBubble } from '../ui/category-bubble'
 
 interface PreferencesModalProps {
@@ -61,13 +61,13 @@ export default function PreferencesModal({ types, onClose }: PreferencesModalPro
           })}
         </div>
 
-        {error && <p className="font-body text-sm text-danger text-center">{error}</p>}
+        {error && <Label className="text-danger text-center">{error}</Label>}
         <div className="flex gap-3 justify-center pt-2">
-          <Buttons variant="outline-neutral" onClick={onClose} className="flex-1 px-6">
-            Pular
-          </Buttons>
           <Buttons onClick={handleConfirm} disabled={saving} className="flex-1 px-6">
             {saving ? 'Salvando...' : 'Confirmar'}
+          </Buttons>
+          <Buttons variant="outline" onClick={onClose} className="flex-1 px-6">
+            Pular
           </Buttons>
         </div>
       </DialogContent>

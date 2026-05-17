@@ -15,6 +15,7 @@ import activityService from '@/services/activityService'
 import { getImageUrl } from '@/utils/images'
 import type { ActivityType } from '@/types'
 import { BodyText, Label } from '@/components/ui/typography'
+import ConfirmDeactivateModal from '@/components/common/ConfirmDeactivateModal'
 
 export default function EditProfilePage() {
   const navigate = useNavigate()
@@ -35,6 +36,7 @@ export default function EditProfilePage() {
   const [avatarLoading, setAvatarLoading] = useState(false)
   const [errors, setErrors] = useState<{ name?: string; email?: string; password?: string }>({})
   const [apiError, setApiError] = useState<string | null>(null)
+  const [showDeactivate, setShowDeactivate] = useState(false)
 
   const handleCreateActivity = () => {}
 
@@ -248,7 +250,7 @@ export default function EditProfilePage() {
 
         <button
           type="button"
-          onClick={() => null}
+          onClick={() => setShowDeactivate(true)}
           className="h-12 p-3 mt-6 text-danger flex items-center justify-center gap-1 mx-auto cursor-pointer hover:opacity-80 transition-opacity"
         >
           <Trash2 size={16} />
@@ -256,7 +258,9 @@ export default function EditProfilePage() {
         </button>
       </main>
 
-
+      {showDeactivate && (
+        <ConfirmDeactivateModal onClose={() => setShowDeactivate(false)} />
+      )}
     </div>
   )
 }
