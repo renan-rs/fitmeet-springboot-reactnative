@@ -7,17 +7,21 @@ import { getImageUrl } from '@/utils/images';
 import { useNavigate } from 'react-router';
 import { getApiError } from '@/utils/errors';
 import activityService from '@/services/activityService';
-import { EmptyList, Subtitle } from '@/components/ui/typography';
+import { EmptyList, Label, Subtitle } from '@/components/ui/typography';
 import ActivityCardLarge from '@/components/activity/activity-card-large';
 import { ChevronRight } from 'lucide-react';
 import ActivityCardSmall from '@/components/activity/activity-card-small';
 import userService from '@/services/userService';
-import PreferencesModal from '@/components/common/PreferencesModal';
+import PreferencesModal from '@/components/common/preferences-modal';
 import ActivityModalCreateEdit from '@/components/activity/activity-modal-create-edit';
 import { useActivityModals } from '@/hooks/useActivityModals';
+import ActivityModal from '@/components/activity/activity-modal';
+import { useUser } from '@/contexts/UserContext';
 
 export default function HomePage() {
   const navigate = useNavigate()
+  const { user } = useUser()
+
   const [recommended, setRecommended] = useState<Activity[]>([])
   const [types, setTypes] = useState<ActivityType[]>([])
   const [activitiesByType, setActivitiesByType] = useState<Record<string, Activity[]>>({})
@@ -26,9 +30,10 @@ export default function HomePage() {
   const [error, setError] = useState<string | null>(null)
 
   const {
-    handleCreateActivity,
+    selectedActivity, setSelectedActivity,
+    openActivity, handleEditActivity, handleCreateActivity,
     showFormModal, editingActivity,
-    handleFormClose, handleFormSuccess
+    handleFormClose, handleFormSuccess, handleFormDelete
   } = useActivityModals(() => loadAll(true))
 
   useEffect(() => {
@@ -50,7 +55,7 @@ export default function HomePage() {
       setRecommended(activitiesRes.activities)
       setTypes(typesRes)
 
-      if (prefsRes.length === 0) setShowPreferences(true)
+      if (!silent && prefsRes.length === 0) setShowPreferences(true)
 
       const results = await Promise.all(
         // blocos de 6 itens para cada tipo
@@ -61,6 +66,9 @@ export default function HomePage() {
         byType[t.id] = results[i].activities
       })
       setActivitiesByType(byType)
+
+      const allFresh = [...activitiesRes.activities, ...Object.values(byType).flat()]
+      setSelectedActivity((prev) => prev ? (allFresh.find((a) => a.id === prev.id) ?? prev) : null)
     } catch (e: unknown) {
       if (!silent) setError(getApiError(e, 'Erro ao carregar atividades.'))
     } finally {
@@ -79,7 +87,7 @@ export default function HomePage() {
           </div>
         )}
         {!loading && error && (
-          <p className="font-body text-sm text-danger text-center py-10">{error}</p>
+          <Label className="font-body text-sm text-danger text-center py-10">{error}</Label>
         )}
 
         {/* Recomendado para você */}
@@ -88,7 +96,7 @@ export default function HomePage() {
           {!loading && recommended.length > 0 ? (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-3 gap-y-8">
               {recommended.map((a) => (
-                <ActivityCardLarge key={a.id} activity={a} onClick={() => '/'} />
+                <ActivityCardLarge key={a.id} activity={a} onClick={openActivity} />
               ))}
             </div>
           ) : (
@@ -141,7 +149,7 @@ export default function HomePage() {
                   <div className="grid grid-cols-2 gap-3">
                     {activities.length > 0 ? 
                       activities.map((a) => (
-                        <ActivityCardSmall key={a.id} activity={a} onClick={() => {}} />
+                        <ActivityCardSmall key={a.id} activity={a} onClick={openActivity} />
                       )) : (
                       <EmptyList>
                         Nenhuma atividade cadastrada para este tipo.
@@ -159,11 +167,22 @@ export default function HomePage() {
         <PreferencesModal types={types} onClose={() => setShowPreferences(false)} />
       )}
 
+      {selectedActivity && user && (
+        <ActivityModal
+          activity={selectedActivity}
+          userId={user.id}
+          onClose={() => setSelectedActivity(null)}
+          onEdit={handleEditActivity}
+          onActivityUpdated={() => loadAll(true)}
+        />
+      )}
+
       {showFormModal && (
         <ActivityModalCreateEdit
           initialActivity={editingActivity}
           onClose={handleFormClose}
           onSuccess={handleFormSuccess}
+          onDelete={handleFormDelete}
         />
       )}
     </div>

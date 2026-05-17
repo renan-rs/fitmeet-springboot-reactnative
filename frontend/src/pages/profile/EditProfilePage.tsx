@@ -15,7 +15,9 @@ import activityService from '@/services/activityService'
 import { getImageUrl } from '@/utils/images'
 import type { ActivityType } from '@/types'
 import { BodyText, Label } from '@/components/ui/typography'
-import ConfirmDeactivateModal from '@/components/common/ConfirmDeactivateModal'
+import ConfirmDeactivateModal from '@/components/common/confirm-deactivate-modal'
+import ActivityModalCreateEdit from '@/components/activity/activity-modal-create-edit'
+import { useActivityModals } from '@/hooks/useActivityModals'
 
 export default function EditProfilePage() {
   const navigate = useNavigate()
@@ -35,10 +37,14 @@ export default function EditProfilePage() {
   const [saving, setSaving] = useState(false)
   const [avatarLoading, setAvatarLoading] = useState(false)
   const [errors, setErrors] = useState<{ name?: string; email?: string; password?: string }>({})
-  const [apiError, setApiError] = useState<string | null>(null)
+  const [error, setError] = useState<string | null>(null)
   const [showDeactivate, setShowDeactivate] = useState(false)
 
-  const handleCreateActivity = () => {}
+  const {
+      handleCreateActivity,
+      showFormModal, editingActivity,
+      handleFormClose, handleFormSuccess, handleFormDelete
+    } = useActivityModals(() => {})
 
   useEffect(() => {
     if (user && !hasInitializedForm.current) {
@@ -75,17 +81,17 @@ export default function EditProfilePage() {
     const file = e.target.files?.[0]
     if (!file) return
     if (!['image/png', 'image/jpeg'].includes(file.type)) {
-      setApiError('A imagem deve ser PNG ou JPG.')
+      setError('A imagem deve ser PNG ou JPG.')
       return
     }
     setAvatarPreview(URL.createObjectURL(file))
     setAvatarLoading(true)
-    setApiError(null)
+    setError(null)
     try {
       await userService.updateAvatar(file)
       await refreshUser()
     } catch (e: unknown) {
-      setApiError(getApiError(e, 'Erro ao atualizar foto de perfil'))
+      setError(getApiError(e, 'Erro ao atualizar foto de perfil'))
     } finally {
       setAvatarLoading(false)
     }
@@ -95,7 +101,7 @@ export default function EditProfilePage() {
     if (!validate()) return
 
     setSaving(true)
-    setApiError(null)
+    setError(null)
     try {
       const body: { name?: string; email?: string; password?: string } = {
         name: name.trim(),
@@ -110,7 +116,7 @@ export default function EditProfilePage() {
       await refreshUser()
       navigate('/profile')
     } catch (e: unknown) {
-      setApiError(getApiError(e, 'Erro ao salvar perfil'))
+      setError(getApiError(e, 'Erro ao salvar perfil'))
     } finally {
       setSaving(false)
     }
@@ -226,7 +232,7 @@ export default function EditProfilePage() {
           </FormField>
         </div>
 
-        {apiError && <Label className="text-danger mb-4">{apiError}</Label>}
+        {error && <Label className="text-danger mb-4">{error}</Label>}
 
         <div className="flex gap-1.5">
           <Buttons
@@ -260,6 +266,15 @@ export default function EditProfilePage() {
 
       {showDeactivate && (
         <ConfirmDeactivateModal onClose={() => setShowDeactivate(false)} />
+      )}
+
+      {showFormModal && (
+        <ActivityModalCreateEdit
+          initialActivity={editingActivity}
+          onClose={handleFormClose}
+          onSuccess={handleFormSuccess}
+          onDelete={handleFormDelete}
+        />
       )}
     </div>
   )

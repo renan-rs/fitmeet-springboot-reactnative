@@ -64,6 +64,15 @@ export interface ActivityType {
   image: string
 }
 
+export interface Participant {
+  id: string
+  userId: string
+  name: string
+  avatar: string
+  subscriptionStatus: SubscriptionStatus
+  confirmedAt: string | null
+}
+
 export interface AuthContextValue {
   token: string | null
   isAuthenticated: boolean

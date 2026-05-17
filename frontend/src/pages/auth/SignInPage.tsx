@@ -9,6 +9,7 @@ import authService from '@/services/authService'
 import { getApiError } from '@/utils/errors'
 import { useAuth } from '@/contexts/AuthContext'
 import heroImage from '@/assets/login-hero.jpg'
+import { Label, TextSm } from '@/components/ui/typography'
 
 export default function SignInPage() {
   const navigate = useNavigate()
@@ -17,7 +18,7 @@ export default function SignInPage() {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [errors, setErrors] = useState<{ email?: string; password?: string }>({})
-  const [apiError, setApiError] = useState('')
+  const [error, setError] = useState<string | null>(null)
   const [loading, setLoading] = useState(false)
 
   function validate() {
@@ -34,14 +35,14 @@ export default function SignInPage() {
     const errors = validate()
     if (Object.keys(errors).length > 0) { setErrors(errors); return }
     setErrors({})
-    setApiError('')
+    setError(null)
     setLoading(true)
     try {
       const data = await authService.login({ email, password })
       login(data.token)
       navigate('/home')
     } catch (e: unknown) {
-      setApiError(getApiError(e, 'E-mail ou senha inválidos. Tente novamente.'))
+      setError(getApiError(e, 'E-mail ou senha inválidos. Tente novamente.'))
     } finally {
       setLoading(false)
     }
@@ -66,7 +67,7 @@ export default function SignInPage() {
                 </p>
               </div>
 
-              {apiError && <p className="font-body text-sm text-danger">{apiError}</p>}
+              {error && <Label className="font-body text-sm text-danger">{error}</Label>}
 
               <form onSubmit={handleSubmit} noValidate className="space-y-6">
                 <div className="space-y-4">
@@ -96,10 +97,10 @@ export default function SignInPage() {
               </form>
             </div>
 
-            <p className="text-center font-body text-sm text-body">
+            <TextSm>
               Ainda não tem uma conta?{' '}
               <Link to="/register" className="font-bold hover:underline">Cadastre-se</Link>
-            </p>
+            </TextSm>
           </div>
         </div>
       </div>

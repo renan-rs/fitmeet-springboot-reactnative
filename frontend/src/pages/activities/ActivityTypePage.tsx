@@ -8,8 +8,12 @@ import activityService from '@/services/activityService'
 import { getImageUrl } from '@/utils/images'
 import { getApiError } from '@/utils/errors'
 import type { Activity, ActivityType } from '@/types'
-import { EmptyList, Subtitle } from '@/components/ui/typography'
+import { EmptyList, Label, Subtitle } from '@/components/ui/typography'
 import ActivityCardSmallSection from '@/components/activity/activity-card-small-section'
+import { useUser } from '@/contexts/UserContext'
+import { useActivityModals } from '@/hooks/useActivityModals'
+import ActivityModal from '@/components/activity/activity-modal'
+import ActivityModalCreateEdit from '@/components/activity/activity-modal-create-edit'
 
 const POPULAR_SIZE = 8
 const SMALL_PAGE_SIZE = 8
@@ -17,6 +21,7 @@ const SMALL_PAGE_SIZE = 8
 export default function ActivityTypePage() {
   const { typeId } = useParams<{ typeId: string }>()
   const navigate = useNavigate()
+  const { user } = useUser()
 
   const [currentType, setCurrentType] = useState<ActivityType | null>(null)
   const [otherTypes, setOtherTypes] = useState<ActivityType[]>([])
@@ -26,7 +31,12 @@ export default function ActivityTypePage() {
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
 
-  const handleCreateActivity = () => {}
+  const {
+      selectedActivity, setSelectedActivity,
+      openActivity, handleEditActivity, handleCreateActivity,
+      showFormModal, editingActivity,
+      handleFormClose, handleFormSuccess, handleFormDelete
+    } = useActivityModals(() => loadAll(true))
 
   useEffect(() => {
     if (typeId) loadAll()
@@ -56,6 +66,8 @@ export default function ActivityTypePage() {
       const remaining = sorted.slice(POPULAR_SIZE)
       setAllActivities(remaining)
       setActivities(remaining.slice(0, SMALL_PAGE_SIZE * 2))
+      // refresh nos dados do modal após qualquer mudança
+      setSelectedActivity((prev) => prev ? (sorted.find((a) => a.id === prev.id) ?? prev) : null)
     } catch (e: unknown) {
       if (!silent) setError(getApiError(e, 'Erro ao carregar atividades.'))
     } finally {
@@ -76,7 +88,7 @@ export default function ActivityTypePage() {
           <Spinner />
         </div>
       ) : error ? (
-        <p className="font-body text-sm text-danger text-center py-40">{error}</p>
+        <Label className="text-danger text-center py-40">{error}</Label>
       ) : (
         <main className="max-w-7xl mx-auto px-6 py-10 space-y-14">
           {/* Popular em [tipo] — CardLarge + CardSmall sob o mesmo título */}
@@ -91,7 +103,7 @@ export default function ActivityTypePage() {
               {popularActivities.length > 0 && (
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-3 gap-y-8">
                   {popularActivities.map((a) => (
-                    <ActivityCardLarge key={a.id} activity={a} onClick={() => {}} />
+                    <ActivityCardLarge key={a.id} activity={a} onClick={openActivity} />
                   ))}
                 </div>
               )}
@@ -100,7 +112,7 @@ export default function ActivityTypePage() {
                   activities={activities}
                   hasMore={activities.length < allActivities.length}
                   onLoadMore={handleLoadMore}
-                  onActivityClick={() => {}}
+                  onActivityClick={openActivity}
                 />
               )}
               </>
@@ -129,6 +141,25 @@ export default function ActivityTypePage() {
             )}
           </section>
         </main>
+      )}
+
+      {selectedActivity && user && (
+        <ActivityModal
+          activity={selectedActivity}
+          userId={user.id}
+          onClose={() => setSelectedActivity(null)}
+          onEdit={handleEditActivity}
+          onActivityUpdated={() => loadAll(true)}
+        />
+      )}
+
+      {showFormModal && (
+        <ActivityModalCreateEdit
+          initialActivity={editingActivity}
+          onClose={handleFormClose}
+          onSuccess={handleFormSuccess}
+          onDelete={handleFormDelete}
+        />
       )}
     </div>
   )

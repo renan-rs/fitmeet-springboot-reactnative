@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react'
-import { X, ImageIcon } from 'lucide-react'
+import { ImageIcon } from 'lucide-react'
 import { getImageUrl } from '@/utils/images'
 import { Buttons } from '../ui/buttons'
 import { Input } from '@/components/ui/input'
@@ -7,26 +7,29 @@ import { FormField } from '@/components/ui/form-field'
 import { Dialog, DialogContent } from '@/components/ui/dialog'
 import activityService from '@/services/activityService'
 import { getApiError } from '@/utils/errors'
-import MapPicker from './MapPicker'
+import MapPicker from './map-picker'
 import type { Activity, ActivityType } from '@/types'
-import { Label, Title } from '../ui/typography'
+import { Label, Small, Title } from '../ui/typography'
+import { Textarea } from '../ui/textarea'
 
 interface LatLng {
   lat: number
   lng: number
 }
 
-interface ActivityFormModalProps {
+interface ActivityModalCreateEditProps {
   initialActivity?: Activity
   onClose: () => void
   onSuccess: (activity: Activity) => void
+  onDelete?: () => void
 }
 
-export default function ActivityFormModal({
+export default function ActivityModalCreateEdit({
   initialActivity,
   onClose,
   onSuccess,
-}: ActivityFormModalProps) {
+  onDelete,
+}: ActivityModalCreateEditProps) {
   const isEdit = !!initialActivity
   const fileInputRef = useRef<HTMLInputElement>(null)
 
@@ -127,7 +130,7 @@ export default function ActivityFormModal({
     setError(null)
     try {
       await activityService.delete(initialActivity!.id)
-      onClose()
+      onDelete ? onDelete() : onClose()
     } catch (e: unknown) {
       setError(getApiError(e, 'Erro ao cancelar atividade'))
       setLoading(false)
@@ -136,7 +139,7 @@ export default function ActivityFormModal({
 
   return (
     <Dialog open onOpenChange={(open: boolean) => { if (!open) onClose() }}>
-      <DialogContent showCloseButton={false} className="border-none bg-white w-l md:max-w-3xl max-h-[90vh] overflow-y-auto gap-4 rounded-lg shadow-lg">
+      <DialogContent showCloseButton={true} className="border-none bg-white md:max-w-4xl max-h-[90vh] overflow-y-auto p-12 gap-4 rounded-lg shadow-lg">
         {/* Header */}
         <div>
           <Title>{isEdit ? 'Editar atividade' : 'Nova atividade'}</Title>
@@ -145,7 +148,7 @@ export default function ActivityFormModal({
         {/* Two-column form */}
         <div className="flex flex-col md:flex-row gap-8">
           {/* ── Left column ── */}
-          <div className="flex-1 min-w-0 flex flex-col gap-4">
+          <div className="flex-1 min-w-0 flex flex-col gap-y-6">
             {/* Image upload */}
             <FormField label="Imagem *">
               <button
@@ -182,13 +185,12 @@ export default function ActivityFormModal({
             </FormField>
 
             <FormField label="Descrição *">
-              <textarea
+              <Textarea
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
                 placeholder="Descreva a atividade..."
                 maxLength={255}
                 rows={4}
-                className="w-full px-5 py-3 rounded-lg border border-stroke font-body text-base text-body placeholder:text-hint outline-none focus:border-brand transition-colors resize-none"
               />
             </FormField>
 
@@ -202,7 +204,7 @@ export default function ActivityFormModal({
           </div>
 
           {/* ── Right column ── */}
-          <div className="flex-1 min-w-0 flex flex-col gap-4">
+          <div className="flex-1 min-w-0 flex flex-col gap-y-6">
             {/* Type selector */}
             <div className="flex flex-col gap-2">
               <Label>Tipo da atividade *</Label>
@@ -260,9 +262,9 @@ export default function ActivityFormModal({
                 <MapPicker value={location} onChange={(lat, lng) => setLocation({ lat, lng })} />
               </div>
               {location && (
-                <p className="font-body text-xs text-hint">
+                <Small className="font-body text-xs text-hint">
                   {location.lat.toFixed(5)}, {location.lng.toFixed(5)}
-                </p>
+                </Small>
               )}
             </div>
 
@@ -314,7 +316,7 @@ export default function ActivityFormModal({
                 disabled={loading}
                 className="flex-1 md:flex-none md:w-56"
               >
-                Cancelar atividade
+                Cancelar
               </Buttons>
               <Buttons
                 type="button"
@@ -326,25 +328,14 @@ export default function ActivityFormModal({
               </Buttons>
             </>
           ) : (
-            <>
-              <Buttons
-                type="button"
-                variant="outline-neutral"
-                onClick={onClose}
-                disabled={loading}
-                className="flex-1 md:flex-none md:w-56"
-              >
-                Cancelar
-              </Buttons>
-              <Buttons
-                type="button"
-                onClick={handleSubmit}
-                disabled={loading}
-                className="flex-1 md:flex-none md:w-56"
-              >
-                {loading ? 'Criando...' : 'Criar'}
-              </Buttons>
-            </>
+            <Buttons
+              type="button"
+              onClick={handleSubmit}
+              disabled={loading}
+              className="flex-1 md:flex-none md:w-56"
+            >
+              {loading ? 'Criando...' : 'Criar'}
+            </Buttons>
           )}
         </div>
       </DialogContent>

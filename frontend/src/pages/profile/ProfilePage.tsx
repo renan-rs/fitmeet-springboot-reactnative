@@ -6,12 +6,15 @@ import Spinner from '@/components/common/spinner'
 import { useUser } from '@/contexts/UserContext'
 import { getImageUrl } from '@/utils/images'
 import imageXpLevel from '@/assets/image_xp_level.png'
-import { EmptyList, Small, Subtitle, TextSm, Title } from '@/components/ui/typography'
+import { EmptyList, Label, Small, Subtitle, TextSm, Title } from '@/components/ui/typography'
 import ActivityCardSmallSection from '@/components/activity/activity-card-small-section'
 import type { Activity } from '@/types'
 import { getApiError } from '@/utils/errors'
 import activityService from '@/services/activityService'
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from '@/components/ui/carousel'
+import ActivityModalCreateEdit from '@/components/activity/activity-modal-create-edit'
+import ActivityModal from '@/components/activity/activity-modal'
+import { useActivityModals } from '@/hooks/useActivityModals'
 
 const INITIAL_SIZE = 12
 const LOAD_MORE_SIZE = 8
@@ -28,7 +31,12 @@ export default function ProfilePage() {
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
 
-  const handleCreateActivity = () => {};
+  const {
+      selectedActivity, setSelectedActivity,
+      openActivity, handleEditActivity, handleCreateActivity,
+      showFormModal, editingActivity,
+      handleFormClose, handleFormSuccess, handleFormDelete
+    } = useActivityModals(() => loadAll(true))
 
   useEffect(() => {
     loadAll()
@@ -51,6 +59,9 @@ export default function ProfilePage() {
       setCreatorActivities(creatorAll.slice(0, INITIAL_SIZE))
       setAllParticipantActivities(participantAll)
       setParticipantActivities(participantAll.slice(0, INITIAL_SIZE))
+
+      const allFresh = [...creatorAll, ...participantAll]
+      setSelectedActivity((prev) => prev ? (allFresh.find((a) => a.id === prev.id) ?? prev) : null)
     } catch (e: unknown) {
       if (!silent) setError(getApiError(e, 'Erro ao carregar perfil.'))
     } finally {
@@ -79,7 +90,7 @@ export default function ProfilePage() {
           <Spinner />
         </div>
       ) : error ? (
-        <p className="font-body text-sm text-danger text-center py-40">{error}</p>
+        <Label className="font-body text-sm text-danger text-center py-40">{error}</Label>
       ) : (
         <main className="max-w-7xl mx-auto px-6 space-y-12 pb-10 pt-6">
           {/* Profile card */}
@@ -177,7 +188,7 @@ export default function ProfilePage() {
             emptyMessage="Você ainda não criou nenhuma atividade."
             hasMore={creatorActivities.length < allCreatorActivities.length}
             onLoadMore={loadMoreCreator}
-            onActivityClick={() => {}}
+            onActivityClick={openActivity}
           />
 
           {/* Histórico de atividades */}
@@ -187,9 +198,28 @@ export default function ProfilePage() {
             emptyMessage="Você ainda não participou de nenhuma atividade."
             hasMore={participantActivities.length < allParticipantActivities.length}
             onLoadMore={loadMoreParticipant}
-            onActivityClick={() => {}}
+            onActivityClick={openActivity}
           />
         </main>
+      )}
+
+      {selectedActivity && user && (
+        <ActivityModal
+          activity={selectedActivity}
+          userId={user.id}
+          onClose={() => setSelectedActivity(null)}
+          onEdit={handleEditActivity}
+          onActivityUpdated={() => loadAll(true)}
+        />
+      )}
+
+      {showFormModal && (
+        <ActivityModalCreateEdit
+          initialActivity={editingActivity}
+          onClose={handleFormClose}
+          onSuccess={handleFormSuccess}
+          onDelete={handleFormDelete}
+        />
       )}
 
     </div>

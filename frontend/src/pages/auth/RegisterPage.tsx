@@ -8,6 +8,7 @@ import { Logo } from '@/components/ui/logo'
 import authService from '@/services/authService'
 import { getApiError } from '@/utils/errors'
 import heroImage from '@/assets/login-hero.jpg'
+import { Label, TextSm } from '@/components/ui/typography'
 
 function formatCPF(value: string): string {
   const d = value.replace(/\D/g, '').slice(0, 11)
@@ -39,7 +40,7 @@ export default function RegisterPage() {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [errors, setErrors] = useState<FormErrors>({})
-  const [apiError, setApiError] = useState('')
+  const [error, setError] = useState<string | null>(null)
   const [loading, setLoading] = useState(false)
 
   function validate(): FormErrors {
@@ -59,7 +60,7 @@ export default function RegisterPage() {
     const errors = validate()
     if (Object.keys(errors).length > 0) { setErrors(errors); return }
     setErrors({})
-    setApiError('')
+    setError(null)
     setLoading(true)
     try {
       await authService.register({
@@ -70,7 +71,7 @@ export default function RegisterPage() {
       })
       navigate('/sign-in')
     } catch (err: unknown) {
-      setApiError(getApiError(err, 'Erro ao criar conta. Tente novamente.'))
+      setError(getApiError(err, 'Erro ao criar conta. Tente novamente.'))
     } finally {
       setLoading(false)
     }
@@ -95,7 +96,7 @@ export default function RegisterPage() {
                 </p>
               </div>
 
-              {apiError && <p className="font-body text-sm text-danger">{apiError}</p>}
+              {error && <Label className="font-body text-sm text-danger">{error}</Label>}
 
               <form onSubmit={handleSubmit} noValidate className="space-y-6">
                 <div className="space-y-4">
@@ -146,10 +147,10 @@ export default function RegisterPage() {
               </form>
             </div>
 
-            <p className="text-center font-body text-sm text-body">
+            <TextSm>
               Já tem uma conta?{' '}
               <Link to="/sign-in" className="font-bold hover:underline">Faça login</Link>
-            </p>
+            </TextSm>
           </div>
         </div>
       </div>

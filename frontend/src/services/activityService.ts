@@ -1,5 +1,5 @@
 import api from './api'
-import type { Activity, ActivityType, PaginatedActivities } from '@/types'
+import type { Activity, ActivityType, PaginatedActivities, Participant } from '@/types'
 
 const activityService = {
   getTypes: async (): Promise<ActivityType[]> => {
@@ -34,6 +34,36 @@ const activityService = {
 
   getAllParticipantActivities: async (): Promise<Activity[]> => {
     const res = await api.get<Activity[]>('/activities/user/participant/all')
+    return res.data
+  },
+
+  getParticipants: async (id: string): Promise<Participant[]> => {
+    const res = await api.get<Participant[]>(`/activities/${id}/participants`)
+    return res.data
+  },
+
+  subscribe: async (id: string) => {
+    const res = await api.post(`/activities/${id}/subscribe`)
+    return res.data
+  },
+
+  unsubscribe: async (id: string) => {
+    const res = await api.delete(`/activities/${id}/unsubscribe`)
+    return res.data
+  },
+
+  checkIn: async (id: string, confirmationCode: string) => {
+    const res = await api.put(`/activities/${id}/check-in`, { confirmationCode })
+    return res.data
+  },
+
+  approve: async (id: string, participantId: string, approved: boolean) => {
+    const res = await api.put(`/activities/${id}/approve`, { participantId, approved })
+    return res.data
+  },
+
+  conclude: async (id: string) => {
+    const res = await api.put(`/activities/${id}/conclude`)
     return res.data
   },
 
