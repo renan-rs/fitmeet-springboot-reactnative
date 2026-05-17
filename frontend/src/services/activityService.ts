@@ -24,15 +24,14 @@ const activityService = {
     const res = await api.get<Activity[]>('/activities/all', { params })
     return res.data
   },
-  getCreatorActivities: async (params?: { page?: number; pageSize?: number }): Promise<PaginatedActivities> => {
-    const res = await api.get<PaginatedActivities>('/activities/user/creator', { params })
+  getAllCreatorActivities: async (): Promise<Activity[]> => {
+    const res = await api.get<Activity[]>('/activities/user/creator/all')
     return res.data
   },
-
-  getParticipantActivities: async (params?: { page?: number; pageSize?: number }): Promise<PaginatedActivities> => {
-    const res = await api.get<PaginatedActivities>('/activities/user/participant', { params })
+  getAllParticipantActivities: async (): Promise<Activity[]> => {
+    const res = await api.get<Activity[]>('/activities/user/participant/all')
     return res.data
-  }
+  },
 }
 
 export default activityService

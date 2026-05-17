@@ -13,20 +13,18 @@ import { getApiError } from '@/utils/errors'
 import activityService from '@/services/activityService'
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from '@/components/ui/carousel'
 
-const INITIAL_PAGE_SIZE = 16
+const INITIAL_SIZE = 12
 const LOAD_MORE_SIZE = 8
-const SHOW_MORE_THRESHOLD = 16
 const GRADIENT = 'linear-gradient(to right, #009966, #00bc7d)'
 
 export default function ProfilePage() {
   const navigate = useNavigate()
   const { user, refreshUser } = useUser()
 
+  const [allCreatorActivities, setAllCreatorActivities] = useState<Activity[]>([])
+  const [allParticipantActivities, setAllParticipantActivities] = useState<Activity[]>([])
   const [creatorActivities, setCreatorActivities] = useState<Activity[]>([])
   const [participantActivities, setParticipantActivities] = useState<Activity[]>([])
-  const [creatorHasMore, setCreatorHasMore] = useState(false)
-  const [participantHasMore, setParticipantHasMore] = useState(false)
-  const [loadingMore, setLoadingMore] = useState<'creator' | 'participant' | null>(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
 
@@ -42,17 +40,17 @@ export default function ProfilePage() {
       setError(null)
     }
     try {
-      const [[creatorRes, participantRes]] = await Promise.all([
+      const [[creatorAll, participantAll]] = await Promise.all([
         Promise.all([
-          activityService.getCreatorActivities({ page: 1, pageSize: INITIAL_PAGE_SIZE }),
-          activityService.getParticipantActivities({ page: 1, pageSize: INITIAL_PAGE_SIZE }),
+          activityService.getAllCreatorActivities(),
+          activityService.getAllParticipantActivities(),
         ]),
         refreshUser(),
       ])
-      setCreatorActivities(creatorRes.activities)
-      setCreatorHasMore(creatorRes.totalActivities >= SHOW_MORE_THRESHOLD && creatorRes.next !== null)
-      setParticipantActivities(participantRes.activities)
-      setParticipantHasMore(participantRes.totalActivities >= SHOW_MORE_THRESHOLD && participantRes.next !== null)
+      setAllCreatorActivities(creatorAll)
+      setCreatorActivities(creatorAll.slice(0, INITIAL_SIZE))
+      setAllParticipantActivities(participantAll)
+      setParticipantActivities(participantAll.slice(0, INITIAL_SIZE))
     } catch (e: unknown) {
       if (!silent) setError(getApiError(e, 'Erro ao carregar perfil.'))
     } finally {
@@ -60,28 +58,12 @@ export default function ProfilePage() {
     }
   }
 
-  async function loadMoreCreator() {
-    setLoadingMore('creator')
-    try {
-      const nextPage = Math.floor(creatorActivities.length / LOAD_MORE_SIZE) + 1
-      const res = await activityService.getCreatorActivities({ page: nextPage, pageSize: LOAD_MORE_SIZE })
-      setCreatorActivities((prev) => [...prev, ...res.activities])
-      setCreatorHasMore(res.next !== null)
-    } finally {
-      setLoadingMore(null)
-    }
+  function loadMoreCreator() {
+    setCreatorActivities((prev) => allCreatorActivities.slice(0, prev.length + LOAD_MORE_SIZE))
   }
 
-  async function loadMoreParticipant() {
-    setLoadingMore('participant')
-    try {
-      const nextPage = Math.floor(participantActivities.length / LOAD_MORE_SIZE) + 1
-      const res = await activityService.getParticipantActivities({ page: nextPage, pageSize: LOAD_MORE_SIZE })
-      setParticipantActivities((prev) => [...prev, ...res.activities])
-      setParticipantHasMore(res.next !== null)
-    } finally {
-      setLoadingMore(null)
-    }
+  function loadMoreParticipant() {
+    setParticipantActivities((prev) => allParticipantActivities.slice(0, prev.length + LOAD_MORE_SIZE))
   }
 
   const achievements = user?.achievements ?? []
@@ -193,9 +175,8 @@ export default function ProfilePage() {
             title="Minhas atividades"
             activities={creatorActivities}
             emptyMessage="Você ainda não criou nenhuma atividade."
-            hasMore={creatorHasMore}
+            hasMore={creatorActivities.length < allCreatorActivities.length}
             onLoadMore={loadMoreCreator}
-            loadingMore={loadingMore === 'creator'}
             onActivityClick={() => {}}
           />
 
@@ -204,9 +185,8 @@ export default function ProfilePage() {
             title="Histórico de atividades"
             activities={participantActivities}
             emptyMessage="Você ainda não participou de nenhuma atividade."
-            hasMore={participantHasMore}
+            hasMore={participantActivities.length < allParticipantActivities.length}
             onLoadMore={loadMoreParticipant}
-            loadingMore={loadingMore === 'participant'}
             onActivityClick={() => {}}
           />
         </main>
