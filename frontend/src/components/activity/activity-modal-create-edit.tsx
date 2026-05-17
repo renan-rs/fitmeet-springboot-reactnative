@@ -136,22 +136,16 @@ export default function ActivityFormModal({
 
   return (
     <Dialog open onOpenChange={(open: boolean) => { if (!open) onClose() }}>
-      <DialogContent showCloseButton={false} className="border-none bg-white md:max-w-[784px] max-h-[90vh] overflow-y-auto p-0 gap-0 rounded-xl shadow-lg">
+      <DialogContent showCloseButton={false} className="border-none bg-white w-l md:max-w-3xl max-h-[90vh] overflow-y-auto gap-4 rounded-lg shadow-lg">
         {/* Header */}
-        <div className="flex items-center justify-between px-8 pt-6 pb-2">
+        <div>
           <Title>{isEdit ? 'Editar atividade' : 'Nova atividade'}</Title>
-          <button
-            onClick={onClose}
-            className="p-1 rounded hover:bg-stroke transition-colors cursor-pointer"
-          >
-            <X size={20} className="text-body" />
-          </button>
         </div>
 
         {/* Two-column form */}
-        <div className="grid grid-cols-2 gap-8 px-8 pt-4">
+        <div className="flex flex-col md:flex-row gap-8">
           {/* ── Left column ── */}
-          <div className="flex flex-col gap-4">
+          <div className="flex-1 min-w-0 flex flex-col gap-4">
             {/* Image upload */}
             <FormField label="Imagem *">
               <button
@@ -208,7 +202,7 @@ export default function ActivityFormModal({
           </div>
 
           {/* ── Right column ── */}
-          <div className="flex flex-col gap-4">
+          <div className="flex-1 min-w-0 flex flex-col gap-4">
             {/* Type selector */}
             <div className="flex flex-col gap-2">
               <Label>Tipo da atividade *</Label>
@@ -262,7 +256,7 @@ export default function ActivityFormModal({
                 Ponto de encontro *
               </Label>
               <p className="font-body text-xs text-hint">Clique no mapa para selecionar</p>
-              <div className="w-full h-[180px] rounded-[10px] overflow-hidden">
+              <div className="w-full h-45 rounded-[10px] overflow-hidden">
                 <MapPicker value={location} onChange={(lat, lng) => setLocation({ lat, lng })} />
               </div>
               {location && (
@@ -306,11 +300,11 @@ export default function ActivityFormModal({
         </div>
 
         {error && (
-          <p className="px-8 pt-3 font-body text-sm text-danger">{error}</p>
+          <Label className="text-danger">{error}</Label>
         )}
 
         {/* Footer */}
-        <div className="flex items-center justify-end gap-4 px-8 py-6">
+        <div className="flex items-center justify-end gap-4">
           {isEdit ? (
             <>
               <Buttons
@@ -318,7 +312,7 @@ export default function ActivityFormModal({
                 variant="outline-danger"
                 onClick={handleDelete}
                 disabled={loading}
-                className="w-[224px]"
+                className="flex-1 md:flex-none md:w-56"
               >
                 Cancelar atividade
               </Buttons>
@@ -326,7 +320,7 @@ export default function ActivityFormModal({
                 type="button"
                 onClick={handleSubmit}
                 disabled={loading}
-                className="w-[224px]"
+                className="flex-1 md:flex-none md:w-56"
               >
                 {loading ? 'Salvando...' : 'Confirmar'}
               </Buttons>
@@ -338,7 +332,7 @@ export default function ActivityFormModal({
                 variant="outline-neutral"
                 onClick={onClose}
                 disabled={loading}
-                className="w-[224px]"
+                className="flex-1 md:flex-none md:w-56"
               >
                 Cancelar
               </Buttons>
@@ -346,7 +340,7 @@ export default function ActivityFormModal({
                 type="button"
                 onClick={handleSubmit}
                 disabled={loading}
-                className="w-[224px]"
+                className="flex-1 md:flex-none md:w-56"
               >
                 {loading ? 'Criando...' : 'Criar'}
               </Buttons>
