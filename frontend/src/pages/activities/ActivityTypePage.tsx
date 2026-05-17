@@ -36,7 +36,9 @@ export default function ActivityTypePage() {
     if (!silent) {
       setLoading(true)
       setError(null)
+      setActivities([])
       setPopularActivities([])
+      setAllActivities([])
     }
     try {
       const [typesRes, allRes] = await Promise.all([
@@ -50,8 +52,10 @@ export default function ActivityTypePage() {
 
       const sorted = [...allRes].sort((a, b) => b.participantCount - a.participantCount)
       setPopularActivities(sorted.slice(0, POPULAR_SIZE))
-      setAllActivities(sorted)
-      setActivities(sorted.slice(0, SMALL_PAGE_SIZE * 2))
+      // ignora os populares ActivityCardLarge para não repetir nos pequenos
+      const remaining = sorted.slice(POPULAR_SIZE)
+      setAllActivities(remaining)
+      setActivities(remaining.slice(0, SMALL_PAGE_SIZE * 2))
     } catch (e: unknown) {
       if (!silent) setError(getApiError(e, 'Erro ao carregar atividades.'))
     } finally {
