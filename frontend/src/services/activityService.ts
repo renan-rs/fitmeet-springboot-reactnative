@@ -6,6 +6,7 @@ const activityService = {
     const res = await api.get<ActivityType[]>('/activities/types')
     return res.data
   },
+  
   getActivities: async (params?: {
     page?: number
     pageSize?: number
@@ -16,6 +17,7 @@ const activityService = {
     const res = await api.get<PaginatedActivities>('/activities', { params })
     return res.data
   },
+
   getAllActivities: async (params?: {
     typeId?: string
     orderBy?: string
@@ -24,12 +26,33 @@ const activityService = {
     const res = await api.get<Activity[]>('/activities/all', { params })
     return res.data
   },
+
   getAllCreatorActivities: async (): Promise<Activity[]> => {
     const res = await api.get<Activity[]>('/activities/user/creator/all')
     return res.data
   },
+
   getAllParticipantActivities: async (): Promise<Activity[]> => {
     const res = await api.get<Activity[]>('/activities/user/participant/all')
+    return res.data
+  },
+
+  create: async (formData: FormData): Promise<Activity> => {
+    const res = await api.post<Activity>('/activities/new', formData, {
+      headers: { 'Content-Type': 'multipart/form-data' },
+    })
+    return res.data
+  },
+
+  update: async (id: string, formData: FormData): Promise<Activity> => {
+    const res = await api.put<Activity>(`/activities/${id}/update`, formData, {
+      headers: { 'Content-Type': 'multipart/form-data' },
+    })
+    return res.data
+  },
+
+  delete: async (id: string) => {
+    const res = await api.delete(`/activities/${id}/delete`)
     return res.data
   },
 }

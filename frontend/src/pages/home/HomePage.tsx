@@ -13,6 +13,8 @@ import { ChevronRight } from 'lucide-react';
 import ActivityCardSmall from '@/components/activity/activity-card-small';
 import userService from '@/services/userService';
 import PreferencesModal from '@/components/common/PreferencesModal';
+import ActivityModalCreateEdit from '@/components/activity/activity-modal-create-edit';
+import { useActivityModals } from '@/hooks/useActivityModals';
 
 export default function HomePage() {
   const navigate = useNavigate()
@@ -23,7 +25,11 @@ export default function HomePage() {
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
 
-  const handleCreateActivity = () => {return};
+  const {
+    handleCreateActivity,
+    showFormModal, editingActivity,
+    handleFormClose, handleFormSuccess
+  } = useActivityModals(() => loadAll(true))
 
   useEffect(() => {
     loadAll()
@@ -151,6 +157,14 @@ export default function HomePage() {
 
       {showPreferences && (
         <PreferencesModal types={types} onClose={() => setShowPreferences(false)} />
+      )}
+
+      {showFormModal && (
+        <ActivityModalCreateEdit
+          initialActivity={editingActivity}
+          onClose={handleFormClose}
+          onSuccess={handleFormSuccess}
+        />
       )}
     </div>
   )
