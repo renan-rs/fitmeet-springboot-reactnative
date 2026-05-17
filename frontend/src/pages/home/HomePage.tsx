@@ -11,12 +11,15 @@ import { EmptyList, Subtitle } from '@/components/ui/typography';
 import ActivityCardLarge from '@/components/activity/activity-card-large';
 import { ChevronRight } from 'lucide-react';
 import ActivityCardSmall from '@/components/activity/activity-card-small';
+import userService from '@/services/userService';
+import PreferencesModal from '@/components/common/PreferencesModal';
 
 export default function HomePage() {
   const navigate = useNavigate()
   const [recommended, setRecommended] = useState<Activity[]>([])
   const [types, setTypes] = useState<ActivityType[]>([])
   const [activitiesByType, setActivitiesByType] = useState<Record<string, Activity[]>>({})
+  const [showPreferences, setShowPreferences] = useState(false)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
 
@@ -32,15 +35,19 @@ export default function HomePage() {
       setError(null)
     }
     try {
-      const [activitiesRes, typesRes] = await Promise.all([
+      const [activitiesRes, typesRes, prefsRes] = await Promise.all([
         activityService.getActivities({ pageSize: 8 }),
-        activityService.getTypes()
+        activityService.getTypes(),
+        userService.getPreferences()
       ])
 
       setRecommended(activitiesRes.activities)
       setTypes(typesRes)
 
+      if (prefsRes.length === 0) setShowPreferences(true)
+
       const results = await Promise.all(
+        // blocos de 6 itens para cada tipo
         typesRes.map((t) => activityService.getActivities({ typeId: t.id, pageSize: 6 }))
       )
       const byType: Record<string, Activity[]> = {}
@@ -141,6 +148,10 @@ export default function HomePage() {
           </div>
         )}
       </main>
+
+      {showPreferences && (
+        <PreferencesModal types={types} onClose={() => setShowPreferences(false)} />
+      )}
     </div>
   )
 }
