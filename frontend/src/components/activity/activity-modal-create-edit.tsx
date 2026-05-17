@@ -316,7 +316,7 @@ export default function ActivityModalCreateEdit({
                 disabled={loading}
                 className="flex-1 md:flex-none md:w-56"
               >
-                Cancelar
+                Excluir atividade
               </Buttons>
               <Buttons
                 type="button"

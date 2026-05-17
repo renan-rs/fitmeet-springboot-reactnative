@@ -198,9 +198,9 @@ export default function ActivityModal({
 
   return (
     <Dialog open onOpenChange={(open: boolean) => { if (!open) onClose() }}>
-      <DialogContent className="border-none bg-white md:max-w-4xl max-h-[80vh] overflow-y-auto p-12 gap-4 rounded-lg shadow-lg">
+      <DialogContent className="border-none bg-white md:max-w-4xl max-h-[90vh] overflow-y-auto p-12 gap-4 rounded-lg shadow-lg">
         {/* Two-column layout */}
-        <div className="flex flex-col md:flex-row flex-wrap gap-x-10 gap-y-10">
+        <div className="flex flex-col md:flex-row gap-8">
 
             {/* ── Left column ── */}
             <div className="flex-1 content-between flex flex-col gap-y-10">
