@@ -55,10 +55,28 @@ export default function ProfilePage() {
         ]),
         refreshUser(),
       ])
-      setAllCreatorActivities(creatorAll)
-      setCreatorActivities(creatorAll.slice(0, INITIAL_SIZE))
-      setAllParticipantActivities(participantAll)
-      setParticipantActivities(participantAll.slice(0, INITIAL_SIZE))
+      // atividades que o usuário criou
+      // ordena por data de criação (createdAt DESC), mais recente para mais antiga
+      // se a atividade estiver encerrada (completedAt), vai para o fim da lista
+      const sortedCreator = [...creatorAll].sort((a, b) => {
+        const aEnded = a.completedAt ? 1 : 0
+        const bEnded = b.completedAt ? 1 : 0
+        if (aEnded !== bEnded) return aEnded - bEnded
+        return new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
+      })
+      // atividades que o usuário participou ou está participando,
+      // ordena por data de agendamento (scheduledDate ASC), mais próxima para mais distante
+      // se o usuário estiver aprovado e a atividade encerrada, vai para o fim da lista
+      const sortedParticipant = [...participantAll].sort((a, b) => {
+        const aEnded = (a.userSubscriptionStatus === 'APPROVED' && !!a.completedAt) ? 1 : 0
+        const bEnded = (b.userSubscriptionStatus === 'APPROVED' && !!b.completedAt) ? 1 : 0
+        if (aEnded !== bEnded) return aEnded - bEnded
+        return new Date(a.scheduledDate).getTime() - new Date(b.scheduledDate).getTime()
+      })
+      setAllCreatorActivities(sortedCreator)
+      setCreatorActivities(sortedCreator.slice(0, INITIAL_SIZE))
+      setAllParticipantActivities(sortedParticipant)
+      setParticipantActivities(sortedParticipant.slice(0, INITIAL_SIZE))
 
       const allFresh = [...creatorAll, ...participantAll]
       setSelectedActivity((prev) => prev ? (allFresh.find((a) => a.id === prev.id) ?? prev) : null)
