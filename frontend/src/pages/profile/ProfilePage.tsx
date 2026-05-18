@@ -172,7 +172,7 @@ export default function ProfilePage() {
                 {/* Achievements card */}
                 <div className="w-96 py-6 bg-neutral-200/50 rounded-lg flex justify-center items-center">
                   {achievements.length === 0 ? (
-                    <EmptyList>Você ainda possui conquistas.</EmptyList>
+                    <EmptyList>Você ainda não possui conquistas.</EmptyList>
                   ) : (
                     <Carousel opts={{align: "start"}}
                       className="space-y-4">

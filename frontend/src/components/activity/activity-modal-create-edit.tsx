@@ -204,11 +204,51 @@ export default function ActivityModalCreateEdit({
           </div>
 
           {/* ── Right column ── */}
-          <div className="flex-1 min-w-0 flex flex-col gap-y-6">
+          <div className="flex-1 min-w-0 flex flex-col gap-y-6 ">
             {/* Type selector */}
             <div className="flex flex-col gap-2">
               <Label>Tipo da atividade *</Label>
-              <div className="flex flex-wrap gap-3 max-h-[180px] overflow-y-auto">
+              <div className="flex flex-wrap md:flex-nowrap gap-3 min-h-0 md:overflow-x-scroll md:max-w-[400px] pb-2">
+                {types.map((type) => {
+                  const selected = selectedTypeId === type.id
+                  return (
+                    <button
+                      key={type.id}
+                      type="button"
+                      onClick={() => setSelectedTypeId(type.id)}
+                      className="flex flex-col items-center gap-1 cursor-pointer"
+                    >
+                      <div
+                        className="size-[72px] rounded-full overflow-hidden transition-all"
+                        style={{
+                          padding: selected ? '3px' : '0px',
+                          background: selected
+                            ? 'linear-gradient(to bottom, #00bc7d, #009966)'
+                            : 'transparent',
+                          outline: selected ? 'none' : '1px solid #e5e5e5',
+                          borderRadius: '9999px',
+                        }}
+                      >
+                        <div className="size-full rounded-full overflow-hidden bg-stroke">
+                          {type.image && (
+                            <img
+                              src={getImageUrl(type.image)}
+                              alt={type.name}
+                              className="size-full object-cover"
+                            />
+                          )}
+                        </div>
+                      </div>
+                      <span
+                        className={`font-body text-xs text-center leading-4 ${
+                          selected ? 'text-brand font-semibold' : 'text-body'
+                        }`}
+                      >
+                        {type.name}
+                      </span>
+                    </button>
+                  )
+                })}
                 {types.map((type) => {
                   const selected = selectedTypeId === type.id
                   return (

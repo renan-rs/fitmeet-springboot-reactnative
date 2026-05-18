@@ -3,6 +3,7 @@ import { Buttons } from '@/components/ui/buttons'
 import ActivityCardSmall from '@/components/activity/activity-card-small'
 import type { Activity } from '@/types'
 import { EmptyList, Subtitle } from '../ui/typography'
+import { EmptyBox } from '../ui/empty-box'
 
 interface ActivityCardSmallSectionProps {
   title?: string
@@ -27,7 +28,7 @@ export default function ActivityCardSmallSection({
     <div className="flex flex-col gap-4">
       {title && <Subtitle>{title}</Subtitle>}
       {activities.length === 0 && emptyMessage ? (
-        <EmptyList>{emptyMessage}</EmptyList>
+        <EmptyBox message={emptyMessage} />
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
           {activities.map((a) => (

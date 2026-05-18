@@ -14,6 +14,7 @@ import { useUser } from '@/contexts/UserContext'
 import { useActivityModals } from '@/hooks/useActivityModals'
 import ActivityModal from '@/components/activity/activity-modal'
 import ActivityModalCreateEdit from '@/components/activity/activity-modal-create-edit'
+import { EmptyBox } from '@/components/ui/empty-box'
 
 const POPULAR_SIZE = 8
 const SMALL_PAGE_SIZE = 8
@@ -95,9 +96,7 @@ export default function ActivityTypePage() {
           <section className="flex flex-col gap-6">
             <Subtitle>Popular em {currentType?.name}</Subtitle>
             {popularActivities.length === 0 ? (
-              <EmptyList>
-                Este tipo de atividade ainda não possui atividades cadastradas.
-              </EmptyList>
+              <EmptyBox message="Este tipo de atividade ainda não possui atividades cadastradas." />
             ) : (
               <>
               {popularActivities.length > 0 && (
@@ -135,9 +134,7 @@ export default function ActivityTypePage() {
                 ))}
               </div>
             ) : (
-              <EmptyList>
-                Nenhum outro tipo de atividade cadastrado.
-              </EmptyList>
+              <EmptyBox message="Nenhum outro tipo de atividade cadastrado." />
             )}
           </section>
         </main>

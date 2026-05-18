@@ -17,6 +17,7 @@ import ActivityModalCreateEdit from '@/components/activity/activity-modal-create
 import { useActivityModals } from '@/hooks/useActivityModals';
 import ActivityModal from '@/components/activity/activity-modal';
 import { useUser } from '@/contexts/UserContext';
+import { EmptyBox } from '@/components/ui/empty-box';
 
 export default function HomePage() {
   const navigate = useNavigate()
@@ -100,9 +101,7 @@ export default function HomePage() {
               ))}
             </div>
           ) : (
-            <EmptyList>
-              Nenhuma atividade cadastrada.
-            </EmptyList>
+            <EmptyBox message="Nenhuma atividade cadastrada." />
           )}
         </section>
 
@@ -122,9 +121,7 @@ export default function HomePage() {
               ))}
             </div>
           ) : (
-            <EmptyList>
-              Nenhum tipo de atividade cadastrado.
-            </EmptyList>
+            <EmptyBox message="Nenhum tipo de atividade cadastrado." />
           )}
         </section>
 
@@ -146,16 +143,16 @@ export default function HomePage() {
                       </button>
                     )}
                   </div>
-                  <div className="grid grid-cols-2 gap-3">
-                    {activities.length > 0 ? 
-                      activities.map((a) => (
+                  {activities.length > 0 ? (
+                    <div className="grid grid-cols-2 gap-3">
+                      {activities.map((a) => (
                         <ActivityCardSmall key={a.id} activity={a} onClick={openActivity} />
-                      )) : (
-                      <EmptyList>
-                        Nenhuma atividade cadastrada para este tipo.
-                      </EmptyList>
-                    )}
-                  </div>
+                      ))}
+                    </div>
+                  ) : (
+                    <EmptyBox message="Nenhuma atividade cadastrada para este tipo." />
+                  )}
+                  
                 </div>
               )
             })}
