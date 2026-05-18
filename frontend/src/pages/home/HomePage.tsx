@@ -57,8 +57,8 @@ export default function HomePage() {
 
       if (!silent && prefsRes.length === 0) setShowPreferences(true)
 
+      // resultado atividades por tipo, blocos de 6 itens para cada tipo
       const results = await Promise.all(
-        // blocos de 6 itens para cada tipo
         typesRes.map((t) => activityService.getActivities({ typeId: t.id, pageSize: 6 }))
       )
       const byType: Record<string, Activity[]> = {}

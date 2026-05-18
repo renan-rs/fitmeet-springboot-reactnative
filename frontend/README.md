@@ -36,11 +36,12 @@ VITE_API_URL=http://localhost:3000
 
 ## Como executar com Docker Compose
 
-O arquivo compose.yml define tres servicos: app, db (Postgres) e localstack (S3). A aplicacao usa as variaveis:
+O arquivo compose.yml define tres serviços: app, db (Postgres) e localstack (S3). 
+**É recomendado excluir as imagens dos serviços já baixadas no docker ao rodar o compose novamente pois o backend tem um Data Initializer que verifica e cria o bucket do localstack caso ele não exista, e também traz um seed de ActivityTypes e Achievements. A aplicacao usa as variaveis:
 
 - DATABASE_URL=postgresql://bootcamp:bootcamp@postgres:5432/bootcamp
 - S3_ENDPOINT=http://localstack:4566
-  - caso o bucket seja desmontado, o comando para criar é: 
+  - caso o bucket não existe, rode o comando para criar: 
   ```bash
   docker exec -it localstack awslocal s3 mb s3://bootcamp
   ```

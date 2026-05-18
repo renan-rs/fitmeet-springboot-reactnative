@@ -36,6 +36,6 @@ export function UserProvider({ children }: { children: ReactNode }) {
 
 export function useUser() {
   const ctx = useContext(UserContext)
-  if (!ctx) throw new Error('useUser precisa ser usado dentro do UserProvider')
+  if (!ctx) throw new Error('useUser deve ser usado dentro do UserProvider')
   return ctx
 }
