@@ -11,7 +11,7 @@ Desenvolvido por **Renan Araujo Siqueira** como projeto do **Bootcamp SysMap Ful
 ```
 /
 ├── backend/    # API REST — Java 25 + Spring Boot
-├── frontend/   # Em breve
+├── frontend/   # React 19 + Vite + TypeScript
 └── mobile/     # Em breve
 ```
 
@@ -70,7 +70,38 @@ A cada 100 XP acumulados o usuário sobe um nível.
 
 ## Frontend
 
-> Em desenvolvimento.
+Aplicação web desenvolvida em **React 19 + Vite + TypeScript**. Interface completa da plataforma FITMEET — cadastro, login, criação e participação em atividades, check-in, perfil e sistema de conquistas.
+
+Veja o [README do frontend](./frontend/README.md) para instruções completas de como rodar.
+
+### Início rápido
+
+```bash
+cd frontend
+
+# Copiar e preencher variáveis de ambiente
+cp .env.example .env
+
+# Instalar dependências
+npm install
+
+# Rodar em desenvolvimento (requer backend rodando via Docker)
+npm run dev
+
+# Rodar testes
+npm run test:run
+```
+
+Aplicação disponível em `http://localhost:5173`
+
+### Stack
+
+- React 19 + TypeScript 6
+- Vite 8
+- React Router 7
+- Tailwind CSS 4
+- Leaflet (mapas)
+- Vitest + Testing Library (testes)
 
 ---
 
