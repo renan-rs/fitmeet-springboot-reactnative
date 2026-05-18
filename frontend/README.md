@@ -16,7 +16,7 @@ Este frontend consome o **backend fornecido como template do bootcamp**, executa
 
 - Node.js LTS
 - npm
-- Docker (para subir o backend)
+- Docker + Docker Compose (para executar via compose.yml)
 
 ---
 
@@ -33,6 +33,19 @@ VITE_API_URL=http://localhost:3000
 | `VITE_API_URL` | URL padrão da API REST do backend |
 
 ---
+
+## Como executar com Docker Compose
+
+O arquivo compose.yml define tres servicos: app, db (Postgres) e localstack (S3). A aplicacao usa as variaveis:
+
+- DATABASE_URL=postgresql://bootcamp:bootcamp@postgres:5432/bootcamp
+- S3_ENDPOINT=http://localstack:4566
+  - caso o bucket seja desmontado, o comando para criar é: 
+  ```bash
+  docker exec -it localstack awslocal s3 mb s3://bootcamp
+  ```
+
+Suba os serviços:
 
 ## Ordem de execução
 
@@ -87,6 +100,11 @@ npm run build
 npm run preview
 ```
 
+Parar os serviços:
+
+```bash
+docker compose down
+```
 ---
 
 ## Stack
