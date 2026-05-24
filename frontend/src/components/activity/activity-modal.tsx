@@ -305,9 +305,9 @@ export default function ActivityModal({
                       <Buttons
                         onClick={handleCheckIn}
                         disabled={actionLoading || checkedIn || !checkInCode.trim()}
-                        className="h-12 px-4 rounded-lg"
+                        className="w-auto px-8 rounded-lg"
                       >
-                        {checkedIn ? <CheckCircle2 size={20} /> : 'Confirmar'}
+                        {checkedIn ? <Check size={24} /> : 'Confirmar'}
                       </Buttons>
                     </div>
                   </div>

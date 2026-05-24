@@ -5,11 +5,12 @@ import { useAuth } from '@/contexts/AuthContext'
 import { useUser } from '@/contexts/UserContext'
 import { Buttons } from '@/components/ui/buttons'
 import { Logo } from '@/components/ui/logo'
+import { ParticipantItem } from '../activity/participant-item'
 
 const GRADIENT = 'linear-gradient(to bottom, #00bc7d, #009966)'
 
 interface HeaderProps {
-  onCreateActivity: () => void
+  onCreateActivity?: () => void
 }
 
 export default function Header({ onCreateActivity }: HeaderProps) {
@@ -31,39 +32,24 @@ export default function Header({ onCreateActivity }: HeaderProps) {
           </button>
 
           <div className="flex items-center gap-5 shrink-0">
-            <Buttons size="sm" onClick={onCreateActivity}>
-              <PlusCircle size={20} />
-              Criar atividade
-            </Buttons>
+            {onCreateActivity && (
+              <Buttons className='w-auto px-3 h-10 gap-x-1' size="sm" onClick={onCreateActivity}>
+                <PlusCircle size={20} />
+                Criar atividade
+              </Buttons>
+            )}
 
-            {/* Avatar with gradient border, level badge and hover dropdown */}
-            <div className="relative group pb-2">
+            <div className="relative group">
+              {/* Avatar with gradient border, level badge and hover dropdown */}
               <button onClick={() => navigate('/profile')} className="cursor-pointer">
-                <div className="rounded-full p-0.5 relative" style={{ background: GRADIENT }}>
-                  <div className="bg-white rounded-full p-1">
-                    <div className="size-11 rounded-full overflow-hidden bg-stroke">
-                      {user?.avatar ? (
-                        <img
-                          src={getImageUrl(user.avatar)}
-                          alt={user.name}
-                          className="size-full object-cover"
-                        />
-                      ) : (
-                        <div className="size-full flex items-center justify-center">
-                          <User size={20} className="text-hint" />
-                        </div>
-                      )}
-                    </div>
-                  </div>
-                  <div
-                    className="py-1 px-2.5 rounded font-body font-bold text-xs leading-none text-white absolute -bottom-1.5 left-1/2 -translate-x-1/2 whitespace-nowrap"
-                    style={{ background: GRADIENT }}
-                  >
-                    {user?.level ?? 0}
-                  </div>
-                </div>
+                <ParticipantItem
+                  name={user?.name}
+                  avatarUrl={user?.avatar ? getImageUrl(user.avatar) : undefined}
+                  level={user?.level}
+                  onlyIcon={true}
+                />
               </button>
-
+              
               <div className="absolute top-full right-0 z-50 hidden min-w-32 rounded-md border border-stroke bg-white p-1 shadow-md group-hover:block group-focus-within:block">
                 <button
                   onClick={handleLogout}

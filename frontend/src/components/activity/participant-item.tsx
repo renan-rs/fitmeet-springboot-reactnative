@@ -3,14 +3,16 @@ import { cn } from '@/lib/utils'
 import { Label, Small } from '../ui/typography'
 
 interface ParticipantItemProps {
-  name: string
+  name?: string
   avatarUrl?: string
   role?: string
   actions?: ReactNode
+  level?: number
+  onlyIcon?: boolean
   className?: string
 }
 
-export function ParticipantItem({ name, avatarUrl, role, actions, className }: ParticipantItemProps) {
+export function ParticipantItem({ name, avatarUrl, role, actions, level, onlyIcon, className }: ParticipantItemProps) {
   return (
     <div className={cn('flex items-center gap-3', className)}>
       {/* Avatar with gradient border */}
@@ -29,20 +31,24 @@ export function ParticipantItem({ name, avatarUrl, role, actions, className }: P
           </div>
         </div>
 
-        {/*<Small className="leading-2.5 absolute bottom-0 left-1/2 -translate-x-1/2 px-2.5 py-1 bg-linear-to-b from-brand to-brand-dark rounded text-white font-bold">
-          {level}
-        </Small>*/}
+        {level !== undefined && (
+          <Small className="leading-2.5 absolute bottom-0 left-1/2 -translate-x-1/2 px-2.5 py-1 bg-linear-to-b from-brand to-brand-dark rounded text-white font-bold">
+            {level}
+          </Small>
+        )}
         
       </div>
 
       {/* Name / role */}
-      <div className="flex flex-col flex-1">
-        <Label className="truncate">{name}</Label>
-        {role && (<Small>{role}</Small>)}
-      </div>
+      {!onlyIcon && (
+        <div className="flex flex-col flex-1">
+          <Label className="truncate">{name}</Label>
+          {role && (<Small>{role}</Small>)}
+        </div>
+      )}
 
       {/* Action slot */}
-      {actions && <div className="shrink-0 pr-3">{actions}</div>}
+      {!onlyIcon && actions && <div className="shrink-0 pr-3">{actions}</div>}
     </div>
   )
 }

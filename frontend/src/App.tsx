@@ -8,11 +8,13 @@ import HomePage from "./pages/home/HomePage";
 import ProfilePage from "./pages/profile/ProfilePage";
 import EditProfilePage from "./pages/profile/EditProfilePage";
 import ActivityTypePage from "./pages/activities/ActivityTypePage";
+import ErrorPage from "./pages/error/ErrorPage";
 
 const router = createBrowserRouter([
   {
     path: '/',
     element: <Navigate to="/sign-in" replace />,
+    errorElement: <Navigate to="/error" replace />
   },
   {
     path: '/sign-in',
@@ -53,7 +55,11 @@ const router = createBrowserRouter([
         <ActivityTypePage />
       </ProtectedRoute>
     ),
-  }
+  },
+  {
+    path: '/error',
+    element: <ErrorPage />,
+  },
 ])
 
 function App() {

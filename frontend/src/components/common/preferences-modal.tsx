@@ -5,7 +5,7 @@ import { Buttons } from '../ui/buttons'
 import { Dialog, DialogContent } from '@/components/ui/dialog'
 import userService from '@/services/userService'
 import type { ActivityType } from '@/types'
-import { Label, Title } from '../ui/typography'
+import { Label, TextError, Title } from '../ui/typography'
 import { CategoryBubble } from '../ui/category-bubble'
 
 interface PreferencesModalProps {
@@ -42,7 +42,7 @@ export default function PreferencesModal({ types, onClose }: PreferencesModalPro
 
   return (
     <Dialog open onOpenChange={(open: boolean) => { if (!open) onClose() }}>
-      <DialogContent showCloseButton={false} className="bg-white rounded-xl p-8 w-full max-w-xl md:max-w-xl flex flex-col gap-6">
+      <DialogContent showCloseButton={false} className="bg-white rounded-lg p-8 w-full md:max-w-xl flex flex-col gap-6">
         <div className="flex items-center justify-center">
           <Title>Selecione as suas atividades preferidas</Title>
         </div>
@@ -61,7 +61,7 @@ export default function PreferencesModal({ types, onClose }: PreferencesModalPro
           })}
         </div>
 
-        {error && <Label className="text-danger text-center">{error}</Label>}
+        {error && <TextError className="text-center">{error}</TextError>}
         <div className="flex gap-3 justify-center pt-2">
           <Buttons onClick={handleConfirm} disabled={saving} className="flex-1 px-6">
             {saving ? 'Salvando...' : 'Confirmar'}

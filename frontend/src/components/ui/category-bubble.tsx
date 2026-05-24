@@ -14,7 +14,7 @@ export function CategoryBubble({ name, imageUrl, selected, onClick, className }:
     <button
       type="button"
       onClick={onClick}
-      className={cn('flex flex-col items-center gap-3 cursor-pointer group', className)}
+      className={cn('flex flex-col items-center gap-3 cursor-pointer group outline-none', className)}
     >
       <div
         className={cn(
