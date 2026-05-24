@@ -63,7 +63,7 @@ function DialogContent({
             render={
               <Buttons
                 variant="ghost" 
-                className="w-20 h-20 p-4 text-body absolute top-0 right-0 hover:bg-white"
+                className="w-20 h-20 p-4 text-body absolute top-0 right-0 hover:bg-transparent"
                 size="sm"
               />
             }

@@ -4,12 +4,12 @@ import { getImageUrl } from '@/utils/images'
 import { Buttons } from '../ui/buttons'
 import { Input } from '@/components/ui/input'
 import { FormField } from '@/components/ui/form-field'
-import { Dialog, DialogContent, DialogHeader } from '@/components/ui/dialog'
+import { Dialog, DialogContent } from '@/components/ui/dialog'
 import activityService from '@/services/activityService'
 import { getApiError } from '@/utils/errors'
 import MapPicker from './map-picker'
 import type { Activity, ActivityType } from '@/types'
-import { Label, Small, TextError, TextSm, Title } from '../ui/typography'
+import { Label, TextError, TextSm, Title } from '../ui/typography'
 import { Textarea } from '../ui/textarea'
 import { CategoryBubble } from '../ui/category-bubble'
 
@@ -56,6 +56,7 @@ export default function ActivityModalCreateEdit({
   const [imagePreview, setImagePreview] = useState<string | null>(
     initialActivity?.image ? getImageUrl(initialActivity.image) : null
   )
+  //const [userTimezone, setUserTimezone] = useState('')
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
@@ -66,6 +67,8 @@ export default function ActivityModalCreateEdit({
         const match = ts.find((t) => t.name === initialActivity.type)
         if (match) setSelectedTypeId(match.id)
       }
+      //const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+      //setUserTimezone(tz);
     })
   }, [])
 
@@ -140,15 +143,15 @@ export default function ActivityModalCreateEdit({
 
   return (
     <Dialog open onOpenChange={(open: boolean) => { if (!open) onClose() }}>
-      <DialogContent className="border-none bg-white w-full md:max-w-3xl max-h-[90vh] overflow-y-scroll p-12 gap-12 rounded-lg shadow-lg">
+      <DialogContent className="border-none bg-white w-full sm:max-w-3xl max-h-[90vh] overflow-y-auto p-12 gap-12 rounded-lg shadow-lg">
         <Title>{isEdit ? 'Editar atividade' : 'Nova atividade'}</Title>
 
         <div className="flex flex-col gap-10 ">
 
           {/* Two-column form */}
-          <div className="basis-1 flex flex-col md:flex-row gap-12">
+          <div className="flex flex-col md:flex-row gap-12">
             {/* ── Left column ── */}
-            <div className="basis-1 md:basis-1/2 flex flex-col gap-4">
+            <div className="flex-1 flex flex-col gap-4">
               <FormField label="Imagem *">
                 <button
                   type="button"
@@ -204,11 +207,11 @@ export default function ActivityModalCreateEdit({
             </div>
 
             {/* ── Right column ── */}
-            <div className="basis-1 md:basis-1/2 flex flex-col gap-6">
+            <div className="flex-1 flex flex-col gap-6">
               {/* Type selector */}
               <div className="flex flex-col gap-1.5">
                 <Label>Tipo da atividade <span className='text-danger'>*</span></Label>
-                <div className="flex flex-wrap md:flex-nowrap gap-2 md:overflow-x-scroll w-full md:max-w-80 pb-2">
+                <div className="flex flex-nowrap gap-2 overflow-x-auto w-full md:max-w-80 pb-2">
                   {types.map((type) => {
                     const selected = selectedTypeId === type.id
                     return (
@@ -274,7 +277,7 @@ export default function ActivityModalCreateEdit({
             <TextError className="text-danger">{error}</TextError>
           )}
 
-          <div className="basis-1 flex items-center justify-end gap-2">
+          <div className="flex-1 flex items-center justify-end gap-2">
             {isEdit ? (
               <>
                 <Buttons

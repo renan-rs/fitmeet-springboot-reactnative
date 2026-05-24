@@ -5,7 +5,7 @@ import { formatActivityDate } from '@/utils/format'
 import { Buttons } from '../ui/buttons'
 import { Input } from '@/components/ui/input'
 import { Dialog, DialogContent } from '@/components/ui/dialog'
-import { Subtitle, BodyText, Label, Title } from '@/components/ui/typography'
+import { Subtitle, BodyText, Label, Title, TextError } from '@/components/ui/typography'
 import { ParticipantItem } from '@/components/activity/participant-item'
 import activityService from '@/services/activityService'
 import { getApiError } from '@/utils/errors'
@@ -13,6 +13,7 @@ import MapView from './map-view'
 import type { Activity, Participant } from '@/types'
 import Spinner from '../common/spinner'
 import { cn } from '@/lib/utils'
+import { useUser } from '@/contexts/UserContext'
 
 function isNearOrStarted(scheduledDate: string): boolean {
   return Date.now() >= new Date(scheduledDate).getTime() - 30 * 60 * 1000
@@ -52,6 +53,8 @@ export default function ActivityModal({
   const isNear = isNearOrStarted(activity.scheduledDate)
   const isStarted = isActivityStarted(activity.scheduledDate)
   const isEnded = !!activity.completedAt
+
+  //const { user } = useUser()
 
   useEffect(() => {
     activityService
@@ -198,18 +201,18 @@ export default function ActivityModal({
 
   return (
     <Dialog open onOpenChange={(open: boolean) => { if (!open) onClose() }}>
-      <DialogContent className="border-none bg-white md:max-w-4xl max-h-[90vh] overflow-y-auto p-12 gap-4 rounded-lg shadow-lg">
+      <DialogContent className="border-none bg-white w-full sm:max-w-4xl max-h-[90vh] overflow-y-auto p-12 gap-12 rounded-lg shadow-lg">
         {/* Two-column layout */}
-        <div className="flex flex-col md:flex-row gap-8">
+        <div className="flex flex-col md:flex-row gap-12">
 
             {/* ── Left column ── */}
-            <div className="flex-1 content-between flex flex-col gap-y-10">
-              <div className="space-y-6">
+            <div className="flex-1 flex flex-col gap-y-10">
+              <div className="w-full md:w-96 flex-1 space-y-6">
                 {activity.image && (
                   <img
                     src={getImageUrl(activity.image)}
                     alt={activity.title}
-                    className="w-full rounded-lg aspect-video object-cover"
+                    className="w-full h-56 rounded-lg aspect-video object-cover"
                   />
                 )}
                 <div className="space-y-2">
@@ -219,9 +222,7 @@ export default function ActivityModal({
                 <div className="space-y-3">
                   <div className="flex items-center gap-1.5">
                     <CalendarDays size={28} className="text-brand shrink-0" />
-                    <BodyText>
-                      {formatActivityDate(activity.scheduledDate)}
-                    </BodyText>
+                    <BodyText>{formatActivityDate(activity.scheduledDate)}</BodyText>
                   </div>
                   <div className="flex items-center gap-1.5">
                     <Users size={28} className="text-brand shrink-0" />
@@ -243,28 +244,28 @@ export default function ActivityModal({
                 </div>
               </div>
 
-              <div className="mt-auto">
+              <div className="flex-1">
                 {/* ── ACTION AREA ── */}
                 {isCreator ? (
                   isEnded ? (
-                    <Buttons variant="outline-neutral" disabled className="w-56">
+                    <Buttons variant="outline-neutral" disabled>
                       Atividade encerrada
                     </Buttons>
                   ) : isNear ? (
-                    <Buttons onClick={handleConclude} disabled={actionLoading} className="w-56">
+                    <Buttons onClick={handleConclude} disabled={actionLoading}>
                       Encerrar atividade
                     </Buttons>
                   ) : (
-                    <Buttons variant="outline-neutral" onClick={() => onEdit(activity)} className="w-56">
+                    <Buttons variant="outline-neutral" onClick={() => onEdit(activity)}>
                       Editar
                     </Buttons>
                   )
                 ) : isEnded ? (
-                  <Buttons variant="outline-neutral" disabled className="w-56">
+                  <Buttons variant="outline-neutral" disabled>
                     Atividade encerrada
                   </Buttons>
                 ) : status === 'REJECTED' ? (
-                  <Buttons variant="danger" disabled className="w-56">
+                  <Buttons variant="danger" disabled>
                     Inscrição negada
                   </Buttons>
                 ) : isStarted && status !== 'APPROVED' ? (
@@ -272,11 +273,11 @@ export default function ActivityModal({
                     Atividade em andamento
                   </Buttons>
                 ) : status === null ? (
-                  <Buttons onClick={handleSubscribe} disabled={actionLoading} className="w-56">
+                  <Buttons onClick={handleSubscribe} disabled={actionLoading}>
                     Participar
                   </Buttons>
                 ) : status === 'WAITING' ? (
-                  <Buttons disabled className="w-56 opacity-70">
+                  <Buttons disabled className="opacity-70">
                     Aguardando aprovação
                   </Buttons>
                 ) : status === 'APPROVED' && !isNear ? (
@@ -284,7 +285,6 @@ export default function ActivityModal({
                     variant="outline-danger"
                     onClick={handleUnsubscribe}
                     disabled={actionLoading}
-                    className="w-56"
                   >
                     Desinscrever
                   </Buttons>
@@ -314,21 +314,21 @@ export default function ActivityModal({
                 ) : null}
               </div>
 
-              {error && <Label className="font-body text-sm text-danger">{error}</Label>}
+              {error && <TextError className="text-danger">{error}</TextError>}
             </div>
 
             {/* ── Right column ── */}
-            <div className="flex-1 content-start flex flex-col gap-y-6">
+            <div className="flex-1 flex flex-col gap-y-10">
               <div className="flex flex-col gap-y-2">
                 <Subtitle>Ponto de encontro</Subtitle>
-                <div className="min-h-48 grid flex-1">
+                <div className="min-h-52 rounded-lg overflow-hidden flex-1">
                   <MapView lat={activity.address.latitude} lng={activity.address.longitude} />
                 </div>
-              </div>
+              </div>  
 
               <div className="flex flex-col gap-y-2">
                 <Subtitle>Participantes</Subtitle>
-                <div className={cn("max-h-46 overflow-y-auto space-y-3", isCreator && isNear && !isEnded ? "max-h-48" : "max-h-60")}>
+                <div className={cn("max-h-46 overflow-y-auto space-y-2.5")}>
                   {/* Organizer always first */}
                   <ParticipantItem
                     name={activity.creator.name}
@@ -364,12 +364,12 @@ export default function ActivityModal({
 
               {/* Check-in code — organizer only, 30min before start */}
               {isCreator && isNear && !isEnded && (
-                <div className="mt-auto p-6 space-y-1 rounded-lg bg-neutral-100">
-                  <Label className="font-body font-semibold text-body flex items-center gap-2">
+                <div className="p-6 space-y-3 rounded-lg bg-ghost">
+                  <Label className="flex items-center gap-2">
                     <UserCheck size={24} className="text-brand shrink-0" />
                     Código de check-in
                   </Label>
-                  <span className="text-black text-3xl font-display">
+                  <span className="text-heading text-[2rem]/9 font-display">
                     {activity.confirmationCode}
                   </span>
                 </div>

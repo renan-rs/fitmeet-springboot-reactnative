@@ -15,18 +15,28 @@ export function ParticipantItem({ name, avatarUrl, role, actions, className }: P
     <div className={cn('flex items-center gap-3', className)}>
       {/* Avatar with gradient border */}
       <div
-        className="size-[52px] rounded-full shrink-0 flex items-center justify-center"
-        style={{ padding: '3px', background: 'linear-gradient(to bottom, #00bc7d, #009966)' }}
+        className="w-[52px] h-[57px] relative"
+        
       >
-        <div className="size-full rounded-full overflow-hidden bg-stroke">
-          {avatarUrl && (
-            <img src={avatarUrl} alt={name} className="w-full h-full object-cover" />
-          )}
+        <div 
+          className="size-13 top-0 left-0 flex items-center justify-center rounded-full"
+          style={{ background: 'linear-gradient(to bottom, #00bc7d, #009966)' }}
+        >
+          <div className="size-11 flex items-center justify-center rounded-full overflow-hidden bg-white ring-2 ring-offset-2 ring-brand">
+            {avatarUrl && (
+              <img src={avatarUrl} alt={name} className="w-full h-full rounded-full object-cover" />
+            )}
+          </div>
         </div>
+
+        {/*<Small className="leading-2.5 absolute bottom-0 left-1/2 -translate-x-1/2 px-2.5 py-1 bg-linear-to-b from-brand to-brand-dark rounded text-white font-bold">
+          {level}
+        </Small>*/}
+        
       </div>
 
       {/* Name / role */}
-      <div className="flex flex-col flex-1 min-w-0">
+      <div className="flex flex-col flex-1">
         <Label className="truncate">{name}</Label>
         {role && (<Small>{role}</Small>)}
       </div>
