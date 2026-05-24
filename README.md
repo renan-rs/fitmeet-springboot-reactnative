@@ -17,7 +17,7 @@ Desenvolvido por **Renan Araujo Siqueira** como projeto do **Bootcamp SysMap Ful
 
 ---
 
-## Backend
+## Backend - Projeto individual
 
 REST API que expõe todos os recursos da plataforma. Autenticação via JWT, armazenamento de imagens no S3 (LocalStack em dev) e banco de dados PostgreSQL.
 
@@ -72,15 +72,21 @@ A cada 100 XP acumulados o usuário sobe um nível.
 
 Aplicação web desenvolvida em **React 19 + Vite + TypeScript**. Interface completa da plataforma FITMEET — cadastro, login, criação e participação em atividades, check-in, perfil e sistema de conquistas.
 
+**Este projeto frontend foi desenvolvido utilizando o Backend disponibilizado no template inicial (Desafio.zip) via docker.**
+
+**O ARQUIVO .env FOI DISPONIBILIZADO DENTRO DE `/FRONTEND` APENAS POR SE TRATAR DE UM PROJETO PARA FINS DE APRENDIZADO**
+
 Veja o [README do frontend](./frontend/README.md) para instruções completas de como rodar.
 
 ### Início rápido
 
+O frontend depende do backend estar rodando. Siga a ordem abaixo:
+
 ```bash
 cd frontend
 
-# Copiar e preencher variáveis de ambiente
-cp .env.example .env
+# Subir backend disponibilizado
+docker compose up -d
 
 # Instalar dependências
 npm install

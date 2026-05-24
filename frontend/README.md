@@ -22,15 +22,17 @@ Este frontend consome o **backend fornecido como template do bootcamp**, executa
 
 ## Variáveis de ambiente
 
+**O ARQUIVO .env FOI DISPONIBILIZADO AQUI APENAS POR SE TRATAR DE UM PROJETO PARA  FINS DE APRENDIZADO**
+
 Confira se existe o arquivo `.env` na raiz do `frontend/`, se não, crie-o com o seguinte conteúdo:
 
 ```env
 VITE_API_URL=http://localhost:3000
 ```
 
-| Variável       | Descrição                       |
-|----------------|---------------------------------|
-| `VITE_API_URL` | URL padrão da API REST do backend |
+| Variável       | Descrição                         | Default               |
+|----------------|-----------------------------------|-----------------------|
+| `VITE_API_URL` | URL padrão da API REST do backend | http://localhost:3000 |
 
 ---
 
@@ -41,38 +43,34 @@ O arquivo compose.yml define tres serviços: app, db (Postgres) e localstack (S3
 
 - DATABASE_URL=postgresql://bootcamp:bootcamp@postgres:5432/bootcamp
 - S3_ENDPOINT=http://localstack:4566
-  - caso o bucket não existe, rode o comando para criar: 
+  - caso o bucket não exista, rode o comando para criar: 
   ```bash
   docker exec -it localstack awslocal s3 mb s3://bootcamp
   ```
 
-Suba os serviços:
+## Suba os serviços - Ordem de execução:
 
-## Ordem de execução
-
-O frontend depende do backend estar rodando. Siga a ordem abaixo:
+O frontend depende do backend estar rodando. Siga a ordem abaixo.
 
 ### 1. Subir o backend via Docker
 
-A partir da raiz do repositório:
+Na raiz da pasta **`/frontend`** do repositório, rode:
 
 ```bash
-cd backend
 docker compose up -d
 ```
 
-Isso sobe o PostgreSQL, o LocalStack (S3) e a API REST.
+Isso sobe o PostgreSQL, o LocalStack (S3) e a API REST disponibilizados para este projeto frontend.
 
 Aguarde todos os serviços iniciarem. A API fica disponível em `http://localhost:3000`.
 
 ### 2. Instalar dependências do frontend
 
 ```bash
-cd frontend
 npm install
 ```
 
-### 3. Rodar o frontend
+### 3. Rode o servidor de desenvolvimento
 
 ```bash
 npm run dev
@@ -84,24 +82,36 @@ Aplicação disponível em `http://localhost:5173`
 
 ## Outros comandos
 
+### Build de produção
+
 ```bash
-# Rodar os testes (execução única)
-npm run test:run
-
-# Rodar os testes em modo watch (reexecuta ao salvar)
-npm run test
-
-# Verificar erros de lint
-npm run lint
-
-# Gerar build de produção
 npm run build
+```
 
-# Visualizar o build de produção localmente
+```bash
+# Preview do build
 npm run preview
 ```
 
-Parar os serviços:
+### Testes
+
+```bash
+npm run test
+```
+
+```bash
+# (modo CI)
+npm run test:run
+```
+
+### Lint
+
+```bash
+# Verificar erros de lint
+npm run lint
+```
+
+## Parar os serviços:
 
 ```bash
 docker compose down
