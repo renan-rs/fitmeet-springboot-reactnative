@@ -1,6 +1,6 @@
 import { type ReactNode } from 'react'
 import { cn } from '@/lib/utils'
-import { Label } from './typography'
+import { Label, TextError } from './typography'
 
 interface FormFieldProps {
   label: string
@@ -11,12 +11,16 @@ interface FormFieldProps {
 
 export function FormField({ label, children, error, className }: FormFieldProps) {
   return (
-    <div className={cn('flex flex-col gap-1', className)}>
-      <Label className={cn(error ? 'text-danger' : 'text-body')}>
-        {label}
+    <div className={cn('flex flex-col gap-1.5', className)}>
+      <Label 
+      className={cn(error ? 'text-danger' : 'text-body')}
+      >
+        {label.at(-1) === "*" &&
+          <>{label.slice(0, -1)} <span className='text-danger'>*</span></>
+        }
       </Label>
       {children}
-      {error && <Label className="text-danger">{error}</Label>}
+      {error && <TextError className="text-danger">{error}</TextError>}
     </div>
   )
 }

@@ -62,8 +62,8 @@ function DialogContent({
             data-slot="dialog-close"
             render={
               <Buttons
-                variant="ghost"
-                className="absolute top-4 right-4"
+                variant="ghost" 
+                className="w-20 h-20 p-4 text-body absolute top-0 right-0 hover:bg-white"
                 size="sm"
               />
             }

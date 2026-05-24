@@ -8,7 +8,7 @@ interface TypographyProps {
 
 export function Title({ children, className }: TypographyProps) {
   return (
-    <h1 className={cn('font-display text-[32px] leading-9 text-heading', className)}>
+    <h1 className={cn('font-display text-[2rem]/9 text-heading', className)}>
       {children}
     </h1>
   )
@@ -16,7 +16,7 @@ export function Title({ children, className }: TypographyProps) {
 
 export function Subtitle({ children, className }: TypographyProps) {
   return (
-    <h2 className={cn('font-display text-[28px] leading-8 text-heading', className)}>
+    <h2 className={cn('font-display text-[1.75rem]/8 text-heading', className)}>
       {children}
     </h2>
   )
@@ -24,7 +24,7 @@ export function Subtitle({ children, className }: TypographyProps) {
 
 export function Label({ children, className }: TypographyProps) {
   return (
-    <span className={cn('font-body font-semibold text-base leading-5 text-body', className)}>
+    <span className={cn('font-body font-semibold text-base/5 text-body', className)}>
       {children}
     </span>
   )
@@ -51,6 +51,14 @@ export function Small({ children, className }: TypographyProps) {
     <span className={cn('font-body text-xs leading-4 text-body', className)}>
       {children}
     </span>
+  )
+}
+
+export function TextError({ children, className }: TypographyProps) {
+  return (
+    <TextSm className={cn('text-danger', className)}>
+      {children}
+    </TextSm>
   )
 }
 

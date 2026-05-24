@@ -4,13 +4,14 @@ import { getImageUrl } from '@/utils/images'
 import { Buttons } from '../ui/buttons'
 import { Input } from '@/components/ui/input'
 import { FormField } from '@/components/ui/form-field'
-import { Dialog, DialogContent } from '@/components/ui/dialog'
+import { Dialog, DialogContent, DialogHeader } from '@/components/ui/dialog'
 import activityService from '@/services/activityService'
 import { getApiError } from '@/utils/errors'
 import MapPicker from './map-picker'
 import type { Activity, ActivityType } from '@/types'
-import { Label, Small, Title } from '../ui/typography'
+import { Label, Small, TextError, TextSm, Title } from '../ui/typography'
 import { Textarea } from '../ui/textarea'
+import { CategoryBubble } from '../ui/category-bubble'
 
 interface LatLng {
   lat: number
@@ -139,244 +140,169 @@ export default function ActivityModalCreateEdit({
 
   return (
     <Dialog open onOpenChange={(open: boolean) => { if (!open) onClose() }}>
-      <DialogContent showCloseButton={true} className="border-none bg-white md:max-w-4xl max-h-[90vh] overflow-y-auto p-12 gap-4 rounded-lg shadow-lg">
-        {/* Header */}
-        <div>
-          <Title>{isEdit ? 'Editar atividade' : 'Nova atividade'}</Title>
-        </div>
+      <DialogContent className="border-none bg-white w-full md:max-w-3xl max-h-[90vh] overflow-y-scroll p-12 gap-12 rounded-lg shadow-lg">
+        <Title>{isEdit ? 'Editar atividade' : 'Nova atividade'}</Title>
 
-        {/* Two-column form */}
-        <div className="flex flex-col md:flex-row gap-8">
-          {/* ── Left column ── */}
-          <div className="flex-1 min-w-0 flex flex-col gap-y-6">
-            {/* Image upload */}
-            <FormField label="Imagem *">
-              <button
-                type="button"
-                onClick={() => fileInputRef.current?.click()}
-                className="w-full h-32 rounded-lg border border-stroke overflow-hidden relative cursor-pointer hover:border-brand transition-colors"
-              >
-                {imagePreview ? (
-                  <img src={imagePreview} alt="Preview" className="w-full h-full object-cover" />
-                ) : (
-                  <div className="w-full h-full flex flex-col items-center justify-center gap-2">
-                    <ImageIcon size={32} className="text-hint" />
-                    <span className="font-body text-sm text-hint">Selecionar imagem</span>
-                  </div>
+        <div className="flex flex-col gap-10 ">
+
+          {/* Two-column form */}
+          <div className="basis-1 flex flex-col md:flex-row gap-12">
+            {/* ── Left column ── */}
+            <div className="basis-1 md:basis-1/2 flex flex-col gap-4">
+              <FormField label="Imagem *">
+                <button
+                  type="button"
+                  onClick={() => fileInputRef.current?.click()}
+                  className="w-full h-32 rounded-lg border border-stroke cursor-pointer hover:border-brand transition-colors"
+                >
+                  {imagePreview ? (
+                    <img src={imagePreview} alt="Preview" className="w-full h-32 object-cover" />
+                  ) : (
+                    <div className="w-full h-32 flex flex-col items-center justify-center gap-2">
+                      <ImageIcon size={32} className="text-hint" />
+                      <TextSm className="text-hint">Selecionar imagem</TextSm>
+                    </div>
+                  )}
+                </button>
+                <input
+                  ref={fileInputRef}
+                  type="file"
+                  accept="image/png,image/jpeg"
+                  className="sr-only"
+                  onChange={handleImageChange}
+                  required
+                />
+              </FormField>
+              <FormField label="Título *">
+                <Input
+                  type="text"
+                  value={title}
+                  onChange={(e) => setTitle(e.target.value)}
+                  placeholder="Ex.: Aula de Ioga"
+                  maxLength={70}
+                  required
+                />
+              </FormField>
+              <FormField label="Descrição *">
+                <Textarea
+                  value={description}
+                  onChange={(e) => setDescription(e.target.value)}
+                  placeholder="Descreva a atividade..."
+                  maxLength={255}
+                  rows={4}
+                  required
+                />
+              </FormField>
+              <FormField label="Data *">
+                <Input
+                  type="datetime-local"
+                  value={scheduledDate}
+                  onChange={(e) => setScheduledDate(e.target.value)}
+                  required
+                />
+              </FormField>
+            </div>
+
+            {/* ── Right column ── */}
+            <div className="basis-1 md:basis-1/2 flex flex-col gap-6">
+              {/* Type selector */}
+              <div className="flex flex-col gap-1.5">
+                <Label>Tipo da atividade <span className='text-danger'>*</span></Label>
+                <div className="flex flex-wrap md:flex-nowrap gap-2 md:overflow-x-scroll w-full md:max-w-80 pb-2">
+                  {types.map((type) => {
+                    const selected = selectedTypeId === type.id
+                    return (
+                      <CategoryBubble
+                        key={type.id}
+                        name={type.name}
+                        imageUrl={getImageUrl(type.image)}
+                        selected={selected}
+                        onClick={() => setSelectedTypeId(type.id)}
+                      />
+                    )
+                  })}
+                </div>
+              </div>
+
+              {/* Map picker */}
+              <div className="flex flex-col gap-1.5">
+                <Label>Ponto de encontro <span className='text-danger'>*</span></Label>
+                <div className="flex w-full md:max-w-80 h-52 rounded-lg overflow-hidden">
+                  <MapPicker value={location} onChange={(lat, lng) => setLocation({ lat, lng })} />
+                </div>
+                {/*}
+                {location && (
+                  <Small className="text-hint">
+                    {location.lat.toFixed(5)}, {location.lng.toFixed(5)}
+                  </Small>
                 )}
-              </button>
-              <input
-                ref={fileInputRef}
-                type="file"
-                accept="image/png,image/jpeg"
-                className="sr-only"
-                onChange={handleImageChange}
-              />
-            </FormField>
-
-            <FormField label="Título *">
-              <Input
-                type="text"
-                value={title}
-                onChange={(e) => setTitle(e.target.value)}
-                placeholder="Ex.: Aula de Ioga"
-                maxLength={70}
-              />
-            </FormField>
-
-            <FormField label="Descrição *">
-              <Textarea
-                value={description}
-                onChange={(e) => setDescription(e.target.value)}
-                placeholder="Descreva a atividade..."
-                maxLength={255}
-                rows={4}
-              />
-            </FormField>
-
-            <FormField label="Data *">
-              <Input
-                type="datetime-local"
-                value={scheduledDate}
-                onChange={(e) => setScheduledDate(e.target.value)}
-              />
-            </FormField>
-          </div>
-
-          {/* ── Right column ── */}
-          <div className="flex-1 min-w-0 flex flex-col gap-y-6 ">
-            {/* Type selector */}
-            <div className="flex flex-col gap-2">
-              <Label>Tipo da atividade *</Label>
-              <div className="flex flex-wrap md:flex-nowrap gap-3 min-h-0 md:overflow-x-scroll md:max-w-[400px] pb-2">
-                {types.map((type) => {
-                  const selected = selectedTypeId === type.id
-                  return (
-                    <button
-                      key={type.id}
-                      type="button"
-                      onClick={() => setSelectedTypeId(type.id)}
-                      className="flex flex-col items-center gap-1 cursor-pointer"
-                    >
-                      <div
-                        className="size-[72px] rounded-full overflow-hidden transition-all"
-                        style={{
-                          padding: selected ? '3px' : '0px',
-                          background: selected
-                            ? 'linear-gradient(to bottom, #00bc7d, #009966)'
-                            : 'transparent',
-                          outline: selected ? 'none' : '1px solid #e5e5e5',
-                          borderRadius: '9999px',
-                        }}
-                      >
-                        <div className="size-full rounded-full overflow-hidden bg-stroke">
-                          {type.image && (
-                            <img
-                              src={getImageUrl(type.image)}
-                              alt={type.name}
-                              className="size-full object-cover"
-                            />
-                          )}
-                        </div>
-                      </div>
-                      <span
-                        className={`font-body text-xs text-center leading-4 ${
-                          selected ? 'text-brand font-semibold' : 'text-body'
-                        }`}
-                      >
-                        {type.name}
-                      </span>
-                    </button>
-                  )
-                })}
-                {types.map((type) => {
-                  const selected = selectedTypeId === type.id
-                  return (
-                    <button
-                      key={type.id}
-                      type="button"
-                      onClick={() => setSelectedTypeId(type.id)}
-                      className="flex flex-col items-center gap-1 cursor-pointer"
-                    >
-                      <div
-                        className="size-[72px] rounded-full overflow-hidden transition-all"
-                        style={{
-                          padding: selected ? '3px' : '0px',
-                          background: selected
-                            ? 'linear-gradient(to bottom, #00bc7d, #009966)'
-                            : 'transparent',
-                          outline: selected ? 'none' : '1px solid #e5e5e5',
-                          borderRadius: '9999px',
-                        }}
-                      >
-                        <div className="size-full rounded-full overflow-hidden bg-stroke">
-                          {type.image && (
-                            <img
-                              src={getImageUrl(type.image)}
-                              alt={type.name}
-                              className="size-full object-cover"
-                            />
-                          )}
-                        </div>
-                      </div>
-                      <span
-                        className={`font-body text-xs text-center leading-4 ${
-                          selected ? 'text-brand font-semibold' : 'text-body'
-                        }`}
-                      >
-                        {type.name}
-                      </span>
-                    </button>
-                  )
-                })}
+                */}
               </div>
-            </div>
 
-            {/* Map picker */}
-            <div className="flex flex-col gap-2">
-              <Label>
-                Ponto de encontro *
-              </Label>
-              <p className="font-body text-xs text-hint">Clique no mapa para selecionar</p>
-              <div className="w-full h-45 rounded-[10px] overflow-hidden">
-                <MapPicker value={location} onChange={(lat, lng) => setLocation({ lat, lng })} />
-              </div>
-              {location && (
-                <Small className="font-body text-xs text-hint">
-                  {location.lat.toFixed(5)}, {location.lng.toFixed(5)}
-                </Small>
-              )}
-            </div>
-
-            {/* Privacy toggle */}
-            <div className="flex flex-col gap-2">
-              <Label className="font-body font-semibold text-base text-body">
-                Requer aprovação para participar? *
-              </Label>
-              <div className="flex gap-2">
-                <button
-                  type="button"
-                  onClick={() => setIsPrivate(true)}
-                  className={`h-11 px-6 rounded font-body font-bold text-base transition-colors cursor-pointer ${
-                    isPrivate
-                      ? 'bg-body text-white'
-                      : 'border border-stroke text-body hover:border-body'
-                  }`}
-                >
-                  Sim
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setIsPrivate(false)}
-                  className={`h-11 px-6 rounded font-body font-bold text-base transition-colors cursor-pointer ${
-                    !isPrivate
-                      ? 'bg-body text-white'
-                      : 'border border-stroke text-body hover:border-body'
-                  }`}
-                >
-                  Não
-                </button>
+              {/* Privacy toggle */}
+              <div className="flex flex-col gap-1.5">
+                <Label>Requer aprovação para participar? <span className='text-danger'>*</span></Label>
+                <div className="flex gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setIsPrivate(true)}
+                    className={`px-6 py-3 rounded font-body font-bold text-base transition-colors cursor-pointer ${
+                      isPrivate
+                        ? 'bg-body text-white'
+                        : 'border border-stroke text-body hover:border-body'
+                    }`}
+                  >
+                    Sim
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setIsPrivate(false)}
+                    className={`px-6 py-3 rounded font-body font-bold text-base transition-colors cursor-pointer ${
+                      !isPrivate
+                        ? 'bg-body text-white'
+                        : 'border border-stroke text-body hover:border-body'
+                    }`}
+                  >
+                    Não
+                  </button>
+                </div>
               </div>
             </div>
           </div>
-        </div>
 
-        {error && (
-          <Label className="text-danger">{error}</Label>
-        )}
+          {error && (
+            <TextError className="text-danger">{error}</TextError>
+          )}
 
-        {/* Footer */}
-        <div className="flex items-center justify-end gap-4">
-          {isEdit ? (
-            <>
-              <Buttons
-                type="button"
-                variant="outline-danger"
-                onClick={handleDelete}
-                disabled={loading}
-                className="flex-1 md:flex-none md:w-56"
-              >
-                Excluir atividade
-              </Buttons>
+          <div className="basis-1 flex items-center justify-end gap-2">
+            {isEdit ? (
+              <>
+                <Buttons
+                  type="button"
+                  variant="outline-danger"
+                  onClick={handleDelete}
+                  disabled={loading}
+                >
+                  Excluir atividade
+                </Buttons>
+                <Buttons
+                  type="button"
+                  onClick={handleSubmit}
+                  disabled={loading}
+                >
+                  {loading ? 'Salvando...' : 'Confirmar'}
+                </Buttons>
+              </>
+            ) : (
               <Buttons
                 type="button"
                 onClick={handleSubmit}
                 disabled={loading}
-                className="flex-1 md:flex-none md:w-56"
               >
-                {loading ? 'Salvando...' : 'Confirmar'}
+                {loading ? 'Criando...' : 'Criar'}
               </Buttons>
-            </>
-          ) : (
-            <Buttons
-              type="button"
-              onClick={handleSubmit}
-              disabled={loading}
-              className="flex-1 md:flex-none md:w-56"
-            >
-              {loading ? 'Criando...' : 'Criar'}
-            </Buttons>
-          )}
+            )}
+          </div>
         </div>
       </DialogContent>
     </Dialog>

@@ -17,29 +17,22 @@ export function CategoryBubble({ name, imageUrl, selected, onClick, className }:
       className={cn('flex flex-col items-center gap-3 cursor-pointer group', className)}
     >
       <div
-        className="size-22.5 rounded-full flex items-center justify-center transition-all"
-        style={
-          selected
-            ? {
-                padding: '5px',
-                background: 'linear-gradient(to bottom, #00bc7d, #009966)',
-              }
-            : {
-                padding: '5px',
-                background: '#00000000',
-              }
-        }
+        className={cn(
+          'size-22.5 rounded-full flex items-center justify-center transition-all'
+        )}
       >
-        <div
-          className={cn(
-            'size-full rounded-full overflow-hidden bg-stroke transition-all',
-            !selected && 'group-hover:ring-2 group-hover:ring-brand'
-          )}
-        >
-          {imageUrl && (
-            <img src={imageUrl} alt={name} className="w-full h-full object-cover" />
-          )}
-        </div>
+          <div
+            className={cn(
+              'size-20 flex items-center justify-center rounded-full overflow-hidden bg-white transition-all',
+              !selected 
+                ? 'group-hover:ring-offset-2 group-hover:ring-brand'
+                : 'ring-2 ring-offset-2 ring-brand'
+            )}
+          >
+            {imageUrl && (
+              <img src={imageUrl} alt={name} className="w-full h-full rounded-full object-cover" />
+            )}
+          </div>
       </div>
       <Label className={cn('text-center', selected ? 'text-brand' : 'text-heading')}>
         {name}
