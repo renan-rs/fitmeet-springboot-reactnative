@@ -22,7 +22,7 @@ export default function Header({ onCreateActivity }: HeaderProps) {
   }
 
   return (
-    <header className="sticky top-0 z-20 bg-white border-b border-stroke">
+    <header className="sticky top-0 z-20 bg-white">
       <div className="max-w-7xl mx-auto px-6 h-18 flex items-center">
         <div className="flex items-center justify-between w-full">
           <button onClick={() => navigate('/home')} className="cursor-pointer">
