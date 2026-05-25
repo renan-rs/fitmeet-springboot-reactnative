@@ -1,9 +1,10 @@
-import { type ButtonHTMLAttributes } from 'react'
+import { type ButtonHTMLAttributes, type ReactNode } from 'react'
 import { cva, type VariantProps } from 'class-variance-authority'
 import { cn } from '@/lib/utils'
+import type { LucideIcon } from 'lucide-react'
 
 const buttonVariants = cva(
-  'w-56 h-12 p-6 rounded inline-flex items-center justify-center gap-1.5 text-base font-body font-bold transition-colors cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed',
+  'w-56 h-12 p-6 rounded inline-flex items-center justify-center gap-1.5 text-base font-body font-bold transition-colors cursor-pointer disabled:cursor-not-allowed',
   {
     variants: {
       variant: {
@@ -27,16 +28,24 @@ const buttonVariants = cva(
   }
 )
 
-interface ButtonProps
+interface ButtonProps 
   extends ButtonHTMLAttributes<HTMLButtonElement>,
-    VariantProps<typeof buttonVariants> {}
+    VariantProps<typeof buttonVariants> {
+      icon?: LucideIcon
+    }
 
-export function Buttons({ className, variant, size, ...props }: ButtonProps) {
+export function Buttons({ className, variant, size, icon: Icon, children, ...props }: ButtonProps) {
   return (
     <button
-      className={cn(buttonVariants({ variant, size, className }))}
+      className={cn(
+        buttonVariants({ variant, size, className }),
+        Icon && 'flex flex-row gap-1.5'
+      )}
       {...props}
-    />
+    >
+      {Icon && <Icon size={20} />}
+      {children}
+    </button>
   )
 }
 

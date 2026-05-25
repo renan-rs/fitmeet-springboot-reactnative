@@ -8,7 +8,7 @@ import { Logo } from '@/components/ui/logo'
 import authService from '@/services/authService'
 import { getApiError } from '@/utils/errors'
 import heroImage from '@/assets/login-hero.jpg'
-import { Label, TextSm } from '@/components/ui/typography'
+import { BodyText, TextError, TextSm, Title } from '@/components/ui/typography'
 
 function formatCPF(value: string): string {
   const d = value.replace(/\D/g, '').slice(0, 11)
@@ -79,7 +79,7 @@ export default function RegisterPage() {
 
   return (
     <div className="min-h-screen bg-white flex">
-      <div className="hidden lg:block w-1/2 p-3 shrink-0">
+      <div className="hidden md:block w-1/2 p-3 shrink-0">
         <img src={heroImage} alt="" className="rounded-xl h-full w-full object-cover" />
       </div>
 
@@ -90,13 +90,13 @@ export default function RegisterPage() {
           <div className="space-y-8">
             <div className="space-y-6">
               <div className="space-y-3">
-                <h1 className="font-display text-[32px] leading-9 text-heading">Crie sua conta</h1>
-                <p className="font-body text-base text-body">
+                <Title>Crie sua conta</Title>
+                <BodyText>
                   Cadastre-se para encontrar parceiros de treino e começar a se exercitar ao ar livre. Vamos juntos! 💪
-                </p>
+                </BodyText>
               </div>
 
-              {error && <Label className="font-body text-sm text-danger">{error}</Label>}
+              {error && <TextError className="text-danger">{error}</TextError>}
 
               <form onSubmit={handleSubmit} noValidate className="space-y-6">
                 <div className="space-y-4">
@@ -147,7 +147,7 @@ export default function RegisterPage() {
               </form>
             </div>
 
-            <TextSm>
+            <TextSm className='block text-center'>
               Já tem uma conta?{' '}
               <Link to="/sign-in" className="font-bold hover:underline">Faça login</Link>
             </TextSm>

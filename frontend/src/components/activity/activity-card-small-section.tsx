@@ -37,7 +37,7 @@ export default function ActivityCardSmallSection({
         </div>
       )}
       {hasMore && onLoadMore && (
-        <Buttons onClick={onLoadMore} disabled={loadingMore} className="self-center px-8">
+        <Buttons onClick={onLoadMore} disabled={loadingMore} className="w-auto h-10 self-center px-3 gap-1">
           {loadingMore ? 'Carregando...' : 'Ver mais'}
           <ChevronDown size={20} />
         </Buttons>

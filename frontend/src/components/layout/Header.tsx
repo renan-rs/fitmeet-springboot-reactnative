@@ -1,13 +1,11 @@
 import { useNavigate } from 'react-router'
-import { PlusCircle, LogOut, User } from 'lucide-react'
+import { PlusCircle, LogOut } from 'lucide-react'
 import { getImageUrl } from '@/utils/images'
 import { useAuth } from '@/contexts/AuthContext'
 import { useUser } from '@/contexts/UserContext'
 import { Buttons } from '@/components/ui/buttons'
 import { Logo } from '@/components/ui/logo'
 import { ParticipantItem } from '../activity/participant-item'
-
-const GRADIENT = 'linear-gradient(to bottom, #00bc7d, #009966)'
 
 interface HeaderProps {
   onCreateActivity?: () => void
@@ -33,8 +31,7 @@ export default function Header({ onCreateActivity }: HeaderProps) {
 
           <div className="flex items-center gap-5 shrink-0">
             {onCreateActivity && (
-              <Buttons className='w-auto px-3 h-10 gap-x-1' size="sm" onClick={onCreateActivity}>
-                <PlusCircle size={20} />
+              <Buttons className='w-auto px-3 h-10 gap-x-1' size="sm" icon={PlusCircle} onClick={onCreateActivity}>
                 Criar atividade
               </Buttons>
             )}

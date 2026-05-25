@@ -87,7 +87,7 @@ describe('ActivityModal — botões de ação do participante', () => {
     vi.clearAllMocks()
   })
 
-  it('exibe "Participar" quando o usuário não está inscrito e a atividade não começou', () => {
+  it('exibe "Participar" quando o usuário não está inscrito e a atividade não começou', async () => {
     vi.setSystemTime(NOT_NEAR)
     render(
       <ActivityModal
@@ -96,10 +96,11 @@ describe('ActivityModal — botões de ação do participante', () => {
         {...defaultProps}
       />
     )
+    await act(async () => { await vi.runAllTimersAsync() })
     expect(screen.getByRole('button', { name: /participar/i })).toBeInTheDocument()
   })
 
-  it('exibe "Aguardando aprovação" (desabilitado) quando status é WAITING', () => {
+  it('exibe "Aguardando aprovação" (desabilitado) quando status é WAITING', async () => {
     vi.setSystemTime(NOT_NEAR)
     render(
       <ActivityModal
@@ -108,11 +109,12 @@ describe('ActivityModal — botões de ação do participante', () => {
         {...defaultProps}
       />
     )
+    await act(async () => { await vi.runAllTimersAsync() })
     const btn = screen.getByRole('button', { name: /aguardando aprovação/i })
     expect(btn).toBeDisabled()
   })
 
-  it('exibe "Desinscrever" quando APPROVED e fora da janela de 30min', () => {
+  it('exibe "Desinscrever" quando APPROVED e fora da janela de 30min', async () => {
     vi.setSystemTime(NOT_NEAR)
     render(
       <ActivityModal
@@ -121,10 +123,11 @@ describe('ActivityModal — botões de ação do participante', () => {
         {...defaultProps}
       />
     )
+    await act(async () => { await vi.runAllTimersAsync() })
     expect(screen.getByRole('button', { name: /desinscrever/i })).toBeInTheDocument()
   })
 
-  it('exibe formulário de check-in quando APPROVED e dentro da janela de 30min', () => {
+  it('exibe formulário de check-in quando APPROVED e dentro da janela de 30min', async () => {
     vi.setSystemTime(NEAR)
     render(
       <ActivityModal
@@ -133,6 +136,7 @@ describe('ActivityModal — botões de ação do participante', () => {
         {...defaultProps}
       />
     )
+    await act(async () => { await vi.runAllTimersAsync() })
     // O formulário tem um input de código e o título "Faça seu Check-in"
     expect(screen.getByText(/faça seu check-in/i)).toBeInTheDocument()
     expect(screen.getByPlaceholderText(/código de confirmação/i)).toBeInTheDocument()
@@ -168,7 +172,7 @@ describe('ActivityModal — botões de ação do participante', () => {
     expect(input).toBeDisabled()
   })
 
-  it('exibe "Inscrição negada" (desabilitado) quando status é REJECTED', () => {
+  it('exibe "Inscrição negada" (desabilitado) quando status é REJECTED', async () => {
     vi.setSystemTime(NOT_NEAR)
     render(
       <ActivityModal
@@ -177,11 +181,12 @@ describe('ActivityModal — botões de ação do participante', () => {
         {...defaultProps}
       />
     )
+    await act(async () => { await vi.runAllTimersAsync() })
     const btn = screen.getByRole('button', { name: /inscrição negada/i })
     expect(btn).toBeDisabled()
   })
 
-  it('exibe "Atividade encerrada" (desabilitado) quando completedAt está preenchido', () => {
+  it('exibe "Atividade encerrada" (desabilitado) quando completedAt está preenchido', async () => {
     vi.setSystemTime(NOT_NEAR)
     render(
       <ActivityModal
@@ -190,12 +195,13 @@ describe('ActivityModal — botões de ação do participante', () => {
         {...defaultProps}
       />
     )
+    await act(async () => { await vi.runAllTimersAsync() })
     // Pode aparecer mais de uma vez (participante e organizador têm o mesmo texto)
     const buttons = screen.getAllByRole('button', { name: /atividade encerrada/i })
     buttons.forEach((btn) => expect(btn).toBeDisabled())
   })
 
-  it('exibe "Atividade em andamento" quando atividade já começou e usuário não está inscrito', () => {
+  it('exibe "Atividade em andamento" quando atividade já começou e usuário não está inscrito', async () => {
     // Atividade começou → isStarted=true, status=null → não pode mais se inscrever
     vi.setSystemTime(STARTED)
     render(
@@ -205,6 +211,7 @@ describe('ActivityModal — botões de ação do participante', () => {
         {...defaultProps}
       />
     )
+    await act(async () => { await vi.runAllTimersAsync() })
     expect(screen.getByRole('button', { name: /atividade em andamento/i })).toBeDisabled()
   })
 })
@@ -220,7 +227,7 @@ describe('ActivityModal — visão do organizador', () => {
     vi.clearAllMocks()
   })
 
-  it('exibe botão "Editar" quando fora da janela de 30min', () => {
+  it('exibe botão "Editar" quando fora da janela de 30min', async () => {
     vi.setSystemTime(NOT_NEAR)
     render(
       <ActivityModal
@@ -229,10 +236,11 @@ describe('ActivityModal — visão do organizador', () => {
         {...defaultProps}
       />
     )
+    await act(async () => { await vi.runAllTimersAsync() })
     expect(screen.getByRole('button', { name: /editar/i })).toBeInTheDocument()
   })
 
-  it('exibe "Encerrar atividade" e oculta "Editar" quando dentro da janela de 30min', () => {
+  it('exibe "Encerrar atividade" e oculta "Editar" quando dentro da janela de 30min', async () => {
     vi.setSystemTime(NEAR)
     render(
       <ActivityModal
@@ -241,11 +249,12 @@ describe('ActivityModal — visão do organizador', () => {
         {...defaultProps}
       />
     )
+    await act(async () => { await vi.runAllTimersAsync() })
     expect(screen.getByRole('button', { name: /encerrar atividade/i })).toBeInTheDocument()
     expect(screen.queryByRole('button', { name: /editar/i })).not.toBeInTheDocument()
   })
 
-  it('exibe o código de check-in quando dentro da janela de 30min', () => {
+  it('exibe o código de check-in quando dentro da janela de 30min', async () => {
     vi.setSystemTime(NEAR)
     render(
       <ActivityModal
@@ -254,10 +263,11 @@ describe('ActivityModal — visão do organizador', () => {
         {...defaultProps}
       />
     )
+    await act(async () => { await vi.runAllTimersAsync() })
     expect(screen.getByText('XY99ZZ')).toBeInTheDocument()
   })
 
-  it('oculta o código de check-in quando fora da janela de 30min', () => {
+  it('oculta o código de check-in quando fora da janela de 30min', async () => {
     vi.setSystemTime(NOT_NEAR)
     render(
       <ActivityModal
@@ -266,10 +276,11 @@ describe('ActivityModal — visão do organizador', () => {
         {...defaultProps}
       />
     )
+    await act(async () => { await vi.runAllTimersAsync() })
     expect(screen.queryByText('XY99ZZ')).not.toBeInTheDocument()
   })
 
-  it('exibe "Atividade encerrada" (desabilitado) quando completedAt está preenchido', () => {
+  it('exibe "Atividade encerrada" (desabilitado) quando completedAt está preenchido', async () => {
     vi.setSystemTime(NOT_NEAR)
     render(
       <ActivityModal
@@ -278,6 +289,7 @@ describe('ActivityModal — visão do organizador', () => {
         {...defaultProps}
       />
     )
+    await act(async () => { await vi.runAllTimersAsync() })
     const btn = screen.getAllByRole('button', { name: /atividade encerrada/i })[0]
     expect(btn).toBeDisabled()
   })

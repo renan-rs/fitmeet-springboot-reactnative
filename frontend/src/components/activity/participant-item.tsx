@@ -7,7 +7,7 @@ interface ParticipantItemProps {
   avatarUrl?: string
   role?: string
   actions?: ReactNode
-  level?: number
+  level?: number | undefined
   onlyIcon?: boolean
   className?: string
 }
@@ -31,6 +31,7 @@ export function ParticipantItem({ name, avatarUrl, role, actions, level, onlyIco
           </div>
         </div>
 
+        {/*level badge - não existe endpoint para um getUserById*/}
         {level !== undefined && (
           <Small className="leading-2.5 absolute bottom-0 left-1/2 -translate-x-1/2 px-2.5 py-1 bg-linear-to-b from-brand to-brand-dark rounded text-white font-bold">
             {level}

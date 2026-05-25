@@ -5,7 +5,7 @@ import { Buttons } from '../ui/buttons'
 import { Dialog, DialogContent, DialogClose } from '@/components/ui/dialog'
 import userService from '@/services/userService'
 import { getApiError } from '@/utils/errors'
-import { BodyText, Label, Title } from '../ui/typography'
+import { BodyText, TextError, Title } from '../ui/typography'
 
 interface ConfirmDeactivateModalProps {
   onClose: () => void
@@ -39,10 +39,10 @@ export default function ConfirmDeactivateModal({ onClose }: ConfirmDeactivateMod
           permanentemente removidos.{' '}
           <strong>Esta ação é irreversível e não poderá ser desfeita.</strong>
         </BodyText>
-        {error && <Label className="font-body text-sm text-danger">{error}</Label>}
+        {error && <TextError className="text-danger">{error}</TextError>}
         <div className="mt-8 flex justify-end gap-1.5">
           <DialogClose
-            render={<Buttons variant="outline-neutral" disabled={loading} className="px-6" />}
+            render={<Buttons variant="outline-neutral" disabled={loading} className="w-auto px-6" />}
           >
             Cancelar
           </DialogClose>
@@ -50,7 +50,7 @@ export default function ConfirmDeactivateModal({ onClose }: ConfirmDeactivateMod
             variant="danger"
             onClick={handleDeactivate}
             disabled={loading}
-            className="px-6"
+            className="w-auto px-6"
           >
             {loading ? 'Desativando...' : 'Desativar'}
           </Buttons>

@@ -1,12 +1,12 @@
 import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router'
-import { Trophy, Pencil, User } from 'lucide-react'
+import { Trophy, Pencil, User, CircleX } from 'lucide-react'
 import Header from '@/components/layout/header'
 import Spinner from '@/components/common/spinner'
 import { useUser } from '@/contexts/UserContext'
 import { getImageUrl } from '@/utils/images'
 import imageXpLevel from '@/assets/image_xp_level.png'
-import { EmptyList, Label, Small, Subtitle, TextSm, Title } from '@/components/ui/typography'
+import { EmptyList, Small, Subtitle, TextError, TextSm, Title } from '@/components/ui/typography'
 import ActivityCardSmallSection from '@/components/activity/activity-card-small-section'
 import type { Activity } from '@/types'
 import { getApiError } from '@/utils/errors'
@@ -108,16 +108,19 @@ export default function ProfilePage() {
           <Spinner />
         </div>
       ) : error ? (
-        <Label className="font-body text-sm text-danger text-center py-40">{error}</Label>
+        <div className="p-10 bg-ghost rounded-lg mx-auto w-2xl flex justify-center items-center">
+          <CircleX size={40} className='text-danger'/>
+          <TextError className="flex-1 text-danger pl-4">{error}</TextError>
+        </div>
       ) : (
         <main className="max-w-7xl mx-auto px-6 space-y-12 pb-10 pt-6">
           {/* Profile card */}
-          <div className="p-10 rounded-lg bg-neutral-100 grid gap-4">
+          <div className="p-10 rounded-lg bg-panel-light grid gap-4">
             {/* Edit button */}
             <div className="flex justify-end">
               <button
                 onClick={() => navigate('/profile/edit')}
-                className="p-3 border border-neutral-400 rounded text-neutral-400 text-xs flex items-center gap-1.5 cursor-pointer hover:bg-neutral-200 transition-colors"
+                className="p-3 border border-hint rounded text-hint text-xs flex items-center gap-1.5 cursor-pointer hover:bg-ghost transition-colors"
               >
                 <Pencil size={16} />
                 Editar perfil
@@ -144,7 +147,7 @@ export default function ProfilePage() {
               {/* XP card + Achievements card */}
               <div className="flex justify-center gap-3 flex-wrap">
                 {/* XP / Level card */}
-                <div className="w-96 p-8 bg-neutral-200/50 rounded-lg grid content-center gap-8">
+                <div className="w-96 p-8 bg-panel rounded-lg grid content-center gap-8">
                   <div className="flex justify-between items-center">
                     <div className="grid gap-2">
                       <TextSm className='font-semibold'>Seu nível é</TextSm>
@@ -170,7 +173,7 @@ export default function ProfilePage() {
                 </div>
 
                 {/* Achievements card */}
-                <div className="w-96 py-6 bg-neutral-200/50 rounded-lg flex justify-center items-center">
+                <div className="w-96 py-6 bg-panel rounded-lg flex justify-center items-center">
                   {achievements.length === 0 ? (
                     <EmptyList>Você ainda não possui conquistas.</EmptyList>
                   ) : (
@@ -180,12 +183,12 @@ export default function ProfilePage() {
                         {achievements.map((achievement, achievementIdx) => (
                           <CarouselItem 
                             key={achievementIdx}
-                            className='basis-1/2 grid justify-items-center gap-2'>
-                              <div className="w-20 h-20 rounded-full bg-neutral-300/50 flex items-center justify-center">
+                            className='w-24 max-w-24 grid justify-items-center gap-2'>
+                              <div className="w-20 h-20 rounded-full bg-chip flex items-center justify-center">
                                 <Trophy size={32} className="text-gold" />
                               </div>
                               <span className="text-xs text-body text-center leading-4">
-                                {achievement.name}
+                                {achievement.criterion}
                               </span>
                           </CarouselItem>
                         ))}

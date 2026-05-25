@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react'
-import { Users, Lock, Globe, CheckCircle2, Check, CalendarDays, UserCheck, X } from 'lucide-react'
+import { Users, Lock, Globe, Check, CalendarDays, UserCheck, X, Ban, Pencil, Flag, CalendarOff } from 'lucide-react'
 import { getImageUrl } from '@/utils/images'
 import { formatActivityDate } from '@/utils/format'
 import { Buttons } from '../ui/buttons'
@@ -13,7 +13,6 @@ import MapView from './map-view'
 import type { Activity, Participant } from '@/types'
 import Spinner from '../common/spinner'
 import { cn } from '@/lib/utils'
-import { useUser } from '@/contexts/UserContext'
 
 function isNearOrStarted(scheduledDate: string): boolean {
   return Date.now() >= new Date(scheduledDate).getTime() - 30 * 60 * 1000
@@ -53,6 +52,7 @@ export default function ActivityModal({
   const isNear = isNearOrStarted(activity.scheduledDate)
   const isStarted = isActivityStarted(activity.scheduledDate)
   const isEnded = !!activity.completedAt
+  const isCancelled = !!activity.deletedAt
 
   //const { user } = useUser()
 
@@ -201,7 +201,7 @@ export default function ActivityModal({
 
   return (
     <Dialog open onOpenChange={(open: boolean) => { if (!open) onClose() }}>
-      <DialogContent className="border-none bg-white w-full sm:max-w-4xl max-h-[90vh] overflow-y-auto p-12 gap-12 rounded-lg shadow-lg">
+      <DialogContent className="border-none bg-white w-full sm:max-w-2xl md:max-w-4xl max-h-[90vh] overflow-y-auto p-12 gap-12 rounded-lg shadow-lg">
         {/* Two-column layout */}
         <div className="flex flex-col md:flex-row gap-12">
 
@@ -244,19 +244,23 @@ export default function ActivityModal({
                 </div>
               </div>
 
-              <div className="flex-1">
+              <div className="mt-auto">
                 {/* ── ACTION AREA ── */}
-                {isCreator ? (
+                {isCancelled ? (
+                  <Buttons variant="danger" disabled className="px-3" icon={CalendarOff}>
+                    Atividade cancelada
+                  </Buttons>
+                ) : isCreator ? (
                   isEnded ? (
                     <Buttons variant="outline-neutral" disabled>
                       Atividade encerrada
                     </Buttons>
                   ) : isNear ? (
-                    <Buttons onClick={handleConclude} disabled={actionLoading}>
+                    <Buttons onClick={handleConclude} disabled={actionLoading} icon={Flag}>
                       Encerrar atividade
                     </Buttons>
                   ) : (
-                    <Buttons variant="outline-neutral" onClick={() => onEdit(activity)}>
+                    <Buttons variant="outline-neutral" icon={Pencil} onClick={() => onEdit(activity)}>
                       Editar
                     </Buttons>
                   )
@@ -265,7 +269,7 @@ export default function ActivityModal({
                     Atividade encerrada
                   </Buttons>
                 ) : status === 'REJECTED' ? (
-                  <Buttons variant="danger" disabled>
+                  <Buttons variant="danger" disabled className='px-3' icon={Ban}>
                     Inscrição negada
                   </Buttons>
                 ) : isStarted && status !== 'APPROVED' ? (
@@ -277,7 +281,7 @@ export default function ActivityModal({
                     Participar
                   </Buttons>
                 ) : status === 'WAITING' ? (
-                  <Buttons disabled className="opacity-70">
+                  <Buttons disabled className='hover:bg-brand'>
                     Aguardando aprovação
                   </Buttons>
                 ) : status === 'APPROVED' && !isNear ? (
@@ -305,7 +309,10 @@ export default function ActivityModal({
                       <Buttons
                         onClick={handleCheckIn}
                         disabled={actionLoading || checkedIn || !checkInCode.trim()}
-                        className="w-auto px-8 rounded-lg"
+                        className={cn(
+                          "w-auto px-8 rounded-lg ",
+                          checkedIn ? 'hover:bg-brand' : 'hover:bg-brand-dark'
+                        )}
                       >
                         {checkedIn ? <Check size={24} /> : 'Confirmar'}
                       </Buttons>

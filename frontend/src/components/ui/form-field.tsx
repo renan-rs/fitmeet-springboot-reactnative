@@ -15,9 +15,11 @@ export function FormField({ label, children, error, className }: FormFieldProps)
       <Label 
       className={cn(error ? 'text-danger' : 'text-body')}
       >
-        {label.at(-1) === "*" &&
+        {label.at(-1) === "*" ? (
           <>{label.slice(0, -1)} <span className='text-danger'>*</span></>
-        }
+        ) : (
+          label
+        )}
       </Label>
       {children}
       {error && <TextError className="text-danger">{error}</TextError>}

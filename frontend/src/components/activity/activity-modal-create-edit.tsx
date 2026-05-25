@@ -4,7 +4,7 @@ import { getImageUrl } from '@/utils/images'
 import { Buttons } from '../ui/buttons'
 import { Input } from '@/components/ui/input'
 import { FormField } from '@/components/ui/form-field'
-import { Dialog, DialogContent } from '@/components/ui/dialog'
+import { Dialog, DialogClose, DialogContent } from '@/components/ui/dialog'
 import activityService from '@/services/activityService'
 import { getApiError } from '@/utils/errors'
 import MapPicker from './map-picker'
@@ -143,7 +143,7 @@ export default function ActivityModalCreateEdit({
 
   return (
     <Dialog open onOpenChange={(open: boolean) => { if (!open) onClose() }}>
-      <DialogContent className="border-none bg-white w-full sm:max-w-3xl max-h-[90vh] overflow-y-auto p-12 gap-12 rounded-lg shadow-lg">
+      <DialogContent className="border-none bg-white w-full sm:max-w-2xl md:max-w-3xl max-h-[90vh] overflow-y-auto p-12 gap-12 rounded-lg shadow-lg">
         <Title>{isEdit ? 'Editar atividade' : 'Nova atividade'}</Title>
 
         <div className="flex flex-col gap-10 ">
@@ -286,7 +286,7 @@ export default function ActivityModalCreateEdit({
                   onClick={handleDelete}
                   disabled={loading}
                 >
-                  Excluir atividade
+                  Cancelar atividade
                 </Buttons>
                 <Buttons
                   type="button"
@@ -297,13 +297,20 @@ export default function ActivityModalCreateEdit({
                 </Buttons>
               </>
             ) : (
-              <Buttons
-                type="button"
-                onClick={handleSubmit}
-                disabled={loading}
-              >
-                {loading ? 'Criando...' : 'Criar'}
-              </Buttons>
+              <>
+                <DialogClose
+                  render={<Buttons variant="outline-neutral" disabled={loading} />}
+                >
+                  Cancelar
+                </DialogClose>
+                <Buttons
+                  type="button"
+                  onClick={handleSubmit}
+                  disabled={loading}
+                >
+                  {loading ? 'Criando...' : 'Criar'}
+                </Buttons>
+              </>
             )}
           </div>
         </div>

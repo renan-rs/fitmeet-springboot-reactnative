@@ -8,6 +8,7 @@ import type { Activity, ActivityType } from '@/types'
 vi.mock('@/components/ui/dialog', () => ({
   Dialog: ({ children }: { children: React.ReactNode }) => <div>{children}</div>,
   DialogContent: ({ children }: { children: React.ReactNode }) => <div>{children}</div>,
+  DialogClose: ({ children }: { children: React.ReactNode }) => <div>{children}</div>,
 }))
 
 // MapPicker usa Leaflet — substituímos por um botão simples que chama onChange
@@ -241,7 +242,7 @@ describe('ActivityModalCreateEdit — modo edição', () => {
     await screen.findByText('Corrida')
 
     expect(screen.getByRole('button', { name: /confirmar/i })).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: /excluir atividade/i })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: /cancelar atividade/i })).toBeInTheDocument()
     // O botão "Criar" não deve aparecer no modo edição
     expect(screen.queryByRole('button', { name: /^criar$/i })).not.toBeInTheDocument()
   })

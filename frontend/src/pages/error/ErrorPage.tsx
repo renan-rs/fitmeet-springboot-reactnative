@@ -16,7 +16,7 @@ export default function ErrorPage() {
     <div className="min-h-screen bg-white">
       <Header />
       <main className="max-w-7xl h-screen mx-auto px-6 py-10 flex justify-center items-center -mt-18">
-        <div className="w-lg flex flex-col justify-center items-center gap-4 p-12 border-2 border-brand rounded-lg shadow-lg">
+        <div className="w-lg flex flex-col justify-center items-center gap-4 p-12 border-2 border-brand rounded-lg shadow-lg bg-ghost">
           <div className="flex flex-row items-center gap-4">
             <CircleX size={40} className='text-danger'/>
             <Subtitle>Ops! Algo deu errado.</Subtitle>

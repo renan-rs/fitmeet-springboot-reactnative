@@ -7,9 +7,9 @@ import { getImageUrl } from '@/utils/images';
 import { useNavigate } from 'react-router';
 import { getApiError } from '@/utils/errors';
 import activityService from '@/services/activityService';
-import { EmptyList, Label, Subtitle } from '@/components/ui/typography';
+import { EmptyList, Label, Subtitle, TextError } from '@/components/ui/typography';
 import ActivityCardLarge from '@/components/activity/activity-card-large';
-import { ChevronRight } from 'lucide-react';
+import { ChevronRight, CircleX } from 'lucide-react';
 import ActivityCardSmall from '@/components/activity/activity-card-small';
 import userService from '@/services/userService';
 import PreferencesModal from '@/components/common/preferences-modal';
@@ -88,7 +88,10 @@ export default function HomePage() {
           </div>
         )}
         {!loading && error && (
-          <Label className="font-body text-sm text-danger text-center py-10">{error}</Label>
+          <div className="p-10 bg-ghost rounded-lg mx-auto w-2xl flex justify-center items-center">
+            <CircleX size={40} className='text-danger'/>
+            <TextError className="flex-1 text-danger pl-4">{error}</TextError>
+          </div>
         )}
 
         {/* Recomendado para você */}
@@ -109,14 +112,13 @@ export default function HomePage() {
         <section className="flex flex-col gap-4">
           <Subtitle>Tipos de atividade</Subtitle>
           {!loading && types.length > 0 ? (
-            <div className="flex gap-3 overflow-x-auto pb-1">
+            <div className="flex gap-3 overflow-x-auto pb-2">
               {types.map((type) => (
                 <CategoryBubble
                   key={type.id}
                   name={type.name}
                   imageUrl={type.image ? getImageUrl(type.image) : undefined}
                   onClick={() => navigate(`/activities/type/${type.id}`)}
-                  className="shrink-0"
                 />
               ))}
             </div>
@@ -150,7 +152,7 @@ export default function HomePage() {
                       ))}
                     </div>
                   ) : (
-                    <EmptyBox message="Nenhuma atividade cadastrada para este tipo." />
+                    <EmptyBox message="Nenhuma atividade cadastrada para este tipo de atividade." />
                   )}
                   
                 </div>

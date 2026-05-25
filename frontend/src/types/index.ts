@@ -42,6 +42,7 @@ export interface Activity {
   scheduledDate: string
   createdAt: string
   completedAt: string
+  deletedAt?: string
   creator: Pick<UserProfile, 'id' | 'name' | 'avatar'>
   userSubscriptionStatus: SubscriptionStatus | null
   private: boolean

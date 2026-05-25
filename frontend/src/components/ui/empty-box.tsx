@@ -8,7 +8,7 @@ interface EmptyBoxProps {
 
 export function EmptyBox({ message, className }: EmptyBoxProps) {
   return (
-    <div className={cn("bg-neutral-100 flex justify-start items-center min-h-40 rounded-lg", className)}>
+    <div className={cn("bg-panel flex justify-start items-center min-h-40 rounded-lg", className)}>
       <EmptyList>
         {message}
       </EmptyList>

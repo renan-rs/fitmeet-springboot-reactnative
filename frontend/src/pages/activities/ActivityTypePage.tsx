@@ -8,13 +8,14 @@ import activityService from '@/services/activityService'
 import { getImageUrl } from '@/utils/images'
 import { getApiError } from '@/utils/errors'
 import type { Activity, ActivityType } from '@/types'
-import { EmptyList, Label, Subtitle } from '@/components/ui/typography'
+import { Subtitle, TextError } from '@/components/ui/typography'
 import ActivityCardSmallSection from '@/components/activity/activity-card-small-section'
 import { useUser } from '@/contexts/UserContext'
 import { useActivityModals } from '@/hooks/useActivityModals'
 import ActivityModal from '@/components/activity/activity-modal'
 import ActivityModalCreateEdit from '@/components/activity/activity-modal-create-edit'
 import { EmptyBox } from '@/components/ui/empty-box'
+import { CircleX } from 'lucide-react'
 
 const POPULAR_SIZE = 8
 const SMALL_PAGE_SIZE = 8
@@ -89,7 +90,10 @@ export default function ActivityTypePage() {
           <Spinner />
         </div>
       ) : error ? (
-        <Label className="text-danger text-center py-40">{error}</Label>
+        <div className="p-10 bg-ghost rounded-lg mx-auto w-2xl flex justify-center items-center">
+          <CircleX size={40} className='text-danger'/>
+          <TextError className="flex-1 text-danger pl-4">{error}</TextError>
+        </div>
       ) : (
         <main className="max-w-7xl mx-auto px-6 py-10 space-y-14">
           {/* Popular em [tipo] — CardLarge + CardSmall sob o mesmo título */}

@@ -9,7 +9,7 @@ import authService from '@/services/authService'
 import { getApiError } from '@/utils/errors'
 import { useAuth } from '@/contexts/AuthContext'
 import heroImage from '@/assets/login-hero.jpg'
-import { Label, TextSm } from '@/components/ui/typography'
+import { BodyText, TextError, TextSm, Title } from '@/components/ui/typography'
 
 export default function SignInPage() {
   const navigate = useNavigate()
@@ -49,25 +49,23 @@ export default function SignInPage() {
   }
 
   return (
-    <div className="min-h-screen bg-white flex">
-      <div className="hidden lg:block w-1/2 p-3 shrink-0">
-        <img src={heroImage} alt="" className="rounded-xl h-full w-full object-cover" />
+    <div className="min-h-screen bg-white flex flex-wrap gap-y-10">
+      <div className="w-full md:w-1/2 p-3 shrink-0">
+        <img src={heroImage} alt="Hero image - Pessoas se exercitando" className="rounded-xl h-50 w-full md:h-full md:w-full object-cover" />
       </div>
 
-      <div className="flex-1 h-screen grid content-center justify-center">
+      <div className="flex-1 h-screen grid content-start md:content-center justify-center">
         <div className="w-80 space-y-12">
           <Logo />
 
           <div className="space-y-8">
             <div className="space-y-6">
               <div className="space-y-3">
-                <h1 className="font-display text-[32px] leading-9 text-heading">Bem-vindo de volta!</h1>
-                <p className="font-body text-base text-body">
-                  Encontre parceiros para treinar ao ar livre. Conecte-se e comece agora! 💪
-                </p>
+                <Title>Bem-vindo de volta!</Title>
+                <BodyText >Encontre parceiros para treinar ao ar livre. Conecte-se e comece agora! 💪</BodyText>
               </div>
 
-              {error && <Label className="font-body text-sm text-danger">{error}</Label>}
+              {error && <TextError className="text-danger">{error}</TextError>}
 
               <form onSubmit={handleSubmit} noValidate className="space-y-6">
                 <div className="space-y-4">
@@ -97,7 +95,7 @@ export default function SignInPage() {
               </form>
             </div>
 
-            <TextSm>
+            <TextSm className='block text-center'>
               Ainda não tem uma conta?{' '}
               <Link to="/register" className="font-bold hover:underline">Cadastre-se</Link>
             </TextSm>

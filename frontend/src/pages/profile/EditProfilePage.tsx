@@ -14,7 +14,7 @@ import { getApiError } from '@/utils/errors'
 import activityService from '@/services/activityService'
 import { getImageUrl } from '@/utils/images'
 import type { ActivityType } from '@/types'
-import { BodyText, Label } from '@/components/ui/typography'
+import { BodyText, TextError } from '@/components/ui/typography'
 import ConfirmDeactivateModal from '@/components/common/confirm-deactivate-modal'
 import ActivityModalCreateEdit from '@/components/activity/activity-modal-create-edit'
 import { useActivityModals } from '@/hooks/useActivityModals'
@@ -140,128 +140,130 @@ export default function EditProfilePage() {
     <div className="min-h-screen bg-white">
       <Header onCreateActivity={handleCreateActivity} />
 
-      <main className="max-w-80 mx-auto py-10">
-        <button
-          onClick={() => navigate('/profile')}
-          className="mb-10 flex items-center gap-1.5 cursor-pointer"
-        >
-          <ChevronLeft size={20} />
-          <BodyText className="font-bold">Voltar para o perfil</BodyText>
-        </button>
+      <main className="max-w-7xl mx-auto px-6 space-y-14">
+        <div className="w-full sm:max-w-80 mx-auto py-10">
+          <button
+            onClick={() => navigate('/profile')}
+            className="mb-10 flex items-center gap-1.5 cursor-pointer"
+          >
+            <ChevronLeft size={20} />
+            <BodyText className="font-bold">Voltar para o perfil</BodyText>
+          </button>
 
-        {/* Avatar */}
-        <div className="w-max mx-auto relative">
-          <div className="w-48 h-48 rounded-full overflow-hidden bg-stroke flex items-center justify-center">
-            {avatarPreview ? (
-              <img src={avatarPreview} alt="Avatar" className="size-full object-cover" />
-            ) : (
-              <User size={64} className="text-hint" />
-            )}
+          {/* Avatar */}
+          <div className="w-max mx-auto relative">
+            <div className="w-48 h-48 rounded-full overflow-hidden bg-stroke flex items-center justify-center">
+              {avatarPreview ? (
+                <img src={avatarPreview} alt="Avatar" className="size-full object-cover" />
+              ) : (
+                <User size={64} className="text-hint" />
+              )}
+            </div>
+            <button
+              type="button"
+              onClick={() => fileInputRef.current?.click()}
+              disabled={avatarLoading}
+              className="absolute bottom-2 right-2 size-10 rounded-full bg-white shadow flex items-center justify-center cursor-pointer disabled:opacity-60"
+              aria-label="Alterar foto"
+            >
+              <Camera size={20} className="text-body" />
+            </button>
+            <input
+              ref={fileInputRef}
+              type="file"
+              accept="image/png,image/jpeg"
+              className="sr-only"
+              onChange={handleAvatarChange}
+            />
           </div>
+
+          {/* Form fields */}
+          <div className="space-y-4 mt-10 mb-6">
+            <FormField label="Nome completo *" error={errors.name}>
+              <Input
+                type="text"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                placeholder="Ex.: João Silva"
+                error={!!errors.name}
+              />
+            </FormField>
+
+            <FormField label="CPF">
+              <Input
+                type="text"
+                value={user?.cpf ?? ''}
+                disabled
+                placeholder="Ex.: 123.456.789-01"
+              />
+            </FormField>
+
+            <FormField label="E-mail *" error={errors.email}>
+              <Input
+                type="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="Ex.: joao@email.com"
+                error={!!errors.email}
+              />
+            </FormField>
+
+            <FormField label="Senha" error={errors.password}>
+              <PasswordInput
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                placeholder="Ex.: joao123"
+                error={!!errors.password}
+              />
+            </FormField>
+
+            <FormField label="Preferências">
+              <div className="p-1 flex overflow-x-auto gap-2">
+                {types.map((type) => (
+                  <CategoryBubble
+                    key={type.id}
+                    name={type.name}
+                    imageUrl={type.image ? getImageUrl(type.image) : undefined}
+                    selected={selectedPrefs.includes(type.id)}
+                    onClick={() => togglePref(type.id)}
+                    className="shrink-0"
+                  />
+                ))}
+              </div>
+            </FormField>
+          </div>
+
+          {error && <TextError className="text-danger mb-4">{error}</TextError>}
+
+          <div className="flex gap-1.5">
+            <Buttons
+              type="button"
+              onClick={handleSave}
+              disabled={saving}
+              className="flex-1"
+            >
+              {saving ? 'Salvando...' : 'Editar'}
+            </Buttons>
+            <Buttons
+              type="button"
+              variant="outline-neutral"
+              onClick={() => navigate('/profile')}
+              disabled={saving}
+              className="flex-1"
+            >
+              Cancelar
+            </Buttons>
+          </div>
+
           <button
             type="button"
-            onClick={() => fileInputRef.current?.click()}
-            disabled={avatarLoading}
-            className="absolute bottom-2 right-2 size-10 rounded-full bg-white shadow flex items-center justify-center cursor-pointer disabled:opacity-60"
-            aria-label="Alterar foto"
+            onClick={() => setShowDeactivate(true)}
+            className="h-12 p-3 mt-6 text-danger flex items-center justify-center gap-1 mx-auto cursor-pointer hover:opacity-80 transition-opacity"
           >
-            <Camera size={20} className="text-body" />
+            <Trash2 size={16} />
+            Desativar minha conta
           </button>
-          <input
-            ref={fileInputRef}
-            type="file"
-            accept="image/png,image/jpeg"
-            className="sr-only"
-            onChange={handleAvatarChange}
-          />
         </div>
-
-        {/* Form fields */}
-        <div className="space-y-4 mt-10 mb-6">
-          <FormField label="Nome completo *" error={errors.name}>
-            <Input
-              type="text"
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              placeholder="Ex.: João Silva"
-              error={!!errors.name}
-            />
-          </FormField>
-
-          <FormField label="CPF">
-            <Input
-              type="text"
-              value={user?.cpf ?? ''}
-              disabled
-              placeholder="Ex.: 123.456.789-01"
-            />
-          </FormField>
-
-          <FormField label="E-mail *" error={errors.email}>
-            <Input
-              type="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              placeholder="Ex.: joao@email.com"
-              error={!!errors.email}
-            />
-          </FormField>
-
-          <FormField label="Senha" error={errors.password}>
-            <PasswordInput
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              placeholder="Ex.: joao123"
-              error={!!errors.password}
-            />
-          </FormField>
-
-          <FormField label="Preferências">
-            <div className="p-1 flex overflow-x-auto gap-2">
-              {types.map((type) => (
-                <CategoryBubble
-                  key={type.id}
-                  name={type.name}
-                  imageUrl={type.image ? getImageUrl(type.image) : undefined}
-                  selected={selectedPrefs.includes(type.id)}
-                  onClick={() => togglePref(type.id)}
-                  className="shrink-0"
-                />
-              ))}
-            </div>
-          </FormField>
-        </div>
-
-        {error && <Label className="text-danger mb-4">{error}</Label>}
-
-        <div className="flex gap-1.5">
-          <Buttons
-            type="button"
-            onClick={handleSave}
-            disabled={saving}
-            className="flex-1"
-          >
-            {saving ? 'Salvando...' : 'Editar'}
-          </Buttons>
-          <Buttons
-            type="button"
-            variant="outline-neutral"
-            onClick={() => navigate('/profile')}
-            disabled={saving}
-            className="flex-1"
-          >
-            Cancelar
-          </Buttons>
-        </div>
-
-        <button
-          type="button"
-          onClick={() => setShowDeactivate(true)}
-          className="h-12 p-3 mt-6 text-danger flex items-center justify-center gap-1 mx-auto cursor-pointer hover:opacity-80 transition-opacity"
-        >
-          <Trash2 size={16} />
-          Desativar minha conta
-        </button>
       </main>
 
       {showDeactivate && (
