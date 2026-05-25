@@ -39,7 +39,10 @@ export default function ActivityModalCreateEdit({
   const [description, setDescription] = useState(initialActivity?.description ?? '')
   const [scheduledDate, setScheduledDate] = useState(() => {
     if (initialActivity?.scheduledDate) {
-      return new Date(initialActivity.scheduledDate).toISOString().slice(0, 16)
+      //return new Date(initialActivity.scheduledDate).toISOString().slice(0, 16)
+      const date = new Date(initialActivity.scheduledDate)
+      const offsetMs = date.getTimezoneOffset() * 60 * 1000
+      return new Date(date.getTime() - offsetMs).toISOString().slice(0, 16)
     }
     return ''
   })
