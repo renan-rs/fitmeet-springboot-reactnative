@@ -45,13 +45,20 @@ export default function RegisterPage() {
 
   function validate(): FormErrors {
     const errors: FormErrors = {}
+
     if (!name.trim()) errors.name = 'Nome é obrigatório'
+    else if (!/^[a-zA-ZÀ-ÿ\s\-.]+$/.test(name.trim())) errors.name = 'Nome deve conter apenas letras, espaço, hífen ou ponto'
+    else if (/(.)\1{2,}/i.test(name.trim())) errors.name = 'Nome não pode ter 3 ou mais letras iguais seguidas'
+
     if (!cpf) errors.cpf = 'CPF é obrigatório'
     else if (!isValidCPF(cpf)) errors.cpf = 'CPF inválido'
+
     if (!email) errors.email = 'E-mail é obrigatório'
     else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) errors.email = 'Formato de e-mail inválido'
+
     if (!password.trim()) errors.password = 'Senha é obrigatória'
     else if (password.trim().length < 6) errors.password = 'Senha deve ter pelo menos 6 caracteres'
+    
     return errors
   }
 
