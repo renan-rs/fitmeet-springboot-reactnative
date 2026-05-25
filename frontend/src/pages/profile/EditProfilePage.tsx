@@ -70,9 +70,14 @@ export default function EditProfilePage() {
   function validate(): boolean {
     const errs: { name?: string; email?: string; password?: string } = {}
     if (!name.trim()) errs.name = 'Nome é obrigatório'
+    else if (!/^[a-zA-ZÀ-ÿ\s\-.]+$/.test(name.trim())) errs.name = 'Nome deve conter apenas letras, espaço, hífen ou ponto'
+    else if (/(.)\1{2,}/i.test(name.trim())) errs.name = 'Nome não pode ter 3 ou mais letras iguais seguidas'
+
     if (!email.trim()) errs.email = 'E-mail é obrigatório'
     else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) errs.email = 'Formato de e-mail inválido'
+
     if (password && password.trim().length < 6) errs.password = 'Senha deve ter pelo menos 6 caracteres'
+
     setErrors(errs)
     return Object.keys(errs).length === 0
   }
