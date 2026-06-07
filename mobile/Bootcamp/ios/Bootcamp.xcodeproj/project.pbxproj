@@ -11,6 +11,11 @@
 		13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB51A68108700A75B9A /* Images.xcassets */; };
 		761780ED2CA45674006654EE /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 761780EC2CA45674006654EE /* AppDelegate.swift */; };
 		81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */; };
+		0700B34F876740A8ADE71B0F /* BebasNeue.ttf in Resources */ = {isa = PBXBuildFile; fileRef = BE1ED025B1D44AFEAB35A0F1 /* BebasNeue.ttf */; };
+		7DAE1905A3FC4FDDBE1C3FE3 /* DMSans-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 4CEB361C493F4D3486DA7971 /* DMSans-Bold.ttf */; };
+		6D9F8A2CD7E349E7B637FF22 /* DMSans-Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 8645CB276CF34A7488E8D8F6 /* DMSans-Medium.ttf */; };
+		317DB2C52E9E475196650D55 /* DMSans-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 037A872E726A48059FDC2F62 /* DMSans-Regular.ttf */; };
+		29B5FC92195C41F79A3A83BB /* DMSans-SemiBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 9CC3674A64F541698F3BB69D /* DMSans-SemiBold.ttf */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -24,6 +29,11 @@
 		761780EC2CA45674006654EE /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AppDelegate.swift; path = Bootcamp/AppDelegate.swift; sourceTree = "<group>"; };
 		81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = LaunchScreen.storyboard; path = Bootcamp/LaunchScreen.storyboard; sourceTree = "<group>"; };
 		ED297162215061F000B7C4FE /* JavaScriptCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = JavaScriptCore.framework; path = System/Library/Frameworks/JavaScriptCore.framework; sourceTree = SDKROOT; };
+		BE1ED025B1D44AFEAB35A0F1 /* BebasNeue.ttf */ = {isa = PBXFileReference; name = "BebasNeue.ttf"; path = "../assets/fonts/BebasNeue.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		4CEB361C493F4D3486DA7971 /* DMSans-Bold.ttf */ = {isa = PBXFileReference; name = "DMSans-Bold.ttf"; path = "../assets/fonts/DMSans-Bold.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		8645CB276CF34A7488E8D8F6 /* DMSans-Medium.ttf */ = {isa = PBXFileReference; name = "DMSans-Medium.ttf"; path = "../assets/fonts/DMSans-Medium.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		037A872E726A48059FDC2F62 /* DMSans-Regular.ttf */ = {isa = PBXFileReference; name = "DMSans-Regular.ttf"; path = "../assets/fonts/DMSans-Regular.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		9CC3674A64F541698F3BB69D /* DMSans-SemiBold.ttf */ = {isa = PBXFileReference; name = "DMSans-SemiBold.ttf"; path = "../assets/fonts/DMSans-SemiBold.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -74,6 +84,7 @@
 				83CBBA001A601CBA00E9B192 /* Products */,
 				2D16E6871FA4F8E400B85C8A /* Frameworks */,
 				BBD78D7AC51CEA395F1C20DB /* Pods */,
+				D78FC391383A4D5A9E603C63 /* Resources */,
 			);
 			indentWidth = 2;
 			sourceTree = "<group>";
@@ -96,6 +107,19 @@
 			);
 			path = Pods;
 			sourceTree = "<group>";
+		};
+		D78FC391383A4D5A9E603C63 /* Resources */ = {
+			isa = "PBXGroup";
+			children = (
+				BE1ED025B1D44AFEAB35A0F1 /* BebasNeue.ttf */,
+				4CEB361C493F4D3486DA7971 /* DMSans-Bold.ttf */,
+				8645CB276CF34A7488E8D8F6 /* DMSans-Medium.ttf */,
+				037A872E726A48059FDC2F62 /* DMSans-Regular.ttf */,
+				9CC3674A64F541698F3BB69D /* DMSans-SemiBold.ttf */,
+			);
+			name = Resources;
+			sourceTree = "<group>";
+			path = "";
 		};
 /* End PBXGroup section */
 
@@ -159,6 +183,11 @@
 			files = (
 				81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */,
 				13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */,
+				0700B34F876740A8ADE71B0F /* BebasNeue.ttf in Resources */,
+				7DAE1905A3FC4FDDBE1C3FE3 /* DMSans-Bold.ttf in Resources */,
+				6D9F8A2CD7E349E7B637FF22 /* DMSans-Medium.ttf in Resources */,
+				317DB2C52E9E475196650D55 /* DMSans-Regular.ttf in Resources */,
+				29B5FC92195C41F79A3A83BB /* DMSans-SemiBold.ttf in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
