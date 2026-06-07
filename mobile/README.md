@@ -1,1 +1,1 @@
-# ALLctivities — Mobile
+# FITMeet — Mobile - React native
