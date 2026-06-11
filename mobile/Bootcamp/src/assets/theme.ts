@@ -9,7 +9,8 @@ export const colors = {
   textHint: '#A1A1A1',
   border: '#D4D4D4',
   danger: '#E7000B',
-  surface: 'rgba(105, 105, 105, 0.15)'
+  surface: 'rgba(105, 105, 105, 0.15)',
+  inputBorder: '#E5E5E5'
 }
 
 // 2. Typography

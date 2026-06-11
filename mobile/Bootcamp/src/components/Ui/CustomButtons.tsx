@@ -2,31 +2,43 @@ import { ButtonProps, Pressable, PressableProps, StyleSheet, Text } from 'react-
 import React from 'react'
 import { colors, typography } from '../../assets/theme'
 import { Icon } from 'phosphor-react-native'
+import { BodyText } from './Typography'
 
 interface CustomButtonProps extends PressableProps{
     title?: string
     icon?: Icon
 }
 
-export function ButtonDefault({title, icon: Icon, ...rest}: CustomButtonProps) {
+export function ButtonDefault({title, icon: Icon, style, ...rest}: CustomButtonProps) {
   return (
     <Pressable
-        style={styles.buttonContainer}
+        style={({pressed}) => [
+            styles.buttonContainer, 
+            {...style}, 
+            pressed && styles.buttonPressed
+        ]}
         {...rest}
     >
-        {Icon && <Icon size={18} />}
-        <Text style={typography.buttonText}>
+        {Icon && <Icon size={18} color={colors.white}/>}
+        <BodyText style={[typography.buttonText, {color: colors.white}]}>
             {title}
-        </Text>
+        </BodyText>
     </Pressable>
   )
 }
 
 const styles = StyleSheet.create({
     buttonContainer: {
+        flexDirection:'row',
+        height:44,
+        justifyContent:'center',
+        alignItems: 'center',
         backgroundColor: colors.brand,
         paddingHorizontal: 12,
         gap: 6,
         borderRadius:4,
+    },
+    buttonPressed: {
+        opacity: 0.7
     }
 })
