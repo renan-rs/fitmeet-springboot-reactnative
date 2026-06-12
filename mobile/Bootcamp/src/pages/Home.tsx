@@ -8,13 +8,13 @@ import Toast from 'react-native-toast-message';
 
 import { HomeStackParamList } from '../routes/types';
 
-import { Activity, ActivityType, UserProfile } from '../types';
+import { Activity, ActivityType } from '../types';
 import { getActivities, getTypes } from '../services/activityService';
-import { getProfile } from '../services/userService';
 import { resolveImageUrl } from '../utils/resolveImageUrl';
 import { colors } from '../assets/theme';
 
 import HomeHeader from '../components/Layout/Header';
+import useAppContext from '../hooks/useAppContext';
 import ActivityLargeCard from '../components/Activity/ActivityLargeCard';
 import ActivityTypeBubble from '../components/Ui/ActivityTypeBubble';
 import FloatingButton from '../components/Ui/FloatingButton';
@@ -27,7 +27,7 @@ type HomeNav = StackNavigationProp<HomeStackParamList, 'Home'>;
 
 export default function Home() {
   const navigation = useNavigation<HomeNav>();
-  const [profile, setProfile] = useState<UserProfile | null>(null);
+  const { auth } = useAppContext();
   const [activities, setActivities] = useState<Activity[]>([]);
   const [types, setTypes] = useState<ActivityType[]>([]);
   const [loading, setLoading] = useState(true);
@@ -38,19 +38,12 @@ export default function Home() {
 
   async function loadData() {
     try {
-      const [activitiesData, typesData, profileData] = await Promise.all([
+      const [activitiesData, typesData] = await Promise.all([
         getActivities({ page: 1, pageSize: 2 }),
         getTypes(),
-        getProfile(),
       ]);
       setActivities(activitiesData.activities);
       setTypes(typesData);
-      setProfile(profileData);
-      Toast.show({
-        type: 'success',
-        text1: 'Login realizado com sucesso!',
-        text2: `Bem-vindo de volta, ${profileData.name}! 🏋️`,
-      });
     } catch {
       Toast.show({
         type: 'error',
@@ -64,7 +57,7 @@ export default function Home() {
 
   return (
     <View style={styles.container}>
-      <HomeHeader profile={profile} onPressProfile={() => navigation.navigate('Profile')} />
+      <HomeHeader profile={auth.user} onPressProfile={() => navigation.navigate('Profile')} />
 
       <FlatList
         data={activities}

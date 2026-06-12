@@ -27,6 +27,25 @@ export function ButtonDefault({title, icon: Icon, style, ...rest}: CustomButtonP
   )
 }
 
+export function ButtonTransparent({title, icon: Icon, style, ...rest}: CustomButtonProps) {
+  return (
+    <Pressable
+        style={({pressed}) => [
+            styles.buttonContainer, 
+            styles.buttonTransparent,
+            {...style}, 
+            pressed && styles.buttonPressed
+        ]}
+        {...rest}
+    >
+        {Icon && <Icon size={18} color={colors.white}/>}
+        <BodyText style={[typography.buttonText, {color: colors.textDisplay}]}>
+            {title}
+        </BodyText>
+    </Pressable>
+  )
+}
+
 const styles = StyleSheet.create({
     buttonContainer: {
         flexDirection:'row',
@@ -37,6 +56,9 @@ const styles = StyleSheet.create({
         paddingHorizontal: 12,
         gap: 6,
         borderRadius:4,
+    },
+    buttonTransparent:{
+        backgroundColor:'transparent'
     },
     buttonPressed: {
         opacity: 0.7

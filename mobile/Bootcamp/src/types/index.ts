@@ -35,6 +35,12 @@ export interface UserProfile {
   achievements: Achievement[]
 }
 
+export interface UserPreference {
+  typeId: string
+  typeName: string
+  typeDescription: string
+}
+
 // ─── Activity ─────────────────────────────────────────────────────────────────
 
 export type SubscriptionStatus = 'WAITING' | 'APPROVED' | 'REJECTED'

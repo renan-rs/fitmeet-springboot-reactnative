@@ -5,12 +5,13 @@ import {
 } from 'react-native';
 import { FlatList } from 'react-native-gesture-handler';
 import { useNavigation } from '@react-navigation/native';
+import { StackNavigationProp } from '@react-navigation/stack';
+import { HomeStackParamList } from '../routes/types';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { CaretLeftIcon, MedalIcon, NotePencilIcon, SignOutIcon, Trophy, TrophyIcon } from 'phosphor-react-native';
 import Toast from 'react-native-toast-message';
 
-import { UserProfile, Activity } from '../types';
-import { getProfile } from '../services/userService';
+import { Activity } from '../types';
 import { getCreatorActivities, getParticipantActivities } from '../services/activityService';
 import { resolveImageUrl } from '../utils/resolveImageUrl';
 import useAppContext from '../hooks/useAppContext';
@@ -31,12 +32,12 @@ const HEADER_TITLE_ICONS_WIDTH = 64;
 type ProfileSection = { title: string; data: Activity[] };
 
 export default function Profile() {
-  const navigation = useNavigation();
+  const navigation = useNavigation<StackNavigationProp<HomeStackParamList, 'Profile'>>();
   const insets = useSafeAreaInsets();
   const { width: screenWidth } = useWindowDimensions();
   const { auth } = useAppContext();
 
-  const [profile, setProfile] = useState<UserProfile | null>(null);
+  const profile = auth.user;
   const [myActivities, setMyActivities] = useState<Activity[]>([]);
   const [history, setHistory] = useState<Activity[]>([]);
   const [loading, setLoading] = useState(true);
@@ -60,12 +61,10 @@ export default function Profile() {
 
   async function loadData() {
     try {
-      const [profileData, myActs, histActs] = await Promise.all([
-        getProfile(),
+      const [myActs, histActs] = await Promise.all([
         getCreatorActivities({ page: 1, pageSize: 50 }),
         getParticipantActivities({ page: 1, pageSize: 50 }),
       ]);
-      setProfile(profileData);
       setMyActivities(myActs.activities);
       setHistory(histActs.activities);
     } catch {
@@ -165,7 +164,7 @@ export default function Profile() {
             <Title style={styles.headerTitle}>Perfil</Title>
 
             <View style={styles.sideRight}>
-              <Pressable onPress={() => { /* TODO: Editar Perfil */ }} hitSlop={8}>
+              <Pressable onPress={() => navigation.navigate('EditProfile')} hitSlop={8}>
                 <NotePencilIcon size={24} color='#000' />
               </Pressable>
               <Pressable onPress={() => auth.logout()} hitSlop={8}>
@@ -247,7 +246,7 @@ const styles = StyleSheet.create({
 
   // ── Header ───────────────────────────────────────────────────────────────
   headerContainer:{
-    
+    gap:2
   },
   greenHeader: {
     backgroundColor: colors.brand,
@@ -276,7 +275,6 @@ const styles = StyleSheet.create({
   },
   headerTitle: {
     flex: 1,
-    color: '#000',
     textAlign: 'center',
   },
   avatar: {

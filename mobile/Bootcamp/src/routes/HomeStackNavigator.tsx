@@ -3,6 +3,7 @@ import { createStackNavigator } from '@react-navigation/stack'
 import { HomeStackParamList } from './types'
 import Home from '../pages/Home';
 import Profile from '../pages/Profile';
+import EditProfile from '../pages/EditProfile';
 
 
 const Stack = createStackNavigator<HomeStackParamList>();
@@ -12,6 +13,7 @@ export default function HomeStackNavigator() {
     <Stack.Navigator initialRouteName='Home' screenOptions={{headerShown: false}}>
         <Stack.Screen name="Home" component={Home} />
         <Stack.Screen name="Profile" component={Profile} />
+        <Stack.Screen name="EditProfile" component={EditProfile} />
     </Stack.Navigator>
   )
 }

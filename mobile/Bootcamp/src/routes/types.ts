@@ -7,6 +7,7 @@ export type AppStackParamList = {
 export type HomeStackParamList = {
     Home: undefined;
     Profile: undefined;
+    EditProfile: undefined;
 }
 
 export type LoginStackParamList = {
