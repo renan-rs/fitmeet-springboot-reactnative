@@ -6,17 +6,12 @@ export type AppStackParamList = {
 
 export type HomeStackParamList = {
     Home: undefined;
-    Produtos: undefined;
-    DetalhesProduto: {productId: number};
-    Modal: undefined;
-    DatePicker: undefined;
-    Galeria: undefined;
-    Mapa: undefined;
+    Profile: undefined;
 }
 
 export type LoginStackParamList = {
     Login: undefined;
-    //SignUp: undefined;
+    SignUp: undefined;
 }
 
 export type RootStackParamList = {

@@ -1,49 +1,101 @@
-import { Pressable, StyleSheet, Text, View } from "react-native";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { colors } from "../../assets/theme";
-import AppContext from "../../contexts/AppContext";
-import { useEffect } from "react";
-import Toast from "react-native-toast-message";
-import { AppState } from "../../contexts/state";
+import React from 'react';
+import { View, Text, Image, StyleSheet, Pressable } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { StarIcon } from 'phosphor-react-native';
+import { colors } from '../../assets/theme';
+import { UserProfile } from '../../types';
+import { resolveImageUrl } from '../../utils/resolveImageUrl';
 
+const avatarPlaceholder = require('../../assets/images/profile_temp.jpg');
 
-export default function CustomHeader() {
+interface HomeHeaderProps {
+  profile: UserProfile | null;
+  onPressProfile?: () => void;
+}
+
+export default function HomeHeader({ profile, onPressProfile }: HomeHeaderProps) {
   const insets = useSafeAreaInsets();
 
+  const resolvedAvatar = resolveImageUrl(profile?.avatar);
+  const avatarSource = resolvedAvatar ? { uri: resolvedAvatar } : avatarPlaceholder;
+
   return (
-    <View style={[
-      styles.headerBackground, 
-      { paddingTop: insets.top } // Extends background to top, pads content
-    ]}>
-      <View style={styles.headerContent}>
-        <Text style={styles.headerTitle}>Header</Text>
-      </View>
-      <Pressable
-          style={{width:100, height:44, borderWidth: 1, borderColor: '#000'}}
-      >
-          <Text>
-              Logout
+    <View style={[styles.container, { paddingTop: insets.top }]}>
+      <View style={styles.content}>
+        <View style={styles.greetings}>
+          <Text style={styles.greetingSmall}>Olá, Seja Bem Vindo</Text>
+          <Text style={styles.greetingName} numberOfLines={1}>
+            {profile?.name ?? '...'} !
           </Text>
-      </Pressable>
+        </View>
+
+        <Pressable style={styles.rightGroup} onPress={onPressProfile}>
+          <View style={styles.levelBadge}>
+            <StarIcon size={14} color='gold' weight="fill" />
+            <Text style={styles.levelText}>{profile?.level ?? '-'}</Text>
+          </View>
+          <Image source={avatarSource} style={styles.avatar} />
+        </Pressable>
+      </View>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-    headerBackground: {
-      height:137,
-      backgroundColor: colors.brand, // The background color extending under the status bar
-      borderBottomLeftRadius:32,
-      borderBottomRightRadius:32
-    },
-    headerContent: {
-      height: 56, // Standard header action area height
-      justifyContent: 'center',
-      alignItems: 'center',
-    },
-    headerTitle: {
-      color: '#fff',
-      fontSize: 18,
-      fontWeight: 'bold',
-    },
+  container: {
+    backgroundColor: colors.brand,
+    borderBottomLeftRadius: 24,
+    borderBottomRightRadius: 24,
+  },
+  content: {
+    height: 100,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    paddingHorizontal: 25,
+  },
+  greetings: {
+    flex: 1,
+    flexDirection: 'column',
+    gap: 2,
+    marginRight: 12,
+  },
+  greetingSmall: {
+    color: colors.white,
+    fontFamily: 'DMSans-Regular',
+    fontSize: 15,
+  },
+  greetingName: {
+    color: colors.white,
+    fontFamily: 'DMSans-Regular',
+    fontSize: 30,
+    lineHeight: 36,
+  },
+  rightGroup: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+  },
+  levelBadge: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    borderWidth: 1,
+    borderColor: colors.white,
+    borderRadius: 5,
+    paddingHorizontal: 12,
+    paddingVertical: 8,
+    height: 33,
+  },
+  levelText: {
+    color: colors.white,
+    fontFamily: 'BebasNeue',
+    fontSize: 14,
+    lineHeight: 17,
+  },
+  avatar: {
+    width: 58,
+    height: 58,
+    borderRadius: 29,
+  },
 });

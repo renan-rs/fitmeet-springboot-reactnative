@@ -2,10 +2,9 @@ import { AppState } from "./state";
 
 
 export enum ActionType {
-    INCREMENT = 'INCREMENT',
-    DECREMENT = 'DECREMENT',
     LOGIN = 'LOGIN',
-    LOGOUT = 'LOGOUT'
+    LOGOUT = 'LOGOUT',
+    SET_USER = 'SET_USER',
 }
 
 type Action = {
@@ -15,14 +14,6 @@ type Action = {
 
 export const reducer = (state: AppState, action: Action): AppState => {
     switch(action.type){
-        case ActionType.INCREMENT:
-            return {
-                ...state,
-                count: {
-                    ...state.count,
-                    xp: state.count.xp + 1
-                }
-            };
         case ActionType.LOGIN:
             return {
                 ...state,
@@ -41,6 +32,14 @@ export const reducer = (state: AppState, action: Action): AppState => {
                     user: null,
                     token: null,
                     isAuthenticated: false,
+                }
+            };
+        case ActionType.SET_USER:
+            return {
+                ...state,
+                auth: {
+                    ...state.auth,
+                    user: action.payload.user,
                 }
             };
         default:

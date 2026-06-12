@@ -1,5 +1,5 @@
-import { StyleSheet, Pressable, PressableProps, ImageSourcePropType, Image, View } from 'react-native'
-import React, { useState } from 'react'
+import { StyleSheet, Pressable, PressableProps, ImageSourcePropType, Image } from 'react-native'
+import React from 'react'
 import { LabelText } from './Typography'
 import { colors } from '../../assets/theme'
 

@@ -1,6 +1,6 @@
-import { View, Text, PressableProps, StyleSheet, Pressable } from 'react-native'
+import { PressableProps, StyleSheet, Pressable } from 'react-native'
 import React from 'react'
-import { Icon, PlusIcon } from 'phosphor-react-native'
+import { Icon } from 'phosphor-react-native'
 import { colors } from '../../assets/theme'
 
 interface CustomButtonProps extends PressableProps{

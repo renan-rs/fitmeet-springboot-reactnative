@@ -1,7 +1,6 @@
-import { StyleSheet, Pressable, PressableProps, ImageSourcePropType, Image, View, ViewProps } from 'react-native'
-import React, { useState } from 'react'
+import { StyleSheet, ImageSourcePropType, Image, View, ViewProps } from 'react-native'
+import React from 'react'
 import { LabelText, SmallText } from './Typography'
-import { colors } from '../../assets/theme'
 
 interface ParticipantBubbleProps extends ViewProps{
     name: string

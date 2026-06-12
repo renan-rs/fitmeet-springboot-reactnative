@@ -101,6 +101,9 @@ export const Input = {
 }
 
 const styles = StyleSheet.create({
+    label: {
+
+    },
     labelError: {
         color: colors.danger
     },

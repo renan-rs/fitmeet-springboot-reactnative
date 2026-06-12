@@ -1,17 +1,15 @@
-import { View, StyleSheet, Image, Pressable, Text } from 'react-native'
+import { View, StyleSheet, Image, Pressable } from 'react-native'
 import React, { useState } from 'react'
-import { SafeAreaView } from 'react-native-safe-area-context';
-import { BodyText, Title } from '../components/Ui/Typography';
+import { useNavigation } from '@react-navigation/native';
+import { StackNavigationProp } from '@react-navigation/stack';
+import { BodyText, Title, SmallText } from '../components/Ui/Typography';
 import { Input } from '../components/Ui/Input';
-import { typography } from '../assets/theme';
 import { ButtonDefault } from '../components/Ui/CustomButtons';
-import { AddressBookIcon } from 'phosphor-react-native';
 import Toast from 'react-native-toast-message';
-import { LoginRequestBody } from '../types/LoginRequestBody';
-import api, { getHeaders } from '../api/api';
-import { Axios, AxiosError } from 'axios';
+import { AxiosError } from 'axios';
 import FormScreenContainer from '../components/Layout/FormScreenContainer';
 import useAppContext from '../hooks/useAppContext';
+import { LoginStackParamList } from '../routes/types';
 
 const logo = require('../assets/images/logo.png');
 
@@ -23,7 +21,8 @@ export default function Login() {
     const [password, setPassword] = useState('');
     const [passwordError, setPasswordError] = useState(false);
 
-    const { auth: { login, user } } = useAppContext();
+    const navigation = useNavigation<StackNavigationProp<LoginStackParamList>>();
+    const { auth: { login } } = useAppContext();
 
     function validateForm(){
         let isValid = true;
@@ -112,11 +111,15 @@ export default function Login() {
                     </Input.ErrorMessage>
                 </Input.Root>
                 
-                <ButtonDefault 
-                    title='Entrar' 
+                <ButtonDefault
+                    title='Entrar'
                     style={styles.authButton}
                     onPress={handleLogin}
                 />
+
+                <Pressable onPress={() => navigation.navigate('SignUp')}>
+                    <SmallText style={styles.signUpLink}>Ainda não tem uma conta? Cadastre-se</SmallText>
+                </Pressable>
             </View>
         </View>
     </FormScreenContainer>
@@ -145,8 +148,11 @@ const styles = StyleSheet.create({
         gap: 16
     },
     authButton: {
-        width:'85%', 
-        alignSelf:'center', 
+        width:'85%',
+        alignSelf:'center',
         marginTop:35
+    },
+    signUpLink: {
+        textAlign: 'center',
     }
 });
