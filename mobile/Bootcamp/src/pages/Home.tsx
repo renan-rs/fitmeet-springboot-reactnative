@@ -80,6 +80,7 @@ export default function Home() {
               title={item.title}
               scheduledDate={item.scheduledDate}
               participantCount={item.participantCount}
+              onPress={() => navigation.navigate('ActivityDetail', { activity: item })}
             />
           </View>
         )}

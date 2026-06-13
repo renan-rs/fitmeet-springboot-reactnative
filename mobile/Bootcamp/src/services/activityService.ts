@@ -1,5 +1,5 @@
 import api from '../api/api';
-import { Activity, ActivityType, PaginatedActivities } from '../types';
+import { Activity, ActivityType, PaginatedActivities, Participant } from '../types';
 
 interface GetActivitiesParams {
   page?: number;
@@ -17,6 +17,31 @@ export async function getActivities(params?: GetActivitiesParams): Promise<Pagin
 export async function getTypes(): Promise<ActivityType[]> {
   const { data } = await api.get<ActivityType[]>('/activities/types');
   return data;
+}
+
+export async function getActivityParticipants(id: string): Promise<Participant[]> {
+  const { data } = await api.get<Participant[]>(`/activities/${id}/participants`);
+  return data;
+}
+
+export async function subscribeActivity(id: string): Promise<void> {
+  await api.post(`/activities/${id}/subscribe`);
+}
+
+export async function unsubscribeActivity(id: string): Promise<void> {
+  await api.delete(`/activities/${id}/unsubscribe`);
+}
+
+export async function approveParticipant(id: string, participantId: string, approved: boolean): Promise<void> {
+  await api.put(`/activities/${id}/approve`, { participantId, approved });
+}
+
+export async function checkIn(id: string, confirmationCode: string): Promise<void> {
+  await api.put(`/activities/${id}/check-in`, { confirmationCode });
+}
+
+export async function concludeActivity(id: string): Promise<void> {
+  await api.put(`/activities/${id}/conclude`);
 }
 
 export async function getCreatorActivities(params?: { page?: number; pageSize?: number }): Promise<PaginatedActivities> {

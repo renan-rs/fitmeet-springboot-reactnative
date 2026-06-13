@@ -1,4 +1,5 @@
 import { NavigatorScreenParams } from "@react-navigation/native";
+import { Activity } from "../types";
 
 export type AppStackParamList = {
     HomeStack: NavigatorScreenParams<HomeStackParamList>;
@@ -9,6 +10,9 @@ export type HomeStackParamList = {
     Profile: undefined;
     EditProfile: undefined;
     CategoryActivities: { typeId: string };
+    ActivityDetail: { activity: Activity };
+    CreateActivity: undefined;
+    EditActivity: { activityId: string };
 }
 
 export type LoginStackParamList = {
