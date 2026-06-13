@@ -1,17 +1,12 @@
 import React, { useEffect, useState } from 'react';
 import {
-  View, StyleSheet, Image, ScrollView, Pressable, Text,
+  View, StyleSheet, ScrollView, Pressable, Text,
   ActivityIndicator, Platform, KeyboardAvoidingView,
 } from 'react-native';
 import MapView, { Marker } from 'react-native-maps';
 import { useNavigation, useRoute, RouteProp } from '@react-navigation/native';
 import { StackNavigationProp } from '@react-navigation/stack';
-import {
-  CalendarBlankIcon, UserIcon, LockIcon, GlobeIcon,
-  CheckIcon, XIcon, CaretLeftIcon,
-  CalendarDotsIcon,
-  UsersThreeIcon,
-} from 'phosphor-react-native';
+import { CheckIcon, XIcon } from 'phosphor-react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Toast from 'react-native-toast-message';
 
@@ -32,6 +27,7 @@ import { ButtonDefault } from '../components/Ui/CustomButtons';
 import { BodyText, SmallText } from '../components/Ui/Typography';
 import ParticipantBubble from '../components/Ui/ParticipantBubble';
 import { Input } from '../components/Ui/Input';
+import HeroHeader from '../components/Layout/HeroHeader';
 
 const activityPlaceholder = require('../assets/images/activity_placeholder.jpg');
 const profilePlaceholder = require('../assets/images/profile_temp.jpg');
@@ -232,43 +228,13 @@ export default function ActivityDetail() {
   return (
     <View style={styles.container}>
       {/* Hero image com botão voltar */}
-      <View style={styles.heroContainer}>
-        <Image
-          source={imageUri ? { uri: imageUri } : activityPlaceholder}
-          style={styles.heroImage}
-          resizeMode="cover"
-        />
-        <Pressable
-          onPress={() => navigation.goBack()}
-          style={[styles.backButton, { top: insets.top + 12 }]}
-          hitSlop={8}
-        >
-          <CaretLeftIcon size={22} color={colors.white} />
-        </Pressable>
-        {/* Meta row: data | privacidade | participantes */}
-        <View style={[styles.metaRow, {}]}>
-          <View style={styles.metaItem}>
-            <CalendarDotsIcon size={15} color={colors.brand} />
-            <SmallText>{formattedDate}</SmallText>
-          </View>
-          <SmallText>|</SmallText>
-          <View style={styles.metaItem}>
-            {activity.private ? (
-              <LockIcon size={15} color={colors.brand} />
-            ) : (
-              <GlobeIcon size={15} color={colors.brand} />
-            )}
-            <SmallText>
-              {activity.private ? 'Privado' : 'Público'}
-            </SmallText>
-          </View>
-          <SmallText>|</SmallText>
-          <View style={styles.metaItem}>
-            <UsersThreeIcon size={15} color={colors.brand} />
-            <SmallText>{participantCount}</SmallText>
-          </View>
-        </View>
-      </View>
+      <HeroHeader 
+        isPrivate={activity.private}
+        imageUrl={imageUri}
+        formattedDate={formattedDate}
+        participantCount={participantCount}
+        onBack={navigation.goBack}
+      />
 
       <ScrollView
         style={styles.scroll}
@@ -413,28 +379,6 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: colors.white,
   },
-
-  // ── Hero image ────────────────────────────────────────────────────────────
-  heroContainer: {
-    width: '100%',
-    height: 240,
-  },
-  heroImage: {
-    width: '100%',
-    height: '100%',
-    backgroundColor: colors.surface,
-  },
-  backButton: {
-    position: 'absolute',
-    left: 16,
-    width: 36,
-    height: 36,
-    borderRadius: 18,
-    backgroundColor: 'rgba(0,0,0,0.35)',
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-
   // ── Scroll ────────────────────────────────────────────────────────────────
   scroll: {
     flex: 1,
@@ -442,26 +386,6 @@ const styles = StyleSheet.create({
   scrollContent: {
     paddingTop:40,
     paddingBottom: 8,
-  },
-
-  // ── Meta row ──────────────────────────────────────────────────────────────
-  metaRow: {
-    flexDirection: 'row',
-    gap: 12,
-    paddingHorizontal: 16,
-    paddingVertical: 16,
-    position:'absolute', 
-    height:44, 
-    bottom:-1, 
-    alignSelf:'center', 
-    justifyContent:'center', 
-    backgroundColor:'white', 
-    borderTopLeftRadius:12, 
-    borderTopRightRadius:12
-  },
-  metaItem: {
-    flexDirection:'row',
-    gap:6
   },
   // ── Código de confirmação (criador) ───────────────────────────────────────
   confirmationBox: {
@@ -520,7 +444,7 @@ const styles = StyleSheet.create({
   map: {
     width: '100%',
     height: 220,
-    borderRadius: 10,
+    borderRadius: 20,
     overflow: 'hidden',
   },
 
