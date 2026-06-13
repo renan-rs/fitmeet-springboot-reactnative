@@ -1,5 +1,5 @@
 import api from '../api/api';
-import { ActivityType, PaginatedActivities } from '../types';
+import { Activity, ActivityType, PaginatedActivities } from '../types';
 
 interface GetActivitiesParams {
   page?: number;
@@ -24,7 +24,17 @@ export async function getCreatorActivities(params?: { page?: number; pageSize?: 
   return data;
 }
 
+export async function getCreatorActivitiesAll(): Promise<Activity[]> {
+  const { data } = await api.get<Activity[]>('/activities/user/creator/all');
+  return data;
+}
+
 export async function getParticipantActivities(params?: { page?: number; pageSize?: number }): Promise<PaginatedActivities> {
   const { data } = await api.get<PaginatedActivities>('/activities/user/participant', { params });
+  return data;
+}
+
+export async function getParticipantActivitiesAll(): Promise<Activity[]> {
+  const { data } = await api.get<Activity[]>('/activities/user/participant/all');
   return data;
 }

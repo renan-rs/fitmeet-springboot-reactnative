@@ -19,7 +19,7 @@ export interface LoginResponse {
 // ─── User ─────────────────────────────────────────────────────────────────────
 
 export interface Achievement {
-  id: string
+  id?: string
   name: string
   criterion: string
 }

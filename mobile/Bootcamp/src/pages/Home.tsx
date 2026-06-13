@@ -102,7 +102,7 @@ export default function Home() {
                 <ActivityTypeBubble
                   imageSource={resolveImageUrl(item.image) ? { uri: resolveImageUrl(item.image) } : activityTypePlaceholder }
                   title={item.name}
-                  onPress={() => { /* TODO: navegar para atividades por categoria */ }}
+                  onPress={() => navigation.navigate('CategoryActivities', { typeId: item.id })}
                 />
               )}
               ItemSeparatorComponent={() => <View style={styles.typesSeparator} />}

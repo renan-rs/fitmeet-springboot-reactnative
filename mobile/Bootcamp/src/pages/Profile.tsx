@@ -1,14 +1,14 @@
 import React, { useEffect, useState } from 'react';
 import {
-  View, StyleSheet, Image, Pressable, SectionList, ScrollView,
-  useWindowDimensions, ActivityIndicator,
+  View, StyleSheet, Image, Pressable, SectionList, ScrollView, 
+  FlatList, useWindowDimensions, ActivityIndicator,
 } from 'react-native';
-import { FlatList } from 'react-native-gesture-handler';
+//import { ScrollView as GHScrollView } from 'react-native-gesture-handler';
 import { useNavigation } from '@react-navigation/native';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { HomeStackParamList } from '../routes/types';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { CaretLeftIcon, MedalIcon, NotePencilIcon, SignOutIcon, Trophy, TrophyIcon } from 'phosphor-react-native';
+import { CaretLeftIcon, MedalIcon, NotePencilIcon, SignOutIcon } from 'phosphor-react-native';
 import Toast from 'react-native-toast-message';
 
 import { Activity } from '../types';
@@ -108,7 +108,7 @@ export default function Profile() {
   function renderAchievementsCard() {
     const achievements = profile?.achievements ?? [];
     const itemWidth = cardWidth - CARD_INNER_PADDING * 2;
-
+    console.log(achievements)
     return (
       <View style={[styles.infoCard, styles.achievementsCard, { width: cardWidth }]}>
         {achievements.length === 0 ? (
@@ -121,16 +121,17 @@ export default function Profile() {
             horizontal
             pagingEnabled
             showsHorizontalScrollIndicator={false}
+            nestedScrollEnabled
           >
-            {achievements.map((ach) => (
-              <View key={ach.id} style={[styles.achievementItem, { width: itemWidth }]}>
-                <View style={styles.achievementCircleOuter}>
-                  <Image source={conquistaImage} style={styles.conquistaImage} resizeMode="contain" />
-                </View>
-                <SmallText style={styles.achievementName}>{ach.name}</SmallText>
-                <SmallText style={styles.achievementCriterion}>{ach.criterion}</SmallText>
+          {achievements.map((ach, achIdx) => (
+            <View key={ach.id ?? String(achIdx)} style={[styles.achievementItem, { width: itemWidth }]}>
+              <View style={styles.achievementCircleOuter}>
+                <Image source={conquistaImage} style={styles.conquistaImage} resizeMode="contain" />
               </View>
-            ))}
+              <SmallText style={styles.achievementName}>{ach.name}</SmallText>
+              <SmallText style={styles.achievementCriterion}>{ach.criterion}</SmallText>
+            </View>
+          ))}
           </ScrollView>
         )}
       </View>
@@ -179,6 +180,7 @@ export default function Profile() {
           />
           <Subtitle style={styles.profileName}>{profile?.name ?? '...'}</Subtitle>
         </View>
+
         <FlatList
             data={carouselData}
             keyExtractor={(item) => item.key}
@@ -210,7 +212,7 @@ export default function Profile() {
         renderItem={({ item }) => {
           const uri = resolveImageUrl(item.image);
           return (
-            <View style={{paddingHorizontal:16}}>
+            <View key={item.id} style={{paddingHorizontal:16}}>
               <ActivityLargeCard
                 isPrivate={item.private}
                 imageSource={uri ? { uri } : activityPlaceholder}
@@ -325,8 +327,8 @@ const styles = StyleSheet.create({
     backgroundColor: colors.surface,
     borderRadius: 30,
     padding: CARD_INNER_PADDING,
-    //height: 225,
-    //justifyContent: 'space-between',
+    height: 225,
+    justifyContent: 'space-between',
     overflow: 'hidden',
     gap:10
   },
@@ -424,8 +426,8 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   conquistaImage: {
-    width: 70,
-    height: 70,
+    width: 94,
+    height: 94,
   },
   achievementName: {
     fontSize: 12,

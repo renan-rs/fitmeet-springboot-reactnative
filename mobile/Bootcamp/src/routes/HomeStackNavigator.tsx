@@ -4,6 +4,7 @@ import { HomeStackParamList } from './types'
 import Home from '../pages/Home';
 import Profile from '../pages/Profile';
 import EditProfile from '../pages/EditProfile';
+import CategoryActivities from '../pages/CategoryActivities';
 
 
 const Stack = createStackNavigator<HomeStackParamList>();
@@ -14,6 +15,7 @@ export default function HomeStackNavigator() {
         <Stack.Screen name="Home" component={Home} />
         <Stack.Screen name="Profile" component={Profile} />
         <Stack.Screen name="EditProfile" component={EditProfile} />
+        <Stack.Screen name="CategoryActivities" component={CategoryActivities} />
     </Stack.Navigator>
   )
 }

@@ -8,6 +8,7 @@ export type HomeStackParamList = {
     Home: undefined;
     Profile: undefined;
     EditProfile: undefined;
+    CategoryActivities: { typeId: string };
 }
 
 export type LoginStackParamList = {
