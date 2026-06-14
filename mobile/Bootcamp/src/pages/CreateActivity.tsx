@@ -61,9 +61,10 @@ export default function CreateActivity() {
   const [titleError, setTitleError] = useState(false);
   const [description, setDescription] = useState(editActivity?.description ?? '');
   const [descriptionError, setDescriptionError] = useState(false);
-  const [scheduledDate, setScheduledDate] = useState<Date>(
-    editActivity ? new Date(editActivity.scheduledDate) : new Date(),
+  const [scheduledDate, setScheduledDate] = useState<Date | null>(
+    editActivity ? new Date(editActivity.scheduledDate) : null,
   );
+  const [scheduledDateError, setScheduledDateError] = useState<string | null>(null);
   const [showDatePicker, setShowDatePicker] = useState(false);
   const [datePickerMode, setDatePickerMode] = useState<'date' | 'time'>('date');
   const [isPrivate, setIsPrivate] = useState(editActivity?.private ?? false);
@@ -72,6 +73,7 @@ export default function CreateActivity() {
   const [activityTypes, setActivityTypes] = useState<ActivityType[]>([]);
   const [loadingTypes, setLoadingTypes] = useState(true);
   const [image, setImage] = useState<Asset | null>(null);
+  const [imageError, setImageError] = useState(false);
   const [imageUri, setImageUri] = useState<string | null>(
     editActivity?.image ? resolveImageUrl(editActivity.image) : null,
   );
@@ -142,6 +144,7 @@ export default function CreateActivity() {
     if (asset) {
       setImage(asset);
       setImageUri(asset.uri ?? null);
+      setImageError(false);
     }
   }
 
@@ -162,12 +165,20 @@ export default function CreateActivity() {
       setDatePickerMode('date');
       return;
     }
-    const picked = selectedDate ?? scheduledDate;
+    const picked = selectedDate ?? scheduledDate ?? new Date();
     if (datePickerMode === 'date') {
       setScheduledDate(picked);
       setDatePickerMode('time');
     } else {
+      if (picked.getTime() <= Date.now()) {
+        Toast.show({ type: 'error', text1: 'Data inválida', text2: 'Selecione uma data e hora no futuro.' });
+        setScheduledDateError('A data e hora selecionadas já passaram');
+        setShowDatePicker(false);
+        setDatePickerMode('date');
+        return;
+      }
       setScheduledDate(picked);
+      setScheduledDateError(null);
       setShowDatePicker(false);
       setDatePickerMode('date');
     }
@@ -175,8 +186,16 @@ export default function CreateActivity() {
 
   function validateForm(): boolean {
     let valid = true;
+    if (!imageUri) { setImageError(true); valid = false; }
     if (title.trim() === '') { setTitleError(true); valid = false; }
     if (description.trim() === '') { setDescriptionError(true); valid = false; }
+    if (!scheduledDate) { 
+      setScheduledDateError('Selecione a data e hora do evento'); 
+      valid = false; 
+    } else if (scheduledDate.getTime() <= Date.now()) { 
+      setScheduledDateError('A data e hora selecionadas já passaram'); 
+      valid = false;
+    }
     if (!selectedTypeId) { setTypeError(true); valid = false; }
     if (!coordinates) {
       Toast.show({ type: 'error', text1: 'Selecione o ponto de encontro no mapa.' });
@@ -194,7 +213,7 @@ export default function CreateActivity() {
       formData.append('description', description.trim());
       formData.append('typeId', selectedTypeId!);
       formData.append('address', JSON.stringify(coordinates));
-      formData.append('scheduledDate', scheduledDate.toISOString());
+      formData.append('scheduledDate', scheduledDate!.toISOString());
       formData.append('private', String(isPrivate));
       if (image?.uri) {
         formData.append('image', {
@@ -254,13 +273,19 @@ export default function CreateActivity() {
 
       <FormScreenContainer paddHorizontal={20}>
           {/* Image picker */}
-          <Pressable style={styles.imagePicker} onPress={handlePickImage}>
+          <Pressable
+            style={[styles.imagePicker, imageError && styles.imagePickerError]}
+            onPress={handlePickImage}
+          >
             {imageUri ? (
               <Image source={{ uri: imageUri }} style={styles.imagePreview} resizeMode="cover" />
             ) : (
-              <CameraIcon size={40} color={colors.textHint} />
+              <CameraIcon size={40} color={imageError ? colors.danger : colors.textHint} />
             )}
           </Pressable>
+          {imageError && (
+            <SmallText style={styles.imageErrorText}>Selecione uma imagem para a atividade</SmallText>
+          )}
 
           <View style={styles.form}>
             {/* Título */}
@@ -294,9 +319,17 @@ export default function CreateActivity() {
                 Data do Evento{' '}
                 <LabelText style={{ color: colors.danger }}>*</LabelText>
               </LabelText>
-              <Pressable style={styles.dateInput} onPress={handleOpenDatePicker}>
-                <BodyText style={styles.dateText}>{formatDate(scheduledDate)}</BodyText>
+              <Pressable
+                style={[styles.dateInput, !!scheduledDateError && styles.dateInputError]}
+                onPress={handleOpenDatePicker}
+              >
+                <BodyText style={scheduledDate ? styles.dateText : styles.datePlaceholder}>
+                  {scheduledDate ? formatDate(scheduledDate) : 'Selecione uma data e hora'}
+                </BodyText>
               </Pressable>
+              {scheduledDateError && (
+                <SmallText style={styles.fieldErrorText}>{scheduledDateError}</SmallText>
+              )}
             </View>
 
             {/* Ponto de Encontro */}
@@ -406,7 +439,7 @@ export default function CreateActivity() {
 
       {showDatePicker && (
         <DateTimePicker
-          value={scheduledDate}
+          value={scheduledDate ?? new Date()}
           mode={datePickerMode}
           display={Platform.OS === 'ios' ? 'spinner' : 'default'}
           onChange={handleDateChange}
@@ -444,7 +477,6 @@ const styles = StyleSheet.create({
   //   paddingBottom: 40,
   // },
   imagePicker: {
-    //marginHorizontal: 24,
     marginBottom: 30,
     height: 205,
     borderRadius: 20,
@@ -452,6 +484,15 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     overflow: 'hidden',
+    borderWidth: 1,
+    borderColor: 'transparent',
+  },
+  imagePickerError: {
+    borderColor: colors.danger,
+  },
+  imageErrorText: {
+    color: colors.danger,
+    marginBottom: 22,
   },
   imagePreview: {
     width: '100%',
@@ -488,8 +529,17 @@ const styles = StyleSheet.create({
     borderRadius: 8,
     paddingHorizontal: 20,
   },
+  dateInputError: {
+    borderColor: colors.danger,
+  },
   dateText: {
     color: colors.textBody,
+  },
+  datePlaceholder: {
+    color: colors.textHint,
+  },
+  fieldErrorText: {
+    color: colors.danger,
   },
   mapContainer: {
     height: 188,

@@ -53,7 +53,7 @@ export default function ActivityDetail() {
   const [participants, setParticipants] = useState<Participant[]>([]);
   const [loadingParticipants, setLoadingParticipants] = useState(true);
   const [actionLoading, setActionLoading] = useState(false);
-  const [status, setStatus] = useState(activity.userSubscriptionStatus);
+  const [status, setStatus] = useState(activity.userSubscriptionStatus ?? null);
   const [checkInCode, setCheckInCode] = useState('');
   const [checkedIn, setCheckedIn] = useState(false);
   const [participantCount, setParticipantCount] = useState(activity.participantCount);
@@ -226,7 +226,12 @@ export default function ActivityDetail() {
       );
     }
     if (isStarted) {
-      return <ButtonDefault title="Atividade em andamento" disabled />;
+      //return <ButtonDefault title="Atividade em andamento" disabled />;
+      return (
+        <View style={styles.endedParticipantBtn}>
+          <Text style={styles.endedParticipantText}>Atividade em andamento</Text>
+        </View>
+      );
     }
     if (status === null) {
       return <ButtonDefault title="Participar" onPress={handleSubscribe} disabled={actionLoading} />;
@@ -294,12 +299,14 @@ export default function ActivityDetail() {
                   autoCapitalize="characters"
                 />
               </Input.Root>
-              <ButtonDefault
-                title="Confirmar Presença"
-                style={styles.checkInBoxButton}
-                onPress={handleCheckIn}
-                disabled={checkedIn || !checkInCode.trim() || actionLoading}
-              />
+              {!checkedIn && (
+                <ButtonDefault
+                  title="Confirmar Presença"
+                  style={styles.checkInBoxButton}
+                  onPress={handleCheckIn}
+                  disabled={!checkInCode.trim() || actionLoading}
+                />
+              )}
             </View>
           )}
 
