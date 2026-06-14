@@ -76,13 +76,14 @@ export default function ActivityDetail() {
   );
   const shownParticipants = isCreator ? allNonCreatorParticipants : approvedParticipants;
 
-  const showCheckInInline = !isCreator && status === 'APPROVED' && isNear && !isEnded && !isCancelled;
+  const showCheckInInline = !isCreator && status === 'APPROVED' && isStarted && !isEnded && !isCancelled;
   const showCreatorCode = isCreator && isNear && !isEnded && !isCancelled;
 
   useEffect(() => {
     console.log(`Activity ID: ${activity.id}`);
     loadParticipants();
   }, []);
+
 
   async function loadParticipants() {
     setLoadingParticipants(true);
@@ -171,12 +172,29 @@ export default function ActivityDetail() {
     }
   }
 
-  function renderActionArea() {
-    if (isCancelled || isEnded) return null;
-    if (showCheckInInline) return null;
+  const handleEditPress = (isCreator && !isEnded && !isCancelled)
+    ? () => {
+        if (isNear) {
+          Toast.show({ type: 'info', text1: 'Não é possível editar', text2: 'A atividade está prestes a começar.' });
+          return;
+        }
+        navigation.navigate('EditActivity', {
+          activity,
+          onSave: (updated: Activity) => {
+            setActivity(updated);
+            setParticipantCount(updated.participantCount);
+          },
+        });
+      }
+    : undefined;
 
+  function renderActionArea() {
     if (isCreator) {
-      if (isNear) {
+      if (isEnded) {
+        return <ButtonDefault title="Atividade finalizada" disabled />;
+      }
+      if (isCancelled) return null;
+      if (isStarted) {
         return (
           <ButtonDefault
             title="Finalizar Atividade"
@@ -185,14 +203,18 @@ export default function ActivityDetail() {
           />
         );
       }
-      return (
-        <ButtonDefault
-          title="Editar atividade"
-          onPress={() => Toast.show({ type: 'info', text1: 'Em breve!' })}
-        />
-      );
+      return null;
     }
 
+    if (isCancelled) return null;
+    if (isEnded) {
+      return (
+        <View style={styles.endedParticipantBtn}>
+          <Text style={styles.endedParticipantText}>Atividade finalizada</Text>
+        </View>
+      );
+    }
+    if (showCheckInInline) return null;
     if (status === 'REJECTED') {
       return (
         <View style={styles.dangerBtn}>
@@ -200,21 +222,17 @@ export default function ActivityDetail() {
         </View>
       );
     }
-    if (isStarted && status !== 'APPROVED') {
+    if (isStarted) {
       return <ButtonDefault title="Atividade em andamento" disabled />;
     }
     if (status === null) {
-      return (
-        <ButtonDefault title="Participar" onPress={handleSubscribe} disabled={actionLoading} />
-      );
+      return <ButtonDefault title="Participar" onPress={handleSubscribe} disabled={actionLoading} />;
     }
     if (status === 'WAITING') {
       return <ButtonDefault title="Aguardando aprovação" disabled />;
     }
-    if (status === 'APPROVED' && !isNear) {
-      return (
-        <ButtonDefault title="Sair" onPress={handleUnsubscribe} disabled={actionLoading} />
-      );
+    if (status === 'APPROVED') {
+      return <ButtonDefault title="Sair" onPress={handleUnsubscribe} disabled={actionLoading} />;
     }
     return null;
   }
@@ -241,7 +259,7 @@ export default function ActivityDetail() {
         formattedDate={formattedDate}
         participantCount={participantCount}
         onBack={navigation.goBack}
-        onEdit={() => navigation.navigate('EditActivity', { activity })}
+        onEdit={handleEditPress}
       />
 
       <ScrollView
@@ -342,9 +360,9 @@ export default function ActivityDetail() {
                       />
                     </View>
 
-                    {/* {isCreator && activity.private && !isNear && ( */}
+                    {isCreator && (
                       <View style={styles.approvalButtons}>
-                        {p.subscriptionStatus === 'WAITING' && (
+                        {p.subscriptionStatus === 'WAITING' && !isStarted && (
                           <>
                             <Pressable
                               style={[styles.approvalBtn, styles.approvalBtnApprove]}
@@ -360,6 +378,16 @@ export default function ActivityDetail() {
                             </Pressable>
                           </>
                         )}
+                        {p.subscriptionStatus === 'WAITING' && isStarted && (
+                          <>
+                            <View style={[styles.approvalBtn, styles.approvalBtnApprove, styles.approvalBtnFaded]}>
+                              <HeartIcon weight='bold' size={14} color={colors.white} />
+                            </View>
+                            <View style={[styles.approvalBtn, styles.approvalBtnReject, styles.approvalBtnFaded]}>
+                              <XIcon weight='bold' size={14} color={colors.white} />
+                            </View>
+                          </>
+                        )}
                         {p.subscriptionStatus === 'APPROVED' && (
                           <View style={[styles.approvalBtn, styles.approvalBtnApprove, styles.approvalBtnFaded]}>
                             <HeartIcon weight='bold' size={14} color={colors.white} />
@@ -371,7 +399,7 @@ export default function ActivityDetail() {
                           </View>
                         )}
                       </View>
-                    {/* )} */}
+                    )}
                   </View>
                 );
               })
@@ -541,5 +569,18 @@ const styles = StyleSheet.create({
     fontFamily: 'DMSans-Bold',
     fontSize: 16,
     color: colors.white,
+  },
+  endedParticipantBtn: {
+    height: 48,
+    borderRadius: 4,
+    borderWidth: 1,
+    borderColor: colors.textHint,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  endedParticipantText: {
+    fontFamily: 'DMSans-Bold',
+    fontSize: 16,
+    color: colors.textHint,
   },
 });

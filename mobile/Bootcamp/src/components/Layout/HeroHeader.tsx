@@ -12,7 +12,7 @@ interface HeroHeaderProps {
     formattedDate: string;
     participantCount: number;
     onBack: () => void;
-    onEdit: () => void;
+    onEdit?: () => void;
 }
 
 export default function HeroHeader({isPrivate, imageUrl, formattedDate, participantCount, onBack, onEdit}: HeroHeaderProps) {
@@ -33,13 +33,15 @@ export default function HeroHeader({isPrivate, imageUrl, formattedDate, particip
                 >
                     <CaretLeftIcon weight="bold" size={22} color='#000' />
                 </Pressable>
-                <Pressable
-                    onPress={onEdit}
-                    style={[styles.icons]}
-                    hitSlop={8}
-                >
-                    <NotePencilIcon size={22} color='#000' />
-                </Pressable>
+                {onEdit && (
+                    <Pressable
+                        onPress={onEdit}
+                        style={[styles.icons]}
+                        hitSlop={8}
+                    >
+                        <NotePencilIcon size={22} color='#000' />
+                    </Pressable>
+                )}
             </View>
             {/* Meta row: data | privacidade | participantes */}
             <View style={[styles.metaRow, {}]}>
