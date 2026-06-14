@@ -1,4 +1,4 @@
-import { CalendarDotsIcon, CaretLeftIcon, GlobeIcon, LockIcon, UsersThreeIcon } from "phosphor-react-native";
+import { CalendarDotsIcon, CaretLeftIcon, GlobeIcon, LockIcon, NotePencilIcon, UsersThreeIcon } from "phosphor-react-native";
 import { Image, Pressable, StyleSheet, View } from "react-native";
 import { colors } from "../../assets/theme";
 import { SmallText } from "../Ui/Typography";
@@ -12,9 +12,10 @@ interface HeroHeaderProps {
     formattedDate: string;
     participantCount: number;
     onBack: () => void;
+    onEdit: () => void;
 }
 
-export default function HeroHeader({isPrivate, imageUrl, formattedDate, participantCount, onBack}: HeroHeaderProps) {
+export default function HeroHeader({isPrivate, imageUrl, formattedDate, participantCount, onBack, onEdit}: HeroHeaderProps) {
     const insets = useSafeAreaInsets();
 
     return (
@@ -24,13 +25,22 @@ export default function HeroHeader({isPrivate, imageUrl, formattedDate, particip
                 style={styles.heroImage}
                 resizeMode="cover"
             />
-            <Pressable
-                onPress={onBack}
-                style={[styles.backButton, { top: insets.top + 12 }]}
-                hitSlop={8}
-            >
-                <CaretLeftIcon size={22} color={colors.white} />
-            </Pressable>
+            <View style={[styles.headerRowIcons, { top: insets.top + 12 }]}>
+                <Pressable
+                    onPress={onBack}
+                    style={[styles.icons]}
+                    hitSlop={8}
+                >
+                    <CaretLeftIcon weight="bold" size={22} color='#000' />
+                </Pressable>
+                <Pressable
+                    onPress={onEdit}
+                    style={[styles.icons]}
+                    hitSlop={8}
+                >
+                    <NotePencilIcon size={22} color='#000' />
+                </Pressable>
+            </View>
             {/* Meta row: data | privacidade | participantes */}
             <View style={[styles.metaRow, {}]}>
                 <View style={styles.metaItem}>
@@ -69,16 +79,37 @@ const styles = StyleSheet.create({
         height: '100%',
         backgroundColor: colors.surface,
     },
-    backButton: {
+    headerRowIcons: {
+        width:'100%',
+        flexDirection:'row',
+        justifyContent: 'space-between',
         position: 'absolute',
-        left: 16,
+        paddingHorizontal:32
+    },
+    icons: {
         width: 36,
         height: 36,
         borderRadius: 18,
-        backgroundColor: 'rgba(0,0,0,0.35)',
+        backgroundColor: 'rgba(255,255,255,0.75)',
         justifyContent: 'center',
         alignItems: 'center',
     },
+    // backButton: {
+    //     left: 16,
+    // },
+    // editButton: {
+    //     right: 16,
+    // },
+    // backButton: {
+    //     position: 'absolute',
+    //     left: 16,
+    //     width: 36,
+    //     height: 36,
+    //     borderRadius: 18,
+    //     backgroundColor: 'rgba(0,0,0,0.35)',
+    //     justifyContent: 'center',
+    //     alignItems: 'center',
+    // },
     // ── Meta row ──────────────────────────────────────────────────────────────
     metaRow: {
         flexDirection: 'row',

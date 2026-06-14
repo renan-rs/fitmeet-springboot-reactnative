@@ -20,7 +20,7 @@ export default function CommonHeader({ title, onBack, rightContent, color, custo
       <View style={[styles.side, styles.sideLeft]}>
         {onBack && (
           <Pressable onPress={onBack} hitSlop={8}>
-            <CaretLeftIcon size={24} color={color} />
+            <CaretLeftIcon weight="bold" size={24} color={color} />
           </Pressable>
         )}
       </View>
@@ -40,6 +40,7 @@ const styles = StyleSheet.create({
   headerContent: {
     backgroundColor: 'transparent',
     width: '100%',
+    //height: 120,
     flexDirection: 'row',
     alignItems: 'center',
     paddingHorizontal: 20,
@@ -49,6 +50,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     flexDirection: 'row',
+    // borderWidth:1
   },
   sideLeft: {
     justifyContent:'flex-start'
@@ -63,5 +65,6 @@ const styles = StyleSheet.create({
     flex: 1,
     textAlign: 'center',
     paddingTop:4
+    // borderWidth:1,
   },
 });

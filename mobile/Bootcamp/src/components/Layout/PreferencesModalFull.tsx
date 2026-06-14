@@ -91,7 +91,7 @@ export default function PreferencesModalFull({ visible, currentPreferences, isHo
         {
           !isHome && (
             <Pressable onPress={onClose} hitSlop={8}>
-              <CaretLeftIcon size={24} color={colors.textDisplay} />
+              <CaretLeftIcon weight="bold" size={24} color={colors.textDisplay} />
             </Pressable>
           )
         }
