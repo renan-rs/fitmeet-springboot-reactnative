@@ -3,6 +3,7 @@ import { Platform, StyleSheet } from "react-native";
 // 1. Base Colors
 export const colors = {
   brand: '#00BC7D',
+  brandLight: '#38D19E',
   white: '#FFFFFF',
   textDisplay: '#171717',
   textBody: '#404040',

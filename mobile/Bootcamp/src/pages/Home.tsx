@@ -113,7 +113,7 @@ export default function Home() {
         }
       />
 
-      <FloatingButton icon={PlusIcon} />
+      <FloatingButton icon={PlusIcon} onPress={() => navigation.navigate('CreateActivity')} />
     </Container>
   );
 }

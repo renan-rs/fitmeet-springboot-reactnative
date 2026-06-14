@@ -15,7 +15,7 @@ export function ButtonDefault({title, icon: Icon, style, ...rest}: CustomButtonP
         style={({pressed}) => [
             styles.buttonContainer, 
             {...style}, 
-            pressed && styles.buttonPressed
+            pressed && styles.buttonPressedDefault
         ]}
         {...rest}
     >
@@ -34,7 +34,7 @@ export function ButtonTransparent({title, icon: Icon, style, ...rest}: CustomBut
             styles.buttonContainer, 
             styles.buttonTransparent,
             {...style}, 
-            pressed && styles.buttonPressed
+            pressed && styles.buttonTransparentPressed
         ]}
         {...rest}
     >
@@ -60,7 +60,10 @@ const styles = StyleSheet.create({
     buttonTransparent:{
         backgroundColor:'transparent'
     },
-    buttonPressed: {
+    buttonPressedDefault: {
+        backgroundColor: colors.brandLight
+    },
+    buttonTransparentPressed: {
         opacity: 0.7
     }
 })

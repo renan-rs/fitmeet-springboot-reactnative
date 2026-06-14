@@ -44,6 +44,24 @@ export async function concludeActivity(id: string): Promise<void> {
   await api.put(`/activities/${id}/conclude`);
 }
 
+export async function deleteActivity(id: string): Promise<void> {
+  await api.delete(`/activities/${id}/delete`);
+}
+
+export async function createActivity(formData: FormData): Promise<Activity> {
+  const { data } = await api.post<Activity>('/activities/new', formData, {
+    headers: { 'Content-Type': 'multipart/form-data' },
+  });
+  return data;
+}
+
+export async function updateActivity(id: string, formData: FormData): Promise<Activity> {
+  const { data } = await api.put<Activity>(`/activities/${id}/update`, formData, {
+    headers: { 'Content-Type': 'multipart/form-data' },
+  });
+  return data;
+}
+
 export async function getCreatorActivities(params?: { page?: number; pageSize?: number }): Promise<PaginatedActivities> {
   const { data } = await api.get<PaginatedActivities>('/activities/user/creator', { params });
   return data;

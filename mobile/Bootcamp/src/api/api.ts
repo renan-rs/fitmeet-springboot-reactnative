@@ -12,6 +12,13 @@ export function getHeaders() {
   };
 }
 
+export function getHeadersMultipart() {
+  return {
+    'Content-Type': 'multipart/form-data',
+    'Accept': 'application/json',
+  };
+}
+
 export function getAuthHeaders(token: string) {
   return {
     ...getHeaders(),
@@ -19,12 +26,15 @@ export function getAuthHeaders(token: string) {
   };
 }
 
-export function getHeadersMultipart() {
-  return {
-    'Content-Type': 'multipart/form-data',
-    'Accept': 'application/json',
-  };
-}
+// export function getAuthHeadersMultipart(token: string) {
+//   return {
+//     'Content-Type': 'multipart/form-data',
+//     'Accept': 'application/json',
+//     'Authorization': `Bearer ${token}`,
+//   };
+// }
+
+
 
 const api = axios.create({ baseURL: 'http://10.0.2.2:3000' });
 

@@ -35,6 +35,6 @@ const styles = StyleSheet.create({
         borderRadius: 60/2
     },
     buttonPressed: {
-        opacity: 0.7
+        backgroundColor: colors.brandLight,
     }
 })

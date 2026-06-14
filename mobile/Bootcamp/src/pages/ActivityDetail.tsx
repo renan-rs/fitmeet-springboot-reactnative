@@ -239,7 +239,7 @@ export default function ActivityDetail() {
         formattedDate={formattedDate}
         participantCount={participantCount}
         onBack={navigation.goBack}
-        onEdit={() => { /* TODO */ }}
+        onEdit={() => navigation.navigate('EditActivity', { activity })}
       />
 
       <ScrollView
