@@ -38,6 +38,10 @@ export default function AppStateProvider({children}: AppStateProviderProps){
                 try {
                     const user = JSON.parse(userCredentials.password);
                     dispatch({type: ActionType.LOGIN, payload: { token: tokenCredentials.password, user }});
+                    getProfile().then(freshUser => {
+                        Keychain.setGenericPassword(USER_KEY, JSON.stringify(freshUser), { service: USER_KEY });
+                        dispatch({ type: ActionType.SET_USER, payload: { user: freshUser } });
+                    }).catch(() => {});
                 } catch {
                     dispatch({type: ActionType.LOGOUT});
                 }

@@ -135,6 +135,7 @@ export default function ActivityDetail() {
     try {
       await checkIn(activity.id, checkInCode.trim());
       setCheckedIn(true);
+      auth.refreshUser();
       Toast.show({ type: 'success', text1: 'Presença confirmada!' });
     } catch {
       Toast.show({ type: 'error', text1: 'Código inválido.' });
@@ -148,6 +149,7 @@ export default function ActivityDetail() {
     try {
       await concludeActivity(activity.id);
       setActivity((prev) => ({ ...prev, completedAt: new Date().toISOString() }));
+      auth.refreshUser();
       Toast.show({ type: 'success', text1: 'Atividade finalizada!' });
     } catch {
       Toast.show({ type: 'error', text1: 'Erro ao finalizar atividade.' });
@@ -175,7 +177,7 @@ export default function ActivityDetail() {
   const handleEditPress = (isCreator && !isEnded && !isCancelled)
     ? () => {
         if (isNear) {
-          Toast.show({ type: 'info', text1: 'Não é possível editar', text2: 'A atividade está prestes a começar.' });
+          Toast.show({ type: 'info', text1: 'Não é possível editar. Falta 30 minutos!', text2: 'A atividade está prestes a começar ou já começou.' });
           return;
         }
         navigation.navigate('EditActivity', {
@@ -191,7 +193,8 @@ export default function ActivityDetail() {
   function renderActionArea() {
     if (isCreator) {
       if (isEnded) {
-        return <ButtonDefault title="Atividade finalizada" disabled />;
+        //return <ButtonDefault title="Atividade finalizada" disabled />;
+        return null;
       }
       if (isCancelled) return null;
       if (isStarted) {
