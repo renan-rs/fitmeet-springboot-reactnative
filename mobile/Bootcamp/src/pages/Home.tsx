@@ -1,7 +1,7 @@
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useState } from 'react';
 import { View, StyleSheet } from 'react-native';
 import { FlatList } from 'react-native-gesture-handler';
-import { useNavigation } from '@react-navigation/native';
+import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { PlusIcon } from 'phosphor-react-native';
 import Toast from 'react-native-toast-message';
@@ -11,6 +11,7 @@ import { HomeStackParamList } from '../routes/types';
 import { Activity, ActivityType } from '../types';
 import { getActivities, getTypes } from '../services/activityService';
 import { resolveImageUrl } from '../utils/resolveImageUrl';
+import { colors } from '../assets/theme';
 
 import HomeHeader from '../components/Layout/HomeHeader';
 import useAppContext from '../hooks/useAppContext';
@@ -19,6 +20,7 @@ import FloatingButton from '../components/Ui/FloatingButton';
 import { BodyText, Subtitle } from '../components/Ui/Typography';
 import Container from '../components/Layout/Container';
 import SectionListHeader from '../components/Ui/SectionListHeader';
+import ActivityTypeList from '../components/Ui/ActivityTypeList';
 import Loader from '../components/Ui/Loader';
 import ActivityTypeBubble from '../components/Ui/ActivityTypeBubble';
 
@@ -34,9 +36,12 @@ export default function Home() {
   const [types, setTypes] = useState<ActivityType[]>([]);
   const [loading, setLoading] = useState(true);
 
-  useEffect(() => {
-    loadData();
-  }, []);
+  // pra rerender quando volta após abrir e editar uma atividade
+  useFocusEffect(
+    useCallback(() => {
+      loadData();
+    }, [])
+  );
 
   async function loadData() {
     try {
@@ -120,6 +125,7 @@ export default function Home() {
 
 const styles = StyleSheet.create({
   listContent: {
+    paddingTop:20,
     paddingHorizontal: 16,
     paddingBottom: 90,
   },

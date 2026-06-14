@@ -51,9 +51,11 @@ export default function CreateActivity() {
   const route = useRoute();
   const insets = useSafeAreaInsets();
   const isEditMode = route.name === 'EditActivity';
-  const editActivity = isEditMode
-    ? (route.params as { activity: Activity }).activity
+  const editParams = isEditMode
+    ? (route.params as { activity: Activity; onSave?: (updated: Activity) => void })
     : undefined;
+  const editActivity = editParams?.activity;
+  const onSave = editParams?.onSave;
 
   const [title, setTitle] = useState(editActivity?.title ?? '');
   const [titleError, setTitleError] = useState(false);
@@ -203,13 +205,15 @@ export default function CreateActivity() {
       }
 
       if (isEditMode && editActivity) {
-        await updateActivity(editActivity.id, formData);
+        const updatedActivity = await updateActivity(editActivity.id, formData);
         Toast.show({ type: 'success', text1: 'Atividade atualizada!' });
+        onSave?.(updatedActivity);
+        navigation.goBack();
       } else {
         await createActivity(formData);
         Toast.show({ type: 'success', text1: 'Atividade criada!' });
+        navigation.goBack();
       }
-      navigation.goBack();
     } catch {
       Toast.show({ type: 'error', text1: 'Erro ao salvar atividade.' });
     } finally {
@@ -248,7 +252,7 @@ export default function CreateActivity() {
         onBack={navigation.goBack}
       />
 
-      <FormScreenContainer paddHorizontal={16}>
+      <FormScreenContainer paddHorizontal={20}>
           {/* Image picker */}
           <Pressable style={styles.imagePicker} onPress={handlePickImage}>
             {imageUri ? (
@@ -414,7 +418,6 @@ export default function CreateActivity() {
         <View style={[styles.actionContainer, { paddingBottom: insets.bottom + 16 }]}>
           <ButtonDefault
               title={saving ? 'Salvando...' : 'Salvar'}
-              style={styles.actionBtn}
               onPress={handleSave}
               disabled={saving}
             />
@@ -422,7 +425,6 @@ export default function CreateActivity() {
             {isEditMode && (
               <ButtonTransparent
                 title="Cancelar Atividade"
-                style={styles.actionBtn}
                 onPress={handleCancelActivity}
               />
             )}
@@ -433,14 +435,14 @@ export default function CreateActivity() {
 }
 
 const styles = StyleSheet.create({
-  content: {
-    paddingHorizontal:24,
-    paddingTop:20,
-    paddingBottom: 40,
-  },
-  scrollContent: {
-    paddingBottom: 40,
-  },
+  // content: {
+  //   paddingHorizontal:24,
+  //   paddingTop:20,
+  //   paddingBottom: 40,
+  // },
+  // scrollContent: {
+  //   paddingBottom: 40,
+  // },
   imagePicker: {
     //marginHorizontal: 24,
     marginBottom: 30,
@@ -463,11 +465,12 @@ const styles = StyleSheet.create({
   multilineInput: {
     height: 80,
     textAlignVertical: 'top',
-    paddingTop: 20,
-    borderWidth:1,
-    borderColor: colors.inputBorder,
-    borderRadius: 8,
-    paddingHorizontal: 20,
+    //borderWidth:1,
+    //borderColor: colors.inputBorder,
+    //borderRadius: 8,
+    //paddingTop: 20,
+    //paddingHorizontal: 20,
+    //padding:20
   },
   fieldGroup: {
     gap: 6,
@@ -534,12 +537,15 @@ const styles = StyleSheet.create({
   },
   actionContainer: {
     //paddingHorizontal: 16,
+    width:'80%',
+    alignSelf:'center',
     paddingTop: 12,
     backgroundColor: colors.white,
+    gap:10
   },
   actionBtn: {
-    width: '85%',
-    alignSelf: 'center',
+    //width: '85%',
+    //alignSelf: 'center',
   },
   errorText: {
     color: colors.danger,

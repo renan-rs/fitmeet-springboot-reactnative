@@ -49,6 +49,12 @@ export const typography = StyleSheet.create({
     letterSpacing: 0,
     color: colors.textBody
   },
+  labelTextBig: {
+    fontFamily: 'BebasNeue',
+    fontSize: 20,
+    color: colors.textDisplay,
+    lineHeight: 24,
+  },
   smallText: {
     fontFamily: 'DMSans-Regular',
     fontWeight: 400,
@@ -63,7 +69,6 @@ export const typography = StyleSheet.create({
     fontSize: 16,
     lineHeight: 24,
     letterSpacing: 0,
-    textTransform: 'capitalize',
     color: colors.white
   }
 });

@@ -1,9 +1,9 @@
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import {
-  View, StyleSheet, Pressable, SectionList 
+  View, StyleSheet, Pressable, SectionList
 } from 'react-native';
 import { FlatList } from 'react-native-gesture-handler';
-import { useNavigation, useRoute, RouteProp } from '@react-navigation/native';
+import { useFocusEffect, useNavigation, useRoute, RouteProp } from '@react-navigation/native';
 import { StackNavigationProp } from '@react-navigation/stack';
 import Toast from 'react-native-toast-message';
 
@@ -55,6 +55,15 @@ export default function CategoryActivities() {
       loadActivities();
     }
   }, [selectedTypeId, types]);
+
+  // pra rerender quando volta após abrir e editar uma atividade
+  useFocusEffect(
+    useCallback(() => {
+      if (types.length > 0) {
+        loadActivities();
+      }
+    }, [types, selectedTypeId])
+  );
 
   async function loadTypes() {
     try {

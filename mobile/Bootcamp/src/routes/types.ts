@@ -12,7 +12,7 @@ export type HomeStackParamList = {
     CategoryActivities: { typeId: string };
     ActivityDetail: { activity: Activity };
     CreateActivity: undefined;
-    EditActivity: { activity: Activity };
+    EditActivity: { activity: Activity; onSave?: (updated: Activity) => void };
 }
 
 export type LoginStackParamList = {

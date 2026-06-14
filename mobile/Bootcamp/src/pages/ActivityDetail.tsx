@@ -7,7 +7,7 @@ import MapView, { Marker } from 'react-native-maps';
 import { useNavigation, useRoute, RouteProp } from '@react-navigation/native';
 import { StackNavigationProp } from '@react-navigation/stack';
 import {
-  CheckIcon, XIcon
+  HeartIcon, XIcon
 } from 'phosphor-react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Toast from 'react-native-toast-message';
@@ -26,12 +26,13 @@ import useAppContext from '../hooks/useAppContext';
 import { resolveImageUrl } from '../utils/resolveImageUrl';
 import { colors } from '../assets/theme';
 import { ButtonDefault } from '../components/Ui/CustomButtons';
-import { BodyText, SmallText } from '../components/Ui/Typography';
+import { LabelText, LabelTextBig, SmallText } from '../components/Ui/Typography';
 import ParticipantBubble from '../components/Ui/ParticipantBubble';
 import { Input } from '../components/Ui/Input';
 import HeroHeader from '../components/Layout/HeroHeader';
 import Container from '../components/Layout/Container';
 import Loader from '../components/Ui/Loader';
+import FormScreenContainer from '../components/Layout/FormScreenContainer';
 
 const profilePlaceholder = require('../assets/images/profile_temp.jpg');
 
@@ -79,6 +80,7 @@ export default function ActivityDetail() {
   const showCreatorCode = isCreator && isNear && !isEnded && !isCancelled;
 
   useEffect(() => {
+    console.log(`Activity ID: ${activity.id}`);
     loadParticipants();
   }, []);
 
@@ -248,133 +250,137 @@ export default function ActivityDetail() {
         showsVerticalScrollIndicator={false}
         keyboardShouldPersistTaps="handled"
       >
-
-        {/* Código de confirmação — criador, quando isNear */}
-        {showCreatorCode && (
-          <View style={styles.confirmationBox}>
-            <SmallText style={styles.confirmationLabel}>Código de Confirmação</SmallText>
-            <Text style={styles.confirmationCode}>{activity.confirmationCode}</Text>
-          </View>
-        )}
-
-        {/* Check-in inline — participante APPROVED + isNear */}
-        {showCheckInInline && (
-          <View style={styles.checkInBox}>
-            <Input.Root>
-              <Input.Label>Código de Confirmação</Input.Label>
-              <Input.TextInput
-                value={checkedIn ? '' : checkInCode}
-                onChangeText={setCheckInCode}
-                placeholder={checkedIn ? 'Presença confirmada' : ''}
-                editable={!checkedIn}
-                autoCapitalize="characters"
-              />
-            </Input.Root>
-            <ButtonDefault
-              title="Confirmar Presença"
-              onPress={handleCheckIn}
-              disabled={checkedIn || !checkInCode.trim() || actionLoading}
-            />
-          </View>
-        )}
-
-        {/* Título e descrição */}
-        <View style={styles.contentPad}>
-          <Text style={styles.activityTitle}>{activity.title}</Text>
-          <BodyText style={styles.description}>{activity.description}</BodyText>
-        </View>
-
-        {/* Ponto de encontro */}
-        <View style={styles.contentPad}>
-          <Text style={styles.sectionHeader}>ponto de encontro</Text>
-          <View style={styles.mapContainer}>
-            <MapView
-              style={styles.map}
-              loadingEnabled
-              scrollEnabled={false}
-              zoomEnabled={false}
-              cameraZoomRange={{minCenterCoordinateDistance: 17, maxCenterCoordinateDistance: 17}}
-              minZoomLevel={17}
-              initialRegion={{
-                ...activity.address,
-                latitudeDelta: 0.01,
-                longitudeDelta: 0.01,
-              }}
-            >
-              <Marker 
-                coordinate={activity.address} 
-                title={activity.title}
-                description={activity.description}
-              />
-            </MapView>
-          </View>
-          
-        </View>
-
-        {/* Participantes */}
-        <View style={styles.contentPad}>
-          <Text style={styles.sectionHeader}>Participantes</Text>
-
-          <ParticipantBubble
-            name={activity.creator.name}
-            isCreator
-            imageSource={creatorAvatarUri ? { uri: creatorAvatarUri } : profilePlaceholder}
-          />
-
-          {loadingParticipants ? (
-            <Loader />
-          ) : shownParticipants.length === 0 ? (
-            <SmallText style={styles.emptyParticipants}>Nenhum participante ainda.</SmallText>
-          ) : (
-            shownParticipants.map((p) => {
-              const pAvatarUri = resolveImageUrl(p.avatar);
-              return (
-                <View key={p.id} style={styles.participantRow}>
-                  <View style={styles.participantBubbleWrap}>
-                    <ParticipantBubble
-                      name={p.name}
-                      isCreator={false}
-                      imageSource={pAvatarUri ? { uri: pAvatarUri } : profilePlaceholder}
-                    />
-                  </View>
-
-                  {isCreator && activity.private && !isNear && (
-                    <View style={styles.approvalButtons}>
-                      {p.subscriptionStatus === 'WAITING' && (
-                        <>
-                          <Pressable
-                            style={[styles.approvalBtn, styles.approvalBtnApprove]}
-                            onPress={() => handleApprove(p.id, true)}
-                          >
-                            <CheckIcon size={14} color={colors.white} />
-                          </Pressable>
-                          <Pressable
-                            style={[styles.approvalBtn, styles.approvalBtnReject]}
-                            onPress={() => handleApprove(p.id, false)}
-                          >
-                            <XIcon size={14} color={colors.white} />
-                          </Pressable>
-                        </>
-                      )}
-                      {p.subscriptionStatus === 'APPROVED' && (
-                        <View style={[styles.approvalBtn, styles.approvalBtnApprove, styles.approvalBtnFaded]}>
-                          <CheckIcon size={14} color={colors.white} />
-                        </View>
-                      )}
-                      {p.subscriptionStatus === 'REJECTED' && (
-                        <View style={[styles.approvalBtn, styles.approvalBtnReject, styles.approvalBtnFaded]}>
-                          <XIcon size={14} color={colors.white} />
-                        </View>
-                      )}
-                    </View>
-                  )}
-                </View>
-              );
-            })
+      {/* <FormScreenContainer> */}
+        <View style={styles.content}>
+          {/* Código de confirmação — criador, quando isNear */}
+          {showCreatorCode && (
+            <View style={styles.confirmationBox}>
+              <LabelText style={styles.confirmationLabel}>Código de Confirmação</LabelText>
+              <Text style={styles.confirmationCode}>{activity.confirmationCode}</Text>
+            </View>
           )}
-        </View>
 
-        <View style={{ height: actionNode ? 96 : 32 }} />
+          {/* Check-in inline — participante APPROVED + isNear */}
+          {showCheckInInline && (
+            <View style={styles.checkInBox}>
+              <Input.Root>
+                <Input.Label>Código de Confirmação</Input.Label>
+                <Input.TextInput
+                  value={checkedIn ? '' : checkInCode}
+                  onChangeText={setCheckInCode}
+                  placeholder={checkedIn ? 'Presença confirmada' : ''}
+                  editable={!checkedIn}
+                  autoCapitalize="characters"
+                />
+              </Input.Root>
+              <ButtonDefault
+                title="Confirmar Presença"
+                style={styles.checkInBoxButton}
+                onPress={handleCheckIn}
+                disabled={checkedIn || !checkInCode.trim() || actionLoading}
+              />
+            </View>
+          )}
+
+          {/* Título e descrição */}
+          <View style={[styles.contentPad, {gap:33}]}>
+            <LabelTextBig>{activity.title}</LabelTextBig>
+            <SmallText>{activity.description}</SmallText>
+          </View>
+
+          {/* Ponto de encontro */}
+          <View style={[styles.contentPad, {marginTop:26}]}>
+            <LabelTextBig>Ponto de encontro</LabelTextBig>
+            <View style={styles.mapContainer}>
+              <MapView
+                style={styles.map}
+                loadingEnabled
+                scrollEnabled={false}
+                zoomEnabled={false}
+                cameraZoomRange={{minCenterCoordinateDistance: 17, maxCenterCoordinateDistance: 17}}
+                minZoomLevel={17}
+                initialRegion={{
+                  ...activity.address,
+                  latitudeDelta: 0.01,
+                  longitudeDelta: 0.01,
+                }}
+              >
+                <Marker 
+                  coordinate={activity.address} 
+                  title={activity.title}
+                  description={activity.description}
+                />
+              </MapView>
+            </View>
+            
+          </View>
+
+          {/* Participantes */}
+          <View style={styles.contentPad}>
+            <LabelTextBig>Participantes</LabelTextBig>
+
+            <ParticipantBubble
+              name={activity.creator.name}
+              isCreator
+              imageSource={creatorAvatarUri ? { uri: creatorAvatarUri } : profilePlaceholder}
+            />
+
+            {loadingParticipants ? (
+              <Loader />
+            ) : shownParticipants.length === 0 ? (
+              <SmallText style={styles.emptyParticipants}>Nenhum participante ainda.</SmallText>
+            ) : (
+              shownParticipants.map((p) => {
+                const pAvatarUri = resolveImageUrl(p.avatar);
+                return (
+                  <View key={p.id} style={styles.participantRow}>
+                    <View style={styles.participantBubbleWrap}>
+                      <ParticipantBubble
+                        name={p.name}
+                        isCreator={false}
+                        imageSource={pAvatarUri ? { uri: pAvatarUri } : profilePlaceholder}
+                      />
+                    </View>
+
+                    {/* {isCreator && activity.private && !isNear && ( */}
+                      <View style={styles.approvalButtons}>
+                        {p.subscriptionStatus === 'WAITING' && (
+                          <>
+                            <Pressable
+                              style={[styles.approvalBtn, styles.approvalBtnApprove]}
+                              onPress={() => handleApprove(p.id, true)}
+                            >
+                              <HeartIcon weight='bold' size={14} color={colors.white} />
+                            </Pressable>
+                            <Pressable
+                              style={[styles.approvalBtn, styles.approvalBtnReject]}
+                              onPress={() => handleApprove(p.id, false)}
+                            >
+                              <XIcon weight='bold' size={14} color={colors.white} />
+                            </Pressable>
+                          </>
+                        )}
+                        {p.subscriptionStatus === 'APPROVED' && (
+                          <View style={[styles.approvalBtn, styles.approvalBtnApprove, styles.approvalBtnFaded]}>
+                            <HeartIcon weight='bold' size={14} color={colors.white} />
+                          </View>
+                        )}
+                        {p.subscriptionStatus === 'REJECTED' && (
+                          <View style={[styles.approvalBtn, styles.approvalBtnReject, styles.approvalBtnFaded]}>
+                            <XIcon weight='bold' size={14} color={colors.white} />
+                          </View>
+                        )}
+                      </View>
+                    {/* )} */}
+                  </View>
+                );
+              })
+            )}
+          </View>
+
+          <View style={{ height: actionNode ? 96 : 32 }} />
+        </View>
+      {/* </FormScreenContainer> */}
       </ScrollView>
 
       {/* Área de ação fixa no rodapé */}
@@ -390,48 +396,62 @@ export default function ActivityDetail() {
 }
 
 const styles = StyleSheet.create({
+  content: {
+    gap: 22,
+    paddingHorizontal:20,
+    paddingTop:40,
+    paddingBottom: 8,
+  },
   // ── Scroll ────────────────────────────────────────────────────────────────
   scroll: {
     flex: 1,
   },
   scrollContent: {
-    paddingTop:40,
+    //paddingTop:40,
     paddingBottom: 8,
   },
+  // scrollContent: {
+  //   paddingTop:40,
+  //   paddingBottom: 8,
+  // },
   // ── Código de confirmação (criador) ───────────────────────────────────────
   confirmationBox: {
-    marginHorizontal: 16,
-    marginBottom: 16,
+    //marginHorizontal: 16,
+    //marginBottom: 16,
     backgroundColor: colors.surface,
     borderRadius: 12,
     padding: 16,
     gap: 8,
     alignItems: 'center',
+    //marginBottom:8,
   },
   confirmationLabel: {
-    color: colors.textBody,
-    fontFamily: 'DMSans-SemiBold',
-    fontSize: 14,
+    alignSelf: 'flex-start',
   },
   confirmationCode: {
     fontFamily: 'DMSans-Bold',
-    fontSize: 28,
+    fontSize: 24,
     color: colors.textDisplay,
     letterSpacing: 4,
   },
 
   // ── Check-in inline (participante) ───────────────────────────────────────
   checkInBox: {
-    marginHorizontal: 16,
-    marginBottom: 16,
-    gap: 12,
+    //marginHorizontal: 16,
+    //marginBottom: 16,
+    gap: 24,
+  },
+  checkInBoxButton: {
+    //marginBottom:8,
+    width:'90%',
+    alignSelf:'center'
   },
 
   // ── Conteúdo geral ────────────────────────────────────────────────────────
   contentPad: {
-    paddingHorizontal: 16,
-    marginTop: 20,
-    gap: 10,
+    //paddingHorizontal: 16,
+    //marginTop: 20,
+    gap: 12,
   },
   sectionHeader: {
     fontFamily: 'BebasNeue',
@@ -439,22 +459,22 @@ const styles = StyleSheet.create({
     color: '#191919',
     lineHeight: 24,
   },
-  activityTitle: {
-    fontFamily: 'BebasNeue',
-    fontSize: 20,
-    color: '#191919',
-    lineHeight: 24,
-  },
-  description: {
-    color: '#3a4750',
-    fontSize: 12,
-    lineHeight: 18,
-  },
+  // activityTitle: {
+  //   fontFamily: 'BebasNeue',
+  //   fontSize: 20,
+  //   color: '#191919',
+  //   lineHeight: 24,
+  // },
+  // description: {
+  //   color: '#3a4750',
+  //   fontSize: 12,
+  //   lineHeight: 18,
+  // },
 
   // ── Mapa ──────────────────────────────────────────────────────────────────
   mapContainer: {
     width:'100%',
-    minHeight:220,
+    minHeight:288,
     borderRadius:8,
     overflow: 'hidden',
     backgroundColor: 'white',
@@ -495,17 +515,20 @@ const styles = StyleSheet.create({
     backgroundColor: colors.brand,
   },
   approvalBtnReject: {
-    backgroundColor: '#E53E3E',
+    backgroundColor: colors.danger,
   },
   approvalBtnFaded: {
-    opacity: 0.4,
+    opacity: 0.6,
   },
 
   // ── Área de ação fixa ─────────────────────────────────────────────────────
   actionContainer: {
-    paddingHorizontal: 16,
+    //paddingHorizontal: 20,
+    width:'80%',
     paddingTop: 12,
     backgroundColor: colors.white,
+    alignSelf:'center',
+    gap:10
   },
   dangerBtn: {
     height: 48,

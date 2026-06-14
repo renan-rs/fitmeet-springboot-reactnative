@@ -47,6 +47,16 @@ export function LabelText({ text, children, style, ...rest}: CustomTextProps){
   )
 }
 
+export function LabelTextBig({ text, children, style, ...rest}: CustomTextProps){
+  return (
+    <Text 
+        style={[typography.labelTextBig, style]}
+        {...rest}>
+        {text || children}
+    </Text>
+  )
+}
+
 export function SmallText({ text, children, style, ...rest}: CustomTextProps){
   return (
     <Text 

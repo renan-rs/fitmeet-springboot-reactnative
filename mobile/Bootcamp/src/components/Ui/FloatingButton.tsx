@@ -32,7 +32,8 @@ const styles = StyleSheet.create({
         justifyContent:'center',
         alignItems: 'center',
         backgroundColor: colors.brand,
-        borderRadius: 60/2
+        borderRadius: 30,
+        boxShadow: '0px 0px 8px 2px rgba(0, 0, 0, 0.3)',
     },
     buttonPressed: {
         backgroundColor: colors.brandLight,

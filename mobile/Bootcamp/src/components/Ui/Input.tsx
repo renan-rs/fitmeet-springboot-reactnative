@@ -49,7 +49,7 @@ interface InputTextInputProps extends TextInputProps{
     isError?: boolean;
 }
 
-function InputTextInput({isError, ...rest}: InputTextInputProps){
+function InputTextInput({isError, style, ...rest}: InputTextInputProps){
 
     const [isFocused, setIsFocused] = useState(false);
 
@@ -64,7 +64,8 @@ function InputTextInput({isError, ...rest}: InputTextInputProps){
                 typography.bodyText,
                 styles.textInput,
                 isFocused && styles.textInputFocused,
-                isError && styles.textInputError
+                isError && styles.textInputError,
+                {...style}
             ]}
             {...rest}
         >

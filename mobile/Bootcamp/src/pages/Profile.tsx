@@ -1,9 +1,9 @@
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useState } from 'react';
 import {
   View, StyleSheet, Image, Pressable, SectionList,
-  FlatList, useWindowDimensions 
+  FlatList, useWindowDimensions
 } from 'react-native';
-import { useNavigation } from '@react-navigation/native';
+import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { HomeStackParamList } from '../routes/types';
 import { NotePencilIcon, SignOutIcon } from 'phosphor-react-native';
@@ -52,9 +52,11 @@ export default function Profile() {
       { title: 'Histórico de Atividades', data: history },
     ];
 
-  useEffect(() => {
-    loadData();
-  }, []);
+  useFocusEffect(
+    useCallback(() => {
+      loadData();
+    }, [])
+  );
 
   async function loadData() {
     try {
