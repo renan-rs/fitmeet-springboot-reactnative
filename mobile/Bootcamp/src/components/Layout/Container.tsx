@@ -1,6 +1,4 @@
 import { StyleSheet, View } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
-
 
 interface ContainerProps {
     children?: React.ReactNode;
@@ -8,11 +6,11 @@ interface ContainerProps {
 
 export default function Container({ children }: ContainerProps) {
     return (
-        <SafeAreaView style={styles.container}>
+        <View style={styles.container}>
             {
                 children
             }
-        </SafeAreaView>
+        </View>
     );
 }
 
@@ -20,7 +18,7 @@ export default function Container({ children }: ContainerProps) {
 const styles = StyleSheet.create({
     container: {
         flex: 1,
-        backgroundColor: 'white',
-        paddingHorizontal: 16,
+        backgroundColor: '#fff',
+        //paddingHorizontal: 16,
     }
 });

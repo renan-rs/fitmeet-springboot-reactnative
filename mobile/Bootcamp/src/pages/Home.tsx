@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { View, StyleSheet, Pressable, ActivityIndicator } from 'react-native';
+import { View, StyleSheet } from 'react-native';
 import { FlatList } from 'react-native-gesture-handler';
 import { useNavigation } from '@react-navigation/native';
 import { StackNavigationProp } from '@react-navigation/stack';
@@ -11,14 +11,16 @@ import { HomeStackParamList } from '../routes/types';
 import { Activity, ActivityType } from '../types';
 import { getActivities, getTypes } from '../services/activityService';
 import { resolveImageUrl } from '../utils/resolveImageUrl';
-import { colors } from '../assets/theme';
 
-import HomeHeader from '../components/Layout/Header';
+import HomeHeader from '../components/Layout/HomeHeader';
 import useAppContext from '../hooks/useAppContext';
 import ActivityLargeCard from '../components/Activity/ActivityLargeCard';
-import ActivityTypeBubble from '../components/Ui/ActivityTypeBubble';
 import FloatingButton from '../components/Ui/FloatingButton';
-import { Subtitle, LabelText, BodyText } from '../components/Ui/Typography';
+import { BodyText, Subtitle } from '../components/Ui/Typography';
+import Container from '../components/Layout/Container';
+import SectionListHeader from '../components/Ui/SectionListHeader';
+import Loader from '../components/Ui/Loader';
+import ActivityTypeBubble from '../components/Ui/ActivityTypeBubble';
 
 const activityTypePlaceholder = require('../assets/images/activitytype_placeholder.jpg');
 const activityPlaceholder = require('../assets/images/activity_placeholder.jpg');
@@ -56,7 +58,7 @@ export default function Home() {
   }
 
   return (
-    <View style={styles.container}>
+    <Container>
       <HomeHeader profile={auth.user} onPressProfile={() => navigation.navigate('Profile')} />
 
       <FlatList
@@ -65,15 +67,13 @@ export default function Home() {
         contentContainerStyle={styles.listContent}
         showsVerticalScrollIndicator={false}
         ListHeaderComponent={
-          <View style={styles.sectionHeader}>
-            <Subtitle>Suas Recomendações</Subtitle>
-            <Pressable onPress={() => { /* TODO: navegar para lista completa */ }}>
-              <LabelText style={styles.verMais}>Ver mais</LabelText>
-            </Pressable>
-          </View>
+          <SectionListHeader 
+            title='Suas Recomendações'
+            onPress={() => { /* TODO */ }}
+          />
         }
         renderItem={({ item }) => (
-          <View style={{paddingHorizontal:16}}>
+          <View style={styles.cardWrapper}>
             <ActivityLargeCard
               isPrivate={item.private}
               imageSource={ resolveImageUrl(item.image) ? { uri: resolveImageUrl(item.image) } : activityPlaceholder }
@@ -87,10 +87,11 @@ export default function Home() {
         ItemSeparatorComponent={() => <View style={styles.itemSeparator} />}
         ListEmptyComponent={
           loading
-            ? <ActivityIndicator size="large" color={colors.brand} style={styles.loader} />
+            ? <Loader />
             : <BodyText style={styles.emptyText}>Nenhuma atividade encontrada.</BodyText>
         }
         ListFooterComponent={
+          // <ActivityTypeList title='Categorias' />
           <View style={styles.categoriesSection}>
             <Subtitle>Categorias</Subtitle>
             <FlatList
@@ -113,30 +114,17 @@ export default function Home() {
       />
 
       <FloatingButton icon={PlusIcon} />
-    </View>
+    </Container>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: colors.white,
-  },
   listContent: {
     paddingHorizontal: 16,
     paddingBottom: 90,
   },
-  sectionHeader: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'flex-end',
-    marginTop: 24,
-    marginBottom: 16,
-  },
-  verMais: {
-    fontFamily: 'BebasNeue',
-    fontSize: 15,
-    color: colors.textDisplay,
+  cardWrapper: {
+    paddingHorizontal: 16,
   },
   itemSeparator: {
     height: 24,

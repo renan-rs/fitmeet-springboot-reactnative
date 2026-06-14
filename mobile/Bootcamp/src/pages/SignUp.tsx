@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { View, StyleSheet, Pressable } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import { StackNavigationProp } from '@react-navigation/stack';
-import { CaretLeftIcon } from 'phosphor-react-native';
+import { CaretLeft } from 'phosphor-react-native';
 import { AxiosError } from 'axios';
 import Toast from 'react-native-toast-message';
 import FormScreenContainer from '../components/Layout/FormScreenContainer';
@@ -74,7 +74,7 @@ export default function SignUp() {
     <FormScreenContainer>
       <View style={styles.container}>
         <Pressable style={styles.backButton} onPress={() => navigation.goBack()}>
-          <CaretLeftIcon size={24} color={colors.textDisplay} />
+          <CaretLeft size={24} color={colors.textDisplay} />
         </Pressable>
 
         <View style={styles.header}>

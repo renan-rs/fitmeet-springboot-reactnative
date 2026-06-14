@@ -1,12 +1,14 @@
 import React, { useEffect, useState } from 'react';
 import {
   View, StyleSheet, ScrollView, Pressable, Text,
-  ActivityIndicator, Platform, KeyboardAvoidingView,
+  Platform, KeyboardAvoidingView,
 } from 'react-native';
 import MapView, { Marker } from 'react-native-maps';
 import { useNavigation, useRoute, RouteProp } from '@react-navigation/native';
 import { StackNavigationProp } from '@react-navigation/stack';
-import { CheckIcon, XIcon } from 'phosphor-react-native';
+import {
+  CheckIcon, XIcon
+} from 'phosphor-react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Toast from 'react-native-toast-message';
 
@@ -28,8 +30,9 @@ import { BodyText, SmallText } from '../components/Ui/Typography';
 import ParticipantBubble from '../components/Ui/ParticipantBubble';
 import { Input } from '../components/Ui/Input';
 import HeroHeader from '../components/Layout/HeroHeader';
+import Container from '../components/Layout/Container';
+import Loader from '../components/Ui/Loader';
 
-const activityPlaceholder = require('../assets/images/activity_placeholder.jpg');
 const profilePlaceholder = require('../assets/images/profile_temp.jpg');
 
 type NavProp = StackNavigationProp<HomeStackParamList, 'ActivityDetail'>;
@@ -100,6 +103,7 @@ export default function ActivityDetail() {
       setStatus(activity.private ? 'WAITING' : 'APPROVED');
       if (!activity.private) setParticipantCount((c) => c + 1);
       loadParticipants();
+      Toast.show({ type: 'success', text1: 'Inscrição realizada.' });
     } catch {
       Toast.show({ type: 'error', text1: 'Erro ao participar da atividade.' });
     } finally {
@@ -114,6 +118,7 @@ export default function ActivityDetail() {
       setStatus(null);
       setParticipantCount((c) => Math.max(0, c - 1));
       loadParticipants();
+      Toast.show({ type: 'success', text1: 'Desinscrição realizada.' });
     } catch {
       Toast.show({ type: 'error', text1: 'Erro ao desinscrever.' });
     } finally {
@@ -226,7 +231,7 @@ export default function ActivityDetail() {
       });
 
   return (
-    <View style={styles.container}>
+    <Container>
       {/* Hero image com botão voltar */}
       <HeroHeader 
         isPrivate={activity.private}
@@ -281,19 +286,28 @@ export default function ActivityDetail() {
         {/* Ponto de encontro */}
         <View style={styles.contentPad}>
           <Text style={styles.sectionHeader}>ponto de encontro</Text>
-          <MapView
-            style={styles.map}
-            scrollEnabled={false}
-            zoomEnabled={false}
-            initialRegion={{
-              latitude: activity.address.latitude,
-              longitude: activity.address.longitude,
-              latitudeDelta: 0.01,
-              longitudeDelta: 0.01,
-            }}
-          >
-            <Marker coordinate={activity.address} />
-          </MapView>
+          <View style={styles.mapContainer}>
+            <MapView
+              style={styles.map}
+              loadingEnabled
+              scrollEnabled={false}
+              zoomEnabled={false}
+              cameraZoomRange={{minCenterCoordinateDistance: 17, maxCenterCoordinateDistance: 17}}
+              minZoomLevel={17}
+              initialRegion={{
+                ...activity.address,
+                latitudeDelta: 0.01,
+                longitudeDelta: 0.01,
+              }}
+            >
+              <Marker 
+                coordinate={activity.address} 
+                title={activity.title}
+                description={activity.description}
+              />
+            </MapView>
+          </View>
+          
         </View>
 
         {/* Participantes */}
@@ -307,7 +321,7 @@ export default function ActivityDetail() {
           />
 
           {loadingParticipants ? (
-            <ActivityIndicator color={colors.brand} style={styles.participantsLoader} />
+            <Loader />
           ) : shownParticipants.length === 0 ? (
             <SmallText style={styles.emptyParticipants}>Nenhum participante ainda.</SmallText>
           ) : (
@@ -370,15 +384,11 @@ export default function ActivityDetail() {
           </View>
         </KeyboardAvoidingView>
       )}
-    </View>
+    </Container>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: colors.white,
-  },
   // ── Scroll ────────────────────────────────────────────────────────────────
   scroll: {
     flex: 1,
@@ -441,11 +451,16 @@ const styles = StyleSheet.create({
   },
 
   // ── Mapa ──────────────────────────────────────────────────────────────────
-  map: {
-    width: '100%',
-    height: 220,
-    borderRadius: 20,
+  mapContainer: {
+    width:'100%',
+    minHeight:220,
+    borderRadius:8,
     overflow: 'hidden',
+    backgroundColor: 'white',
+    //marginVertical:20
+  },
+  map: {
+    flex:1
   },
 
   // ── Participantes ─────────────────────────────────────────────────────────
@@ -490,8 +505,6 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
     paddingTop: 12,
     backgroundColor: colors.white,
-    borderTopWidth: 1,
-    borderTopColor: colors.border,
   },
   dangerBtn: {
     height: 48,

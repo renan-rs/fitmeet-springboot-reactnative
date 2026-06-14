@@ -1,4 +1,4 @@
-import { Pressable, PressableProps, StyleSheet, Text } from 'react-native'
+import { ButtonProps, Pressable, PressableProps, StyleSheet, Text } from 'react-native'
 import React from 'react'
 import { colors, typography } from '../../assets/theme'
 import { Icon } from 'phosphor-react-native'

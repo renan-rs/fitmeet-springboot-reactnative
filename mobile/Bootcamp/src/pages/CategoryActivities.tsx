@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import {
-  View, StyleSheet, Pressable, SectionList, ActivityIndicator,
+  View, StyleSheet, Pressable, SectionList 
 } from 'react-native';
 import { FlatList } from 'react-native-gesture-handler';
 import { useNavigation, useRoute, RouteProp } from '@react-navigation/native';
@@ -13,10 +13,11 @@ import { getActivities, getTypes, getCreatorActivitiesAll } from '../services/ac
 import { resolveImageUrl } from '../utils/resolveImageUrl';
 import { colors } from '../assets/theme';
 
-import ScreenHeader from '../components/Layout/ScreenHeader';
+import CommonHeader from '../components/Layout/CommonHeader';
 import ActivityLargeCard from '../components/Activity/ActivityLargeCard';
 import ActivityTypeBubble from '../components/Ui/ActivityTypeBubble';
 import { Subtitle, LabelText, BodyText } from '../components/Ui/Typography';
+import Loader from '../components/Ui/Loader';
 
 const activityTypePlaceholder = require('../assets/images/activitytype_placeholder.jpg');
 const activityPlaceholder = require('../assets/images/activity_placeholder.jpg');
@@ -103,7 +104,7 @@ export default function CategoryActivities() {
 
   return (
     <View style={styles.container}>
-      <ScreenHeader
+      <CommonHeader
         title={selectedType?.name ?? 'Categoria'}
         onBack={() => navigation.goBack()}
       />
@@ -140,7 +141,7 @@ export default function CategoryActivities() {
         showsVerticalScrollIndicator={false}
         contentContainerStyle={styles.listContent}
         ListHeaderComponent={
-          loading ? <ActivityIndicator color={colors.brand} style={styles.loader} /> : null
+          loading ? <Loader /> : null
         }
         renderSectionHeader={({ section }) => (
           <View style={styles.sectionHeader}>

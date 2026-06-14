@@ -1,10 +1,11 @@
 import React, { useEffect, useState } from 'react';
 import {
-  View, StyleSheet, Image, Pressable, ScrollView, Alert, ActivityIndicator,
+  View, StyleSheet, Image, Pressable, ScrollView, Alert, 
+  ActivityIndicator
 } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import { StackNavigationProp } from '@react-navigation/stack';
-import { CaretLeftIcon, CameraIcon, NotePencilIcon } from 'phosphor-react-native';
+import { CameraIcon, NotePencilIcon } from 'phosphor-react-native';
 import { Asset, launchImageLibrary } from 'react-native-image-picker';
 import { AxiosError } from 'axios';
 import Toast from 'react-native-toast-message';
@@ -18,11 +19,13 @@ import { resolveImageUrl } from '../utils/resolveImageUrl';
 import useAppContext from '../hooks/useAppContext';
 import { colors } from '../assets/theme';
 import FormScreenContainer from '../components/Layout/FormScreenContainer';
-import { Title, LabelText, SmallText } from '../components/Ui/Typography';
+import { Title, SmallText } from '../components/Ui/Typography';
 import { Input } from '../components/Ui/Input';
 import { ButtonDefault, ButtonTransparent } from '../components/Ui/CustomButtons';
 import ActivityTypeBubble from '../components/Ui/ActivityTypeBubble';
-import PreferencesModal from '../components/Layout/PreferencesModal';
+import CommonHeader from '../components/Layout/CommonHeader';
+import Container from '../components/Layout/Container';
+import PreferencesModalFull from '../components/Layout/PreferencesModalFull';
 
 const profilePlaceholder = require('../assets/images/profile_temp.jpg');
 const activityTypePlaceholder = require('../assets/images/activitytype_placeholder.jpg');
@@ -61,12 +64,6 @@ export default function EditProfile() {
       Toast.show({ type: 'error', text1: 'Erro ao carregar preferências.' });
     }
   }
-
-  // function toggleType(id: string) {
-  //   setSelectedTypeIds((prev) =>
-  //     prev.includes(id) ? prev.filter((t) => t !== id) : [...prev, id],
-  //   );
-  // }
 
   async function handlePickAvatar() {
     const hasPermission = await requestGalleryPermission();
@@ -151,159 +148,143 @@ export default function EditProfile() {
   }
 
   return (
-    <FormScreenContainer>
-      <View style={styles.container}>
+    <Container>
+      {/* Header */}
+        <CommonHeader 
+          title="Atualizar perfil"
+          onBack={navigation.goBack}
+        />
 
-        {/* Header */}
-        <View style={styles.header}>
-          <Pressable onPress={() => navigation.goBack()} hitSlop={8}>
-            <CaretLeftIcon size={24} color={colors.textDisplay} />
+      <FormScreenContainer>
+        <View style={styles.content}>
+          {/* Avatar com overlay de câmera — upload imediato ao selecionar */}
+          <Pressable style={styles.avatarWrapper} onPress={handlePickAvatar} disabled={uploadingAvatar}>
+            <Image
+              source={avatarUri ? { uri: avatarUri } : profilePlaceholder}
+              style={styles.avatar}
+            />
+            {uploadingAvatar ? (
+              <View style={styles.uploadingOverlay}>
+                <ActivityIndicator color={colors.white} size="large" />
+              </View>
+            ) : (
+              <View style={styles.cameraOverlay}>
+                <CameraIcon size={26} color={colors.white} weight="fill" />
+              </View>
+            )}
           </Pressable>
-          <Title style={styles.headerTitle}>Atualizar Perfil</Title>
-          <View style={styles.headerSpacer} />
-        </View>
 
-        {/* Avatar com overlay de câmera — upload imediato ao selecionar */}
-        <Pressable style={styles.avatarWrapper} onPress={handlePickAvatar} disabled={uploadingAvatar}>
-          <Image
-            source={avatarUri ? { uri: avatarUri } : profilePlaceholder}
-            style={styles.avatar}
-          />
-          {uploadingAvatar ? (
-            <View style={styles.uploadingOverlay}>
-              <ActivityIndicator color={colors.white} size="large" />
-            </View>
-          ) : (
-            <View style={styles.cameraOverlay}>
-              <CameraIcon size={26} color={colors.white} weight="fill" />
-            </View>
-          )}
-        </Pressable>
+          {/* Formulário — salvo via PUT /user/update */}
+          <View style={styles.form}>
+            <Input.Root isError={nameError}>
+              <Input.Label required>Nome Completo</Input.Label>
+              <Input.TextInput
+                value={name}
+                onChangeText={(t) => { setName(t); setNameError(false); }}
+                placeholder="Ex.: Joao Pessoa"
+              />
+              <Input.ErrorMessage>O nome é obrigatório</Input.ErrorMessage>
+            </Input.Root>
 
-        {/* Formulário — salvo via PUT /user/update */}
-        <View style={styles.form}>
-          <Input.Root isError={nameError}>
-            <Input.Label required>Nome Completo</Input.Label>
-            <Input.TextInput
-              value={name}
-              onChangeText={(t) => { setName(t); setNameError(false); }}
-              placeholder="Ex.: Joao Pessoa"
-            />
-            <Input.ErrorMessage>O nome é obrigatório</Input.ErrorMessage>
-          </Input.Root>
+            <Input.Root isError={false}>
+              <Input.Label>CPF</Input.Label>
+              <Input.TextInput
+                value={user?.cpf ?? ''}
+                editable={false}
+                style={styles.disabledInput}
+                placeholder="CPF"
+              />
+            </Input.Root>
 
-          <Input.Root isError={false}>
-            <Input.Label>CPF</Input.Label>
-            <Input.TextInput
-              value={user?.cpf ?? ''}
-              editable={false}
-              style={styles.disabledInput}
-              placeholder="CPF"
-            />
-          </Input.Root>
+            <Input.Root isError={emailError}>
+              <Input.Label required>E-mail</Input.Label>
+              <Input.TextInput
+                value={email}
+                onChangeText={(t) => { setEmail(t); setEmailError(false); }}
+                placeholder="Ex.: nome@email.com"
+                autoCapitalize="none"
+                keyboardType="email-address"
+              />
+              <Input.ErrorMessage>O e-mail é obrigatório</Input.ErrorMessage>
+            </Input.Root>
 
-          <Input.Root isError={emailError}>
-            <Input.Label required>E-mail</Input.Label>
-            <Input.TextInput
-              value={email}
-              onChangeText={(t) => { setEmail(t); setEmailError(false); }}
-              placeholder="Ex.: nome@email.com"
-              autoCapitalize="none"
-              keyboardType="email-address"
-            />
-            <Input.ErrorMessage>O e-mail é obrigatório</Input.ErrorMessage>
-          </Input.Root>
-
-          <Input.Root isError={false}>
-            <Input.Label>Senha</Input.Label>
-            <Input.TextInput
-              value={password}
-              onChangeText={setPassword}
-              placeholder="Ex.: nome123"
-              secureTextEntry
-              autoCapitalize="none"
-            />
-          </Input.Root>
-        </View>
-
-        {/* Preferências — exibe apenas as preferências do usuário (selected=true) */}
-        <View style={styles.prefsSection}>
-          <View style={styles.prefsHeader}>
-            <Title style={styles.prefsTitle}>Preferências</Title>
-            <Pressable onPress={() => setPrefsModalVisible(true)} hitSlop={8}>
-              <NotePencilIcon size={22} color={colors.textDisplay} />
-            </Pressable>
+            <Input.Root isError={false}>
+              <Input.Label>Senha</Input.Label>
+              <Input.TextInput
+                value={password}
+                onChangeText={setPassword}
+                placeholder="Ex.: nome123"
+                secureTextEntry
+                autoCapitalize="none"
+              />
+            </Input.Root>
           </View>
-          {preferences.length > 0 ? (
-            <ScrollView
-              horizontal
-              showsHorizontalScrollIndicator={false}
-              contentContainerStyle={styles.prefsList}
-            >
-              {preferences.map((pref) => {
-                const type = activityTypes.find((t) => t.id === pref.typeId);
-                const imgUri = resolveImageUrl(type?.image);
-                return (
-                  <ActivityTypeBubble
-                    key={pref.typeId}
-                    title={pref.typeName}
-                    imageSource={imgUri ? { uri: imgUri } : activityTypePlaceholder}
-                    selected={false}
-                  />
-                );
-              })}
-            </ScrollView>
-          ) : (
-            <SmallText style={styles.prefsEmpty}>Nenhuma preferência definida.</SmallText>
-          )}
+
+          {/* Preferências — exibe apenas as preferências do usuário (selected=true) */}
+          <View style={styles.prefsSection}>
+            <View style={styles.prefsHeader}>
+              <Title style={styles.prefsTitle}>Preferências</Title>
+              <Pressable onPress={() => setPrefsModalVisible(true)} hitSlop={8}>
+                <NotePencilIcon size={22} color={colors.textDisplay} />
+              </Pressable>
+            </View>
+            {preferences.length > 0 ? (
+              <ScrollView
+                horizontal
+                showsHorizontalScrollIndicator={false}
+                contentContainerStyle={styles.prefsList}
+              >
+                {preferences.map((pref) => {
+                  const type = activityTypes.find((t) => t.id === pref.typeId);
+                  const imgUri = resolveImageUrl(type?.image);
+                  return (
+                    <ActivityTypeBubble
+                      key={pref.typeId}
+                      title={pref.typeName}
+                      imageSource={imgUri ? { uri: imgUri } : activityTypePlaceholder}
+                      selected={false}
+                    />
+                  );
+                })}
+              </ScrollView>
+            ) : (
+              <SmallText style={styles.prefsEmpty}>Nenhuma preferência definida.</SmallText>
+            )}
+          </View>
+
+          {/* Ações */}
+          <ButtonDefault
+            title={saving ? 'Salvando...' : 'Salvar'}
+            style={styles.buttons}
+            onPress={handleSave}
+            disabled={saving}
+          />
+
+          <ButtonTransparent
+            title='Desativar Conta'
+            style={styles.buttons}
+            onPress={handleDeactivate}
+          />
         </View>
+      </FormScreenContainer>
 
-        {/* Ações */}
-        <ButtonDefault
-          title={saving ? 'Salvando...' : 'Salvar'}
-          style={styles.saveButton}
-          onPress={handleSave}
-          disabled={saving}
-        />
-
-        <ButtonTransparent 
-          title='Desativar Conta'
-          onPress={handleDeactivate}
-        />
-
-      </View>
-
-      <PreferencesModal
+      <PreferencesModalFull
         visible={prefsModalVisible}
         currentPreferences={preferences}
         onClose={() => setPrefsModalVisible(false)}
         onSaved={loadData}
       />
-    </FormScreenContainer>
+      
+    </Container>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
-    padding: 24,
+  content: {
+    paddingHorizontal:24,
+    paddingTop:20,
     paddingBottom: 40,
   },
-
-  // ── Header ───────────────────────────────────────────────────────────────
-  header: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    marginTop: 8,
-    marginBottom: 32,
-  },
-  headerTitle: {
-    flex: 1,
-    textAlign: 'center',
-  },
-  headerSpacer: {
-    width: 24,
-  },
-
   // ── Avatar ────────────────────────────────────────────────────────────────
   avatarWrapper: {
     alignSelf: 'center',
@@ -368,9 +349,9 @@ const styles = StyleSheet.create({
   },
 
   // ── Ações ─────────────────────────────────────────────────────────────────
-  saveButton: {
+  buttons: {
     width: '85%',
-    alignSelf:'center',
     marginBottom: 16,
+    alignSelf:'center'
   },
 });

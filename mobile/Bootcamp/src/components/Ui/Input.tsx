@@ -119,7 +119,6 @@ const styles = StyleSheet.create({
         borderColor: colors.inputBorder,
         borderRadius: 8,
         paddingHorizontal: 20,
-        //marginTop: 6
     },
     textInputFocused: {
         borderColor: '#D4D4D4'

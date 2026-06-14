@@ -1,9 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import {
   View, StyleSheet, Modal as RNModal, Pressable,
-  ActivityIndicator, useWindowDimensions,
+  FlatList, useWindowDimensions 
 } from 'react-native';
-import { FlatList } from 'react-native-gesture-handler';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { CaretLeftIcon } from 'phosphor-react-native';
 import Toast from 'react-native-toast-message';
@@ -14,12 +13,13 @@ import { definePreferences } from '../../services/userService';
 import { resolveImageUrl } from '../../utils/resolveImageUrl';
 import { colors } from '../../assets/theme';
 import { Title } from '../Ui/Typography';
-import ActivityTypeBubble from '../Ui/ActivityTypeBubble';
+import ActivityTypeBubble from '../Ui//ActivityTypeBubble';
 import { ButtonDefault, ButtonTransparent } from '../Ui/CustomButtons';
+import Loader from '../Ui/Loader';
 
 const activityTypePlaceholder = require('../../assets/images/activitytype_placeholder.jpg');
 
-interface PreferencesModalProps {
+interface PreferencesModalFullProps {
   visible: boolean;
   currentPreferences: UserPreference[];
   isHome?: boolean;
@@ -27,9 +27,9 @@ interface PreferencesModalProps {
   onSaved: () => void;
 }
 
-export default function PreferencesModal({ visible, currentPreferences, isHome, onClose, onSaved }: PreferencesModalProps) {
+export default function PreferencesModalFull({ visible, currentPreferences, isHome, onClose, onSaved }: PreferencesModalFullProps) {
   const insets = useSafeAreaInsets();
-  const { width: screenWidth } = useWindowDimensions();
+  //const { width: screenWidth } = useWindowDimensions();
 
   const [types, setTypes] = useState<ActivityType[]>([]);
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
@@ -78,8 +78,16 @@ export default function PreferencesModal({ visible, currentPreferences, isHome, 
   //const columnWidth = screenWidth / 2;
 
   return (
-    <RNModal visible={visible} transparent animationType="slide" onRequestClose={onClose}>
-      <View style={[styles.container, { paddingTop: insets.top }]}>
+    <RNModal 
+      visible={visible} 
+      animationType="slide" 
+      onRequestClose={onClose}
+      transparent={false}
+      presentationStyle='fullScreen'
+      statusBarTranslucent={true}
+    >
+      <View style={[styles.modalContainer, { paddingTop: insets.top, paddingBottom: insets.bottom + 20}]}>
+        <View style={styles.spacer} />
         {
           !isHome && (
             <Pressable onPress={onClose} hitSlop={8}>
@@ -88,14 +96,15 @@ export default function PreferencesModal({ visible, currentPreferences, isHome, 
           )
         }
         <Title style={isHome && {paddingTop:50}}>Selecione seu tipo favorito</Title>
-
         {loading ? (
-          <ActivityIndicator color={colors.brand} size="large" style={styles.loader} />
+          <Loader />
         ) : (
           <FlatList
             data={types}
             keyExtractor={(item) => item.id}
             contentContainerStyle={styles.listContent}
+            numColumns={2}
+            columnWrapperStyle={styles.listColumnContent}
             showsVerticalScrollIndicator={false}
             renderItem={({ item }) => {
               const imgUri = resolveImageUrl(item.image);
@@ -113,8 +122,7 @@ export default function PreferencesModal({ visible, currentPreferences, isHome, 
             }}
           />
         )}
-
-        <View style={[styles.footer, { paddingBottom: insets.bottom + 16 }]}>
+        <View style={[styles.footer]}>
           <ButtonDefault
             title={saving ? 'Salvando...' : 'Salvar'}
             style={styles.buttonsModal}
@@ -131,37 +139,43 @@ export default function PreferencesModal({ visible, currentPreferences, isHome, 
             )
           }
         </View>
-
       </View>
+
     </RNModal>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: colors.white,
-    paddingHorizontal: 32,
-    gap:43
+  modalContainer: {
+    flex:1,
+    backgroundColor: '#ffffff',
+    gap:30,
+    paddingHorizontal:32
+  },
+  spacer:{
+    height:10
+  },
+  listContent: {
+    marginTop:10,
+    flex:1,
+    alignItems:'center',
+    gap:30,
+    //borderWidth:1
+  },
+  listColumnContent:{
+    minWidth:'100%', 
+    justifyContent:'space-between'
   },
   loader: {
     marginTop: 40,
   },
-  listContent: {
-    flex:1,
-    justifyContent:'space-evenly',
-    alignItems:'center',
-    paddingBottom: 24,
-    flexWrap:'wrap',
-    flexDirection:'row', 
+  footer: {
+    marginTop: 'auto', // mantem o footer no bottom
     gap:20,
   },
-  footer: {
-    paddingTop: 16,
-    gap:20
-  },
   buttonsModal: {
-    width:'90%', 
-    alignSelf:'center'
+    width:'auto',
+    minWidth:'70%',
+    alignSelf: 'center',
   }
 });
