@@ -12,7 +12,7 @@ Desenvolvido por **Renan Araujo Siqueira** como projeto do **Bootcamp SysMap Ful
 /
 ├── backend/    # API REST — Java 25 + Spring Boot
 ├── frontend/   # React 19 + Vite + TypeScript
-└── mobile/     # Em breve
+└── mobile/     # React Native
 ```
 
 ---
@@ -111,6 +111,36 @@ Aplicação disponível em `http://localhost:5173`
 
 ---
 
+---
+
 ## Mobile
 
-> Em desenvolvimento.
+Aplicação Android desenvolvida em **React Native 0.85 + TypeScript**. Consome o mesmo backend do módulo de frontend (via Docker).
+
+Veja o [README do mobile](./mobile/Bootcamp/README.md) para instruções completas de como rodar.
+
+### Início rápido
+
+```bash
+cd mobile/Bootcamp
+
+# Subir o backend (compose.yml já incluso na pasta)
+docker compose up -d
+
+# Instalar dependências
+npm install
+
+# Rodar no emulador Android
+npm run android
+```
+
+### Observação de rede
+
+O emulador Android não acessa `localhost`. O projeto usa `10.0.2.2` hardcoded em `src/api/api.ts`, que é o endereço do host no emulador. Para dispositivo físico, substituir pelo IP da máquina na rede.
+
+### Stack
+
+- React Native 0.85 + TypeScript
+- React Navigation (Stack)
+- Axios + react-native-keychain
+- react-native-maps, react-native-image-picker, phosphor-react-native

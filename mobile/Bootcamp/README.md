@@ -1,97 +1,152 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# FITMEET — Mobile
 
-# Getting Started
+Aplicação mobile da plataforma **FITMEET**, desenvolvida em **React Native** como parte do **Bootcamp SysMap Full Stack 2026**.
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+A plataforma permite que usuários se cadastrem, criem e participem de atividades físicas, realizem check-in, acompanhem XP, nível e conquistas.
 
-## Step 1: Start Metro
+> Focado em **Android**. iOS não foi validado.
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+---
 
-To start the Metro dev server, run the following command from the root of your React Native project:
+## Pré-requisitos
 
-```sh
-# Using npm
-npm start
+- Node.js LTS
+- npm
+- JDK 17 ou superior
+- Android Studio com Android SDK instalado
+- Emulador Android configurado (ou dispositivo físico)
+- Docker (para subir o backend)
 
-# OR using Yarn
-yarn start
+Siga o guia oficial de configuração do ambiente React Native antes de prosseguir:
+https://reactnative.dev/docs/set-up-your-environment
+
+---
+
+## Backend
+
+O mobile consome o **mesmo backend utilizado pelo módulo de frontend** do bootcamp (não o online). O arquivo `compose.yml` (mesmo do disponibilizado no módulo frontend) já está incluso nesta pasta e sobe três serviços:
+
+| Serviço    | Imagem                          | Porta |
+|------------|---------------------------------|-------|
+| API REST   | `igorsouzzza/bootcamp-2025-1`   | 3000  |
+| PostgreSQL | `postgres`                      | 5432  |
+| LocalStack | `localstack/localstack:3.8.1`   | 4566  |
+
+### Subir o backend
+
+```bash
+# Na pasta mobile/Bootcamp/
+docker compose up -d
 ```
 
-## Step 2: Build and run your app
+Aguarde todos os containers iniciarem. A API ficará disponível em `http://localhost:3000`.
 
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
+### Derrubar o backend
 
-### Android
+```bash
+docker compose down
+```
 
-```sh
-# Using npm
+---
+
+## Endereços no emulador Android
+
+O emulador Android **não enxerga `localhost`** da máquina host. O endereço correto é `10.0.2.2`, que já está configurado de forma hardcoded no projeto:
+
+| Recurso        | URL no emulador                          |
+|----------------|------------------------------------------|
+| API REST       | `http://10.0.2.2:3000`                  |
+| Imagens (S3)   | `http://10.0.2.2:4566/bootcamp/<file>`  |
+
+Esses valores estão definidos em `src/api/api.ts`. Se for rodar em **dispositivo físico**, substitua `10.0.2.2` pelo IP da sua máquina na rede local.
+
+---
+
+## Instalação e execução
+
+### 1. Instalar dependências
+
+```bash
+npm install
+```
+
+### 2. Subir o backend (se ainda não estiver rodando)
+
+```bash
+docker compose up -d
+```
+
+### 3. Iniciar o Metro (bundler)
+
+```bash
+npm start
+```
+
+### 4. Rodar no Android (em outro terminal)
+
+```bash
+npm run android
+```
+
+O app será instalado e aberto automaticamente no emulador ou dispositivo conectado.
+
+---
+
+## Outros comandos
+
+```bash
+# Iniciar Metro e abrir o app Android em um só comando
 npm run android
 
-# OR using Yarn
-yarn android
+# Apenas o Metro (bundler JS)
+npm start
+
+
+# Limpar cache do Metro
+npm start -- --reset-cache
 ```
 
-### iOS
+---
 
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
+## Troubleshooting
 
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
-
-```sh
-bundle install
+**App não conecta à API**
+- Confirme que o backend está rodando: `docker compose ps`, e o bucket do localstack foi criado. (LocalStack nao persiste no docker)
+- Verifique que está usando emulador (IP `10.0.2.2`) e não dispositivo físico com `localhost`
+- Verifique se inseriu a API KEY do Google maps ao arquivo /mobile/bootcamp/android/app/src/main/AndroidManifest, na chave:
+```
+<meta-data
+        android:name="com.google.android.geo.API_KEY"
+        android:value="<chave_api_aqui>"/>
 ```
 
-Then, and every time you update your native dependencies, run:
-
-```sh
-bundle exec pod install
+**Metro travado ou módulo não encontrado**
+```bash
+npm start -- --reset-cache
 ```
 
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
-
-```sh
-# Using npm
-npm run ios
-
-# OR using Yarn
-yarn ios
+**Build Android falha**
+```bash
+cd android && ./gradlew clean && cd ..
+npm run android
 ```
 
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
+---
 
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
+## Stack
 
-## Step 3: Modify your app
-
-Now that you have successfully run the app, let's make changes!
-
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
-
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
-
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
-
-## Congratulations! :tada:
-
-You've successfully run and modified your React Native App. :partying_face:
-
-### Now what?
-
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
-
-# Troubleshooting
-
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
-
-# Learn More
-
-To learn more about React Native, take a look at the following resources:
-
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+| Tecnologia | Versão | Uso |
+|---|---|---|
+| React Native | 0.85.3 | Framework mobile |
+| React | 19.2.3 | UI |
+| TypeScript | 5.x | Tipagem |
+| React Navigation (Stack) | 7.x | Navegação |
+| Axios | 1.x | Requisições HTTP |
+| react-native-keychain | 10.x | Persistência de token |
+| react-native-maps | 1.x | Mapas |
+| react-native-image-picker | 8.x | Seleção de imagem |
+| phosphor-react-native | 3.x | Ícones |
+| react-native-toast-message | 2.x | Notificações |
+| react-native-safe-area-context | 5.x | Safe areas |
+| react-native-gesture-handler | 3.x | Gestos e FlatList |
+| react-native-svg | 15.x | SVG |
