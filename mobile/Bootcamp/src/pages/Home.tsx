@@ -8,8 +8,9 @@ import Toast from 'react-native-toast-message';
 
 import { HomeStackParamList } from '../routes/types';
 
-import { Activity, ActivityType } from '../types';
+import { Activity, ActivityType, UserPreference } from '../types';
 import { getActivities, getTypes } from '../services/activityService';
+import { getPreferences } from '../services/userService';
 import { resolveImageUrl } from '../utils/resolveImageUrl';
 import { colors } from '../assets/theme';
 
@@ -23,6 +24,7 @@ import SectionListHeader from '../components/Ui/SectionListHeader';
 import ActivityTypeList from '../components/Ui/ActivityTypeList';
 import Loader from '../components/Ui/Loader';
 import ActivityTypeBubble from '../components/Ui/ActivityTypeBubble';
+import PreferencesModalFull from '../components/Layout/PreferencesModalFull';
 
 const activityTypePlaceholder = require('../assets/images/activitytype_placeholder.jpg');
 const activityPlaceholder = require('../assets/images/activity_placeholder.jpg');
@@ -35,6 +37,8 @@ export default function Home() {
   const [activities, setActivities] = useState<Activity[]>([]);
   const [types, setTypes] = useState<ActivityType[]>([]);
   const [loading, setLoading] = useState(true);
+  const [prefsModalVisible, setPrefsModalVisible] = useState(false);
+  const [currentPreferences, setCurrentPreferences] = useState<UserPreference[]>([]);
 
   // pra rerender quando volta após abrir e editar uma atividade
   useFocusEffect(
@@ -45,12 +49,15 @@ export default function Home() {
 
   async function loadData() {
     try {
-      const [activitiesData, typesData] = await Promise.all([
+      const [activitiesData, typesData, prefs] = await Promise.all([
         getActivities({ page: 1, pageSize: 2 }),
         getTypes(),
+        getPreferences(),
       ]);
       setActivities(activitiesData.activities);
       setTypes(typesData);
+      setCurrentPreferences(prefs);
+      if (prefs.length === 0) setPrefsModalVisible(true);
     } catch {
       Toast.show({
         type: 'error',
@@ -119,6 +126,14 @@ export default function Home() {
       />
 
       <FloatingButton icon={PlusIcon} onPress={() => navigation.navigate('CreateActivity')} />
+
+      <PreferencesModalFull
+        visible={prefsModalVisible}
+        currentPreferences={currentPreferences}
+        isHome
+        onClose={() => setPrefsModalVisible(false)}
+        onSaved={loadData}
+      />
     </Container>
   );
 }
