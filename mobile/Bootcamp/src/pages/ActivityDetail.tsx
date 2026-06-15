@@ -211,11 +211,12 @@ export default function ActivityDetail() {
 
     if (isCancelled) return null;
     if (isEnded) {
-      return (
-        <View style={styles.endedParticipantBtn}>
-          <Text style={styles.endedParticipantText}>Atividade finalizada</Text>
-        </View>
-      );
+      return null;
+      // return (
+      //   <View style={styles.endedParticipantBtn}>
+      //     <Text style={styles.endedParticipantText}>Atividade finalizada</Text>
+      //   </View>
+      // );
     }
     if (showCheckInInline) return null;
     if (status === 'REJECTED') {
@@ -226,7 +227,6 @@ export default function ActivityDetail() {
       );
     }
     if (isStarted) {
-      //return <ButtonDefault title="Atividade em andamento" disabled />;
       return (
         <View style={styles.endedParticipantBtn}>
           <Text style={styles.endedParticipantText}>Atividade em andamento</Text>
