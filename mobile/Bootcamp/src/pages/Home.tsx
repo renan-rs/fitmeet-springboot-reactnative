@@ -79,9 +79,12 @@ export default function Home() {
         contentContainerStyle={styles.listContent}
         showsVerticalScrollIndicator={false}
         ListHeaderComponent={
-          <SectionListHeader 
+          <SectionListHeader
             title='Suas Recomendações'
-            onPress={() => { /* TODO */ }}
+            onPress={() => navigation.navigate('ActivityList', {
+              title: 'Suas Recomendações',
+              fetcher: (p) => getActivities(p),
+            })}
           />
         }
         renderItem={({ item }) => (

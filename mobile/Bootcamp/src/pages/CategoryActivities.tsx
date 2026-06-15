@@ -35,6 +35,7 @@ export default function CategoryActivities() {
   const [types, setTypes] = useState<ActivityType[]>([]);
   const [myActivities, setMyActivities] = useState<Activity[]>([]);
   const [communityActivities, setCommunityActivities] = useState<Activity[]>([]);
+  const [hasMoreCommunity, setHasMoreCommunity] = useState(false);
   const [loading, setLoading] = useState(true);
 
   const selectedType = types.find((t) => t.id === selectedTypeId);
@@ -42,7 +43,7 @@ export default function CategoryActivities() {
   const sections: Section[] = loading
     ? []
     : [
-        { title: 'Suas atividades', data: myActivities },
+        { title: 'Suas atividades', data: myActivities.slice(0, 2) },
         { title: 'Atividades da comunidade', data: communityActivities },
       ];
 
@@ -81,13 +82,12 @@ export default function CategoryActivities() {
 
       const [allMine, community] = await Promise.all([
         getCreatorActivitiesAll(),
-        getActivities({ typeId: selectedTypeId, page: 1, pageSize: 50 }),
+        getActivities({ typeId: selectedTypeId, page: 1, pageSize: 2 }),
       ]);
 
-      setMyActivities(
-        typeName ? allMine.filter((a) => a.type === typeName) : allMine,
-      );
+      setMyActivities(typeName ? allMine.filter((a) => a.type === typeName) : allMine);
       setCommunityActivities(community.activities);
+      setHasMoreCommunity(community.next !== 0);
     } catch {
       Toast.show({ type: 'error', text1: 'Erro ao carregar atividades.' });
     } finally {
@@ -152,14 +152,32 @@ export default function CategoryActivities() {
         ListHeaderComponent={
           loading ? <Loader /> : null
         }
-        renderSectionHeader={({ section }) => (
-          <View style={styles.sectionHeader}>
-            <Subtitle>{section.title}</Subtitle>
-            <Pressable onPress={() => { /* TODO */ }}>
-              <LabelText style={styles.verMais}>Ver mais</LabelText>
-            </Pressable>
-          </View>
-        )}
+        renderSectionHeader={({ section }) => {
+          const isMine = section.title === 'Suas atividades';
+          const showMore = isMine ? myActivities.length > 2 : hasMoreCommunity;
+          return (
+            <View style={styles.sectionHeader}>
+              <Subtitle>{section.title}</Subtitle>
+              {showMore && (
+                <Pressable onPress={() => {
+                  if (isMine) {
+                    navigation.navigate('ActivityList', {
+                      title: 'Suas atividades',
+                      items: myActivities,
+                    });
+                  } else {
+                    navigation.navigate('ActivityList', {
+                      title: 'Atividades da comunidade',
+                      fetcher: (p) => getActivities({ ...p, typeId: selectedTypeId }),
+                    });
+                  }
+                }}>
+                  <LabelText style={styles.verMais}>Ver mais</LabelText>
+                </Pressable>
+              )}
+            </View>
+          );
+        }}
         renderItem={({ item }) => renderActivityItem(item)}
         renderSectionFooter={({ section }) => {
           if (section.data.length > 0) return null;

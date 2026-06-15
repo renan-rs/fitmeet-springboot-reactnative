@@ -7,7 +7,7 @@ import EditProfile from '../pages/EditProfile';
 import CategoryActivities from '../pages/CategoryActivities';
 import ActivityDetail from '../pages/ActivityDetail';
 import CreateActivity from '../pages/CreateActivity';
-
+import ActivityList from '../pages/ActivityList';
 
 const Stack = createStackNavigator<HomeStackParamList>();
 
@@ -21,6 +21,7 @@ export default function HomeStackNavigator() {
         <Stack.Screen name="ActivityDetail" component={ActivityDetail} />
         <Stack.Screen name="CreateActivity" component={CreateActivity} />
         <Stack.Screen name="EditActivity" component={CreateActivity} />
+        <Stack.Screen name="ActivityList" component={ActivityList} />
     </Stack.Navigator>
   )
 }

@@ -1,5 +1,5 @@
 import { NavigatorScreenParams } from "@react-navigation/native";
-import { Activity } from "../types";
+import { Activity, PaginatedActivities } from "../types";
 
 export type AppStackParamList = {
     HomeStack: NavigatorScreenParams<HomeStackParamList>;
@@ -13,6 +13,11 @@ export type HomeStackParamList = {
     ActivityDetail: { activity: Activity };
     CreateActivity: undefined;
     EditActivity: { activity: Activity; onSave?: (updated: Activity) => void };
+    ActivityList: {
+        title: string;
+        fetcher?: (params: { page: number; pageSize: number }) => Promise<PaginatedActivities>;
+        items?: Activity[];
+    };
 }
 
 export type LoginStackParamList = {

@@ -41,6 +41,8 @@ export default function Profile() {
   const profile = auth.user;
   const [myActivities, setMyActivities] = useState<Activity[]>([]);
   const [history, setHistory] = useState<Activity[]>([]);
+  const [hasMoreMine, setHasMoreMine] = useState(false);
+  const [hasMoreHistory, setHasMoreHistory] = useState(false);
   const [loading, setLoading] = useState(true);
 
   const avatarUri = resolveImageUrl(profile?.avatar);
@@ -61,11 +63,13 @@ export default function Profile() {
   async function loadData() {
     try {
       const [myActs, histActs] = await Promise.all([
-        getCreatorActivities({ page: 1, pageSize: 50 }),
-        getParticipantActivities({ page: 1, pageSize: 50 }),
+        getCreatorActivities({ page: 1, pageSize: 2 }),
+        getParticipantActivities({ page: 1, pageSize: 2 }),
       ]);
       setMyActivities(myActs.activities);
       setHistory(histActs.activities);
+      setHasMoreMine(myActs.next !== 0);
+      setHasMoreHistory(histActs.next !== 0);
     } catch {
       Toast.show({ type: 'error', text1: 'Erro ao carregar perfil' });
     } finally {
@@ -139,9 +143,21 @@ export default function Profile() {
           loading ? <Loader /> : null
         }
         renderSectionHeader={({ section }) => (
-          <SectionListHeader 
+          <SectionListHeader
             title={section.title}
-            onPress={() => { /* TODO */ }}
+            onPress={
+              section.title === 'Suas atividades' && hasMoreMine
+                ? () => navigation.navigate('ActivityList', {
+                    title: 'Suas atividades',
+                    fetcher: (p) => getCreatorActivities(p),
+                  })
+                : section.title === 'Histórico de Atividades' && hasMoreHistory
+                ? () => navigation.navigate('ActivityList', {
+                    title: 'Histórico de Atividades',
+                    fetcher: (p) => getParticipantActivities(p),
+                  })
+                : undefined
+            }
           />
         )}
         renderItem={({ item }) => {
