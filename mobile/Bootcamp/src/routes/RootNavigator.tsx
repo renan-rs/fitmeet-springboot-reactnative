@@ -19,7 +19,7 @@ export default function RootNavigator(){
     const {auth: {isAuthenticated}} = useAppContext();
 
     useEffect(() => {
-        if(isAuthenticated === null){
+        if(isAuthenticated !== null){
             setIsLoading(false);
         }
     }, [isAuthenticated])

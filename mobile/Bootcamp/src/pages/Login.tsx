@@ -24,6 +24,7 @@ export default function Login() {
 
     const navigation = useNavigation<StackNavigationProp<LoginStackParamList>>();
     const { auth: { login } } = useAppContext();
+    const [loading, setLoading] = useState(false);
 
     function validateForm(): boolean {
         const eErr = validateEmail(email);
@@ -36,7 +37,7 @@ export default function Login() {
     async function handleLogin(){
         try{
             if(!validateForm()) return;
-
+            setLoading(true);
             await login(email, password);
 
         } catch (error) {
@@ -54,6 +55,8 @@ export default function Login() {
                 text1: 'Erro ao realizar login!',
                 text2: 'Houve um problema ao tentar realizar o login.'
             });
+        } finally {
+            setLoading(false);
         }
     }
 
@@ -101,9 +104,10 @@ export default function Login() {
                 </Input.Root>
                 
                 <ButtonDefault
-                    title='Entrar'
+                    title={loading ? 'Acessando...' : 'Entrar'}
                     style={styles.authButton}
                     onPress={handleLogin}
+                    disabled={loading}
                 />
 
                 <Pressable onPress={() => navigation.navigate('SignUp')}>
