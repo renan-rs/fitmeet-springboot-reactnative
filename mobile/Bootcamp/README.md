@@ -133,6 +133,78 @@ npm run android
 
 ---
 
+## Algumas considerações finais
+Devido as regras de negócios variarem em alguns aspectos do projeto frontend e mobile, minha intenção foi seguir a risca uma documentação e as regras de negócio de cada documentação. Por exemplo a questão de exibir o código de confirmação da atividade na visão do criador da atividade quando faltar 30 minutos para iniciar a atividade, ou não ser possível mais aceitar/negar participantes 30 minutos antes da atividade ou mesmo poder editar uma atividade até a data/hora dela iniciar. Ou seja, regras que o frontend apresentou mas o mobile não. E por se tratar do mesmo sistema, achei que fazia sentido tentar manter a consistencia e usar do bom senso e apliquei essas mesmas regras do frontend no mobile também, peço que seja considerado a intenção se tiver feito mal.
+
+## Validações.
+### Registro e Editar Perfil
+- CPF deve ser válido, "111.111.111-11' não funciona, existe um algoritmo que calcula e valida.
+- Email deve ser válido no padrão nome@dominio.com...
+- Senha no mínimo 6 caracteres.
+- Nome não pode conter números.
+### Criação e edição de atividade.
+- Campos obrigatórios
+- Data não pode ser anterior a data/hora atual.
+
+## Algumas regras de negócio aplicadas
+### Visão do Organizador (isCreator)
+
+  Ícone de editar no header:
+  - Visível apenas para o criador (não aparece para participantes)
+  - Clicável (navega para edição) enquanto !isNear && !isEnded && !isCancelled
+  - Quando isNear: ícone ainda aparece, mas ao clicar exibe toast "A atividade está prestes a começar"
+  - Quando isEnded ou isCancelled: ícone some
+
+  Botões de aprovar/negar participantes:
+  - Coluna de ação só aparece para o criador
+  - Enquanto !isStarted + participante WAITING: dois botões ativos (coração verde / X vermelho)
+  - Quando isStarted + participante WAITING: dois ícones faded/desabilitados (sem interação)
+  - Participante APPROVED: coração verde faded (sempre)
+  - Participante REJECTED: X vermelho faded (sempre)
+
+  Botão de rodapé:
+  - Antes de isStarted: nenhum botão (ações são apenas via header)
+  - Após isStarted (e não isEnded): "Finalizar Atividade" — ativo
+  - Após isEnded: "Atividade finalizada" — desabilitado/faded
+  - isCancelled: nenhum botão
+
+  Código de confirmação:
+  - Aparece quando isNear && !isEnded && !isCancelled (30 min de antecedência, para o criador se preparar)
+
+### Visão do Participante (!isCreator)
+Botão de rodapé — antes de isStarted:
+
+  ┌───────────────────────────────────────────────────────────────┐
+  │  Status  │                       Botão                        │
+  ├───────────────────────────────────────────────────────────────┤
+  │ null     │ "Participar" (ativo)                               │
+  ├───────────────────────────────────────────────────────────────┤
+  │ WAITING  │ "Aguardando aprovação" (desabilitado)              │
+  ├───────────────────────────────────────────────────────────────┤
+  │ APPROVED │ "Sair" (ativo)                                     │
+  ├───────────────────────────────────────────────────────────────┤
+  │ REJECTED │ "Inscrição Negada" (vermelho sólido, desabilitado) │
+  └───────────────────────────────────────────────────────────────┘
+
+  Após isStarted (e não isEnded):
+
+  ┌─────────────────────────────────────────────────────────────────────────┐
+  │     Status      │                       Exibição                        │
+  ├─────────────────────────────────────────────────────────────────────────┤
+  │ APPROVED        │ Campo de check-in inline + botão "Confirmar Presença" │
+  ├─────────────────────────────────────────────────────────────────────────┤
+  │ null ou WAITING │ "Atividade em andamento" (desabilitado)               │
+  ├─────────────────────────────────────────────────────────────────────────┤
+  │ REJECTED        │ "Inscrição Negada" (vermelho sólido, desabilitado)    │
+  └─────────────────────────────────────────────────────────────────────────┘
+
+  Após isEnded:
+  - Todos os estados: "Atividade finalizada" — só borda cinza, sem fundo, texto cinza, desabilitado
+
+  isCancelled: nenhum botão
+
+---
+
 ## Stack
 
 | Tecnologia | Versão | Uso |
