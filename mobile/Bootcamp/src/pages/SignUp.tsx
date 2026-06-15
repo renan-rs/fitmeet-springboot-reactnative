@@ -12,6 +12,8 @@ import { ButtonDefault } from '../components/Ui/CustomButtons';
 import { LoginStackParamList } from '../routes/types';
 import useAppContext from '../hooks/useAppContext';
 import { colors } from '../assets/theme';
+import { formatCPF, isValidCPF } from '../utils/cpf';
+import { validateEmail, validatePassword, validateName } from '../utils/validation';
 
 type NavProp = StackNavigationProp<LoginStackParamList, 'SignUp'>;
 
@@ -20,30 +22,33 @@ export default function SignUp() {
   const { auth: { register } } = useAppContext();
 
   const [name, setName] = useState('');
-  const [nameError, setNameError] = useState(false);
+  const [nameError, setNameError] = useState<string | null>(null);
 
   const [cpf, setCpf] = useState('');
-  const [cpfError, setCpfError] = useState(false);
+  const [cpfError, setCpfError] = useState<string | null>(null);
 
   const [email, setEmail] = useState('');
-  const [emailError, setEmailError] = useState(false);
+  const [emailError, setEmailError] = useState<string | null>(null);
 
   const [password, setPassword] = useState('');
-  const [passwordError, setPasswordError] = useState(false);
+  const [passwordError, setPasswordError] = useState<string | null>(null);
 
   function validateForm(): boolean {
-    let isValid = true;
-    if (name.trim() === '') { setNameError(true); isValid = false; }
-    if (cpf.trim() === '') { setCpfError(true); isValid = false; }
-    if (email.trim() === '') { setEmailError(true); isValid = false; }
-    if (password.trim() === '') { setPasswordError(true); isValid = false; }
-    return isValid;
+    const nErr = validateName(name, true);
+    const cErr = !cpf.trim() ? 'O CPF é obrigatório' : !isValidCPF(cpf) ? 'CPF inválido' : null;
+    const eErr = validateEmail(email);
+    const pErr = validatePassword(password);
+    setNameError(nErr);
+    setCpfError(cErr);
+    setEmailError(eErr);
+    setPasswordError(pErr);
+    return !nErr && !cErr && !eErr && !pErr;
   }
 
   async function handleSignUp() {
     try {
       if (!validateForm()) return;
-      await register(name, cpf, email, password);
+      await register(name.trim(), cpf, email.trim(), password);
       Toast.show({
         type: 'success',
         text1: 'Conta criada com sucesso!',
@@ -83,49 +88,49 @@ export default function SignUp() {
         </View>
 
         <View style={styles.form}>
-          <Input.Root isError={nameError}>
+          <Input.Root isError={!!nameError}>
             <Input.Label required>Nome Completo</Input.Label>
             <Input.TextInput
               value={name}
-              onChangeText={(text) => { setName(text); setNameError(false); }}
+              onChangeText={(text) => { setName(text); setNameError(null); }}
               placeholder="Ex.: João Pessoa"
             />
-            <Input.ErrorMessage>O nome é obrigatório</Input.ErrorMessage>
+            <Input.ErrorMessage>{nameError}</Input.ErrorMessage>
           </Input.Root>
 
-          <Input.Root isError={cpfError}>
+          <Input.Root isError={!!cpfError}>
             <Input.Label required>CPF</Input.Label>
             <Input.TextInput
               value={cpf}
-              onChangeText={(text) => { setCpf(text); setCpfError(false); }}
+              onChangeText={(text) => { setCpf(formatCPF(text)); setCpfError(null); }}
               placeholder="Ex.: 111.111.111-11"
               keyboardType="numeric"
             />
-            <Input.ErrorMessage>O CPF é obrigatório</Input.ErrorMessage>
+            <Input.ErrorMessage>{cpfError}</Input.ErrorMessage>
           </Input.Root>
 
-          <Input.Root isError={emailError}>
+          <Input.Root isError={!!emailError}>
             <Input.Label required>E-mail</Input.Label>
             <Input.TextInput
               value={email}
-              onChangeText={(text) => { setEmail(text); setEmailError(false); }}
+              onChangeText={(text) => { setEmail(text); setEmailError(null); }}
               placeholder="Ex.: nome@email.com"
               autoCapitalize="none"
               keyboardType="email-address"
             />
-            <Input.ErrorMessage>O e-mail é obrigatório</Input.ErrorMessage>
+            <Input.ErrorMessage>{emailError}</Input.ErrorMessage>
           </Input.Root>
 
-          <Input.Root isError={passwordError}>
+          <Input.Root isError={!!passwordError}>
             <Input.Label required>Senha</Input.Label>
             <Input.TextInput
               value={password}
-              onChangeText={(text) => { setPassword(text); setPasswordError(false); }}
+              onChangeText={(text) => { setPassword(text); setPasswordError(null); }}
               placeholder="Ex.: nome123"
               secureTextEntry
               autoCapitalize="none"
             />
-            <Input.ErrorMessage>A senha é obrigatória</Input.ErrorMessage>
+            <Input.ErrorMessage>{passwordError}</Input.ErrorMessage>
           </Input.Root>
 
           <ButtonDefault

@@ -10,34 +10,27 @@ import { AxiosError } from 'axios';
 import FormScreenContainer from '../components/Layout/FormScreenContainer';
 import useAppContext from '../hooks/useAppContext';
 import { LoginStackParamList } from '../routes/types';
+import { validateEmail, validatePassword } from '../utils/validation';
 
 const logo = require('../assets/images/logo.png');
 
 export default function Login() {
 
     const [email, setEmail] = useState('');
-    const [emailError, setEmailError] = useState(false);
+    const [emailError, setEmailError] = useState<string | null>(null);
 
     const [password, setPassword] = useState('');
-    const [passwordError, setPasswordError] = useState(false);
+    const [passwordError, setPasswordError] = useState<string | null>(null);
 
     const navigation = useNavigation<StackNavigationProp<LoginStackParamList>>();
     const { auth: { login } } = useAppContext();
 
-    function validateForm(){
-        let isValid = true;
-
-        if(email.trim() === ''){
-            setEmailError(true);
-            isValid = false;
-        }
-
-        if(password.trim() === ''){
-            setPasswordError(true);
-            isValid = false;
-        }
-
-        return isValid;
+    function validateForm(): boolean {
+        const eErr = validateEmail(email);
+        const pErr = validatePassword(password);
+        setEmailError(eErr);
+        setPasswordError(pErr);
+        return !eErr && !pErr;
     }
 
     async function handleLogin(){
@@ -74,41 +67,37 @@ export default function Login() {
             </View>
 
             <View style={styles.form}>
-                <Input.Root isError={emailError}>
+                <Input.Root isError={!!emailError}>
                     <Input.Label required>
                         E-mail
                     </Input.Label>
-                    <Input.TextInput 
+                    <Input.TextInput
                         value={email}
                         onChangeText={(text) => {
                             setEmail(text);
-                            setEmailError(false);
+                            setEmailError(null);
                         }}
                         autoCapitalize='none'
                         placeholder='Digite seu e-mail'
                     />
-                    <Input.ErrorMessage>
-                        O e-mail é obrigatório
-                    </Input.ErrorMessage>
+                    <Input.ErrorMessage>{emailError}</Input.ErrorMessage>
                 </Input.Root>
 
-                <Input.Root isError={passwordError}>
+                <Input.Root isError={!!passwordError}>
                     <Input.Label required>
                         Senha
                     </Input.Label>
-                    <Input.TextInput 
+                    <Input.TextInput
                         value={password}
                         onChangeText={(text) => {
                             setPassword(text);
-                            setPasswordError(false);
+                            setPasswordError(null);
                         }}
                         secureTextEntry
                         autoCapitalize='none'
                         placeholder='Digite sua senha'
                     />
-                    <Input.ErrorMessage>
-                        A senha é obrigatória
-                    </Input.ErrorMessage>
+                    <Input.ErrorMessage>{passwordError}</Input.ErrorMessage>
                 </Input.Root>
                 
                 <ButtonDefault

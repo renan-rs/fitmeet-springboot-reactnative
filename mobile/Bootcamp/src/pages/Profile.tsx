@@ -196,6 +196,7 @@ const styles = StyleSheet.create({
   },
   profileName: {
     color: colors.textDisplay,
+    textAlign:'center'
   },
 
   // ── Lista ─────────────────────────────────────────────────────────────────

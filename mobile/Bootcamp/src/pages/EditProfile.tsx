@@ -16,6 +16,7 @@ import { updateProfile, updateAvatar, getPreferences, deactivateAccount } from '
 import { getTypes } from '../services/activityService';
 import { requestGalleryPermission } from '../utils/requestGalleryPermission';
 import { resolveImageUrl } from '../utils/resolveImageUrl';
+import { validateEmail, validatePassword, validateName } from '../utils/validation';
 import useAppContext from '../hooks/useAppContext';
 import { colors } from '../assets/theme';
 import FormScreenContainer from '../components/Layout/FormScreenContainer';
@@ -38,10 +39,11 @@ export default function EditProfile() {
   const user = auth.user;
 
   const [name, setName] = useState(user?.name ?? '');
-  const [nameError, setNameError] = useState(false);
+  const [nameError, setNameError] = useState<string | null>(null);
   const [email, setEmail] = useState(user?.email ?? '');
-  const [emailError, setEmailError] = useState(false);
+  const [emailError, setEmailError] = useState<string | null>(null);
   const [password, setPassword] = useState('');
+  const [passwordError, setPasswordError] = useState<string | null>(null);
 
   const [preferences, setPreferences] = useState<UserPreference[]>([]);
   const [activityTypes, setActivityTypes] = useState<ActivityType[]>([]);
@@ -95,10 +97,13 @@ export default function EditProfile() {
   }
 
   function validateForm(): boolean {
-    let isValid = true;
-    if (name.trim() === '') { setNameError(true); isValid = false; }
-    if (email.trim() === '') { setEmailError(true); isValid = false; }
-    return isValid;
+    const nErr = validateName(name, true);
+    const eErr = validateEmail(email);
+    const pErr = validatePassword(password, false);
+    setNameError(nErr);
+    setEmailError(eErr);
+    setPasswordError(pErr);
+    return !nErr && !eErr && !pErr;
   }
 
   async function handleSave() {
@@ -176,14 +181,14 @@ export default function EditProfile() {
 
           {/* Formulário — salvo via PUT /user/update */}
           <View style={styles.form}>
-            <Input.Root isError={nameError}>
+            <Input.Root isError={!!nameError}>
               <Input.Label required>Nome Completo</Input.Label>
               <Input.TextInput
                 value={name}
-                onChangeText={(t) => { setName(t); setNameError(false); }}
+                onChangeText={(t) => { setName(t); setNameError(null); }}
                 placeholder="Ex.: Joao Pessoa"
               />
-              <Input.ErrorMessage>O nome é obrigatório</Input.ErrorMessage>
+              <Input.ErrorMessage>{nameError}</Input.ErrorMessage>
             </Input.Root>
 
             <Input.Root isError={false}>
@@ -196,27 +201,28 @@ export default function EditProfile() {
               />
             </Input.Root>
 
-            <Input.Root isError={emailError}>
+            <Input.Root isError={!!emailError}>
               <Input.Label required>E-mail</Input.Label>
               <Input.TextInput
                 value={email}
-                onChangeText={(t) => { setEmail(t); setEmailError(false); }}
+                onChangeText={(t) => { setEmail(t); setEmailError(null); }}
                 placeholder="Ex.: nome@email.com"
                 autoCapitalize="none"
                 keyboardType="email-address"
               />
-              <Input.ErrorMessage>O e-mail é obrigatório</Input.ErrorMessage>
+              <Input.ErrorMessage>{emailError}</Input.ErrorMessage>
             </Input.Root>
 
-            <Input.Root isError={false}>
+            <Input.Root isError={!!passwordError}>
               <Input.Label>Senha</Input.Label>
               <Input.TextInput
                 value={password}
-                onChangeText={setPassword}
+                onChangeText={(t) => { setPassword(t); setPasswordError(null); }}
                 placeholder="Ex.: nome123"
                 secureTextEntry
                 autoCapitalize="none"
               />
+              <Input.ErrorMessage>{passwordError}</Input.ErrorMessage>
             </Input.Root>
           </View>
 
