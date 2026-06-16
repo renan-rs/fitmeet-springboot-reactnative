@@ -134,13 +134,17 @@ export default function SignUp() {
           </Input.Root>
 
           <ButtonDefault
-            title="cadastrar"
+            title="Cadastrar"
             style={styles.authButton}
             onPress={handleSignUp}
           />
 
-          <Pressable onPress={() => navigation.goBack()}>
-            <SmallText style={styles.loginLink}>Já possui uma conta? Login</SmallText>
+          <Pressable 
+            style={styles.linkText}
+            onPress={() => navigation.goBack()}
+          >
+            <SmallText>Já possui uma conta?</SmallText>
+            <SmallText style={styles.boldLink}>Login</SmallText>
           </Pressable>
         </View>
       </View>
@@ -172,7 +176,13 @@ const styles = StyleSheet.create({
     alignSelf: 'center',
     marginTop: 16,
   },
-  loginLink: {
-    textAlign: 'center',
+  linkText:{
+    flexDirection: 'row',
+    justifyContent:'center',
+    alignItems: 'center',
+    gap:4
   },
+  boldLink:{
+    fontWeight:700
+  }
 });

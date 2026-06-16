@@ -37,6 +37,8 @@ export default function HomeHeader({ profile, onPressProfile }: HomeHeaderProps)
           <Image source={avatarSource} style={styles.avatar} />
         </Pressable>
       </View>
+      <View style={[styles.bgDetailLarge, styles.circle01]} />
+      <View style={[styles.bgDetailLarge, styles.circle02]} />
     </View>
   );
 }
@@ -53,6 +55,23 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
     paddingHorizontal: 25,
+    zIndex:3
+  },
+  bgDetailLarge: {
+    position: 'absolute',
+    backgroundColor: 'rgba(255,255,255,0.1)',
+    width: 215,
+    height: 215,
+    borderRadius: 215/2,
+    zIndex:2
+  },
+  circle01:{
+    bottom:0,
+    left: -47,
+  },
+  circle02:{
+    top: -114,
+    left: -69,
   },
   greetings: {
     flex: 1,

@@ -110,8 +110,12 @@ export default function Login() {
                     disabled={loading}
                 />
 
-                <Pressable onPress={() => navigation.navigate('SignUp')}>
-                    <SmallText style={styles.signUpLink}>Ainda não tem uma conta? Cadastre-se</SmallText>
+                <Pressable
+                    style={styles.linkText}
+                    onPress={() => navigation.navigate('SignUp')}
+                >
+                    <SmallText>Ainda não tem uma conta?</SmallText>
+                    <SmallText style={styles.boldLink}>Cadastre-se</SmallText>
                 </Pressable>
             </View>
         </View>
@@ -145,7 +149,13 @@ const styles = StyleSheet.create({
         alignSelf:'center',
         marginTop:35
     },
-    signUpLink: {
-        textAlign: 'center',
+    linkText:{
+        flexDirection: 'row',
+        justifyContent:'center',
+        alignItems: 'center',
+        gap:4
+    },
+    boldLink:{
+        fontWeight:700
     }
 });
