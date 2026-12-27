@@ -56,4 +56,3 @@ dist-ssr/
 ### Others ###
 *.zip
 .RestfulApiTool/
-gradle.properties
