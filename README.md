@@ -72,7 +72,7 @@ A cada 100 XP acumulados o usuário sobe um nível.
 
 Aplicação web desenvolvida em **React 19 + Vite + TypeScript**. Interface completa da plataforma FITMEET — cadastro, login, criação e participação em atividades, check-in, perfil e sistema de conquistas.
 
-**Este projeto frontend foi desenvolvido utilizando o Backend disponibilizado no template inicial (Desafio.zip) via docker.**
+**Este projeto frontend foi desenvolvido utilizando o Backend disponibilizado no template inicial (Desafio.zip) via docker. A pasta backend/ dentro deste repositório tem pequenas diferenças em alguns responses da API**
 
 **O ARQUIVO .env FOI DISPONIBILIZADO DENTRO DE `/FRONTEND` APENAS POR SE TRATAR DE UM PROJETO PARA FINS DE APRENDIZADO**
 
